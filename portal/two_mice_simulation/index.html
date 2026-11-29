@@ -714,6 +714,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1159,6 +1163,34 @@
     
   
     Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
   
 
     
@@ -1971,6 +2003,34 @@
     
   
     Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
   
 
     
@@ -3279,6 +3339,10 @@ camera preserves your orbit angle while moving with the subject.</p>
 <li><strong>Pause Simulation</strong> freezes motion and contact solving. The camera and pose-skeleton
   overlay remain usable while paused.</li>
 <li><strong>Playback Speed</strong> supports slow motion down to 0.25×, up to 1.5×.</li>
+<li><strong>Lighting Preset</strong> (<strong>Lighting → Lighting Preset</strong>) switches between calibrated
+  studio looks (<code>Studio Daylight</code>, <code>Warm Lab</code>, <code>High Contrast</code>, <code>IR Night</code>, and
+  <code>CaLMS Monochrome</code>) while synchronizing key/rim shader light directions for
+  anisotropic fur and subsurface ear scattering.</li>
 <li><strong>Quality Mode</strong> changes pixel resolution and shadow resolution without changing
   exposure. <strong>Post-Processing</strong> applies ACES tone mapping and sRGB output encoding
   around the active orbit target so optional vignette, subtle macro depth-of-field,
@@ -3343,6 +3407,8 @@ python<span class="w"> </span>scripts/generate_two_mice_pose_dataset.py<span cla
 <span class="nx">api</span><span class="p">.</span><span class="nx">getArenas</span><span class="p">();</span><span class="w">                </span><span class="c1">// list all 10 neuroscience arena specs and semantic zones</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">getArena</span><span class="p">();</span><span class="w">                 </span><span class="c1">// active arena metadata</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">setArena</span><span class="p">(</span><span class="s1">'elevated_plus_maze'</span><span class="p">);</span><span class="w"> </span><span class="c1">// switch arena by id, alias, or GUI label (throws RangeError if invalid)</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">getLightingPresets</span><span class="p">();</span><span class="w">       </span><span class="c1">// list available studio lighting preset names</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">setLightingPreset</span><span class="p">(</span><span class="s1">'High Contrast'</span><span class="p">);</span><span class="w"> </span><span class="c1">// switch lighting preset live (throws RangeError if invalid)</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">getActionSpec</span><span class="p">();</span><span class="w">            </span><span class="c1">// joint names, ranges, neutral pose, gaits, command spec</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">getObservation</span><span class="p">(</span><span class="mf">1</span><span class="p">);</span><span class="w">          </span><span class="c1">// arena, semantic zone, egocentric velocity, yaw rate, joint positions/targets,</span>
 <span class="w">                                </span><span class="c1">// foot contacts and slip, CPG phases, behavior state</span>
