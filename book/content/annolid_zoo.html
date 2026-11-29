@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Built-in Models &amp; Annolid ModelZoo &#8212; The Annolid Book</title>
+    <title>Behavioral Paradigm Model Zoo &amp; Pretrained Models &#8212; The Annolid Book</title>
   
   
   
@@ -292,7 +292,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Built-in Models &amp; Annolid ModelZoo</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Behavioral Paradigm Model Zoo &amp; Pretrained Models</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://www.youtube.com/@annolid/videos">Annolid on YouTube</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://annolid.com/portal/">Annolid Docs Portal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="get_in_touch.html">Community &amp; Support</a></li>
@@ -499,7 +499,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Built-in Models & Annolid ModelZoo</h1>
+    <h1>Behavioral Paradigm Model Zoo & Pretrained Models</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -509,9 +509,15 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-ai-model-backends">Built-in AI Model Backends</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-annotated-dataset-coco-format">Example Annotated Dataset (COCO Format)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-pretrained-models">Example Pretrained Models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behavioral-paradigm-zoo-at-a-glance">Behavioral Paradigm Zoo at a Glance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behavioral-paradigms-pretrained-weights">Behavioral Paradigms &amp; Pretrained Weights</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-field-6-object-olfactory-holeboard-novelctrlk6-8">1. Open Field &amp; 6-Object Olfactory Holeboard (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-intruder-home-cage-social-tracking-14-keypoints">2. Resident-Intruder Home-Cage Social Tracking &amp; 14 Keypoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-animal-anatomical-body-part-segmentation">3. Multi-Animal Anatomical Body-Part Segmentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diverse-lab-paradigms-social-voles-three-chamber-multi-fly-thermal-place-preference">4. Diverse Lab Paradigms (Social Voles, Three-Chamber, Multi-Fly, Thermal &amp; Place Preference)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-local-pretrained-models-folder-annolid-models">Shared Local Pretrained Models Folder (<code class="docutils literal notranslate"><span class="pre">~/.annolid/models/</span></code>)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sharing-your-own-models-with-the-community">Sharing Your Own Models With the Community</a></li>
 </ul>
             </nav>
@@ -524,100 +530,216 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="built-in-models-annolid-modelzoo">
-<h1>Built-in Models &amp; Annolid ModelZoo<a class="headerlink" href="#built-in-models-annolid-modelzoo" title="Link to this heading">#</a></h1>
-<p>Annolid ships with — or automatically downloads on first use — a broad library of foundation segmentation, tracking, keypoint, depth, and object-detection backends, alongside community example datasets and pretrained weights.</p>
-<p>If you have an annotated behavioral dataset or trained model you would like to share with the research community, please <a class="reference internal" href="get_in_touch.html"><span class="std std-doc">get in touch</span></a>.</p>
-<section id="built-in-ai-model-backends">
-<h2>Built-in AI Model Backends<a class="headerlink" href="#built-in-ai-model-backends" title="Link to this heading">#</a></h2>
+  <section class="tex2jax_ignore mathjax_ignore" id="behavioral-paradigm-model-zoo-pretrained-models">
+<h1>Behavioral Paradigm Model Zoo &amp; Pretrained Models<a class="headerlink" href="#behavioral-paradigm-model-zoo-pretrained-models" title="Link to this heading">#</a></h1>
+<p>Annolid organizes pretrained checkpoints, zero-training foundation models, and community-contributed weights by <strong>behavioral paradigm</strong> and stores local weights in a single shared folder (<code class="docutils literal notranslate"><span class="pre">~/.annolid/models/</span></code>, overridable via <code class="docutils literal notranslate"><span class="pre">ANNOLID_MODELS_DIR</span></code>).</p>
+<p>This enables labs working on a supported species or paradigm to <strong>skip training altogether</strong>, or <strong>fine-tune with far fewer annotated images</strong> (typically 20–50 frames).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Quick access:</strong></p>
+<ul class="simple">
+<li><p><strong>GUI:</strong> <strong>AI &amp; Models → Pretrained Model Zoo…</strong> (browse by behavioral paradigm, download verified weights, install local checkpoints, or click <strong>Fine-Tune…</strong>)</p></li>
+<li><p><strong>CLI:</strong> <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">model-zoo</span> <span class="pre">list</span></code> · <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">model-zoo</span> <span class="pre">download</span> <span class="pre">&lt;id&gt;</span></code></p></li>
+<li><p><strong>Shared Google Drive folder:</strong> <a class="reference external" href="https://drive.google.com/drive/folders/1t1eXxoSN2irKRBJ8I7i3LHkjdGev7whF?usp=sharing">annolid_pretrained_models (Google Drive)</a></p></li>
+<li><p><strong>Full Docs Portal reference:</strong> <a class="reference external" href="https://annolid.com/portal/model_zoo/">Pretrained Model Zoo Guide</a></p></li>
+</ul>
+</div>
+<section id="behavioral-paradigm-zoo-at-a-glance">
+<h2>Behavioral Paradigm Zoo at a Glance<a class="headerlink" href="#behavioral-paradigm-zoo-at-a-glance" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Model Family</p></th>
-<th class="head"><p>Task</p></th>
+<tr class="row-odd"><th class="head"><p>Behavioral Paradigm / Situation</p></th>
+<th class="head"><p>Species &amp; View</p></th>
+<th class="head"><p>Recommended Pretrained Weights</p></th>
 <th class="head"><p>Training Needed?</p></th>
-<th class="head"><p>Typical Starting Point</p></th>
+<th class="head"><p>Model Zoo ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>EfficientSAM / SAM2</strong></p></td>
-<td><p>Interactive AI-Polygons from point clicks</p></td>
-<td><p>No</p></td>
-<td><p>Fast frame-0 seeding on CPU or GPU</p></td>
+<tr class="row-even"><td><p><strong>Open Field &amp; 6-Object Olfactory Holeboard</strong></p></td>
+<td><p>Mouse (top-down)</p></td>
+<td><p>Detectron2 Mask R-CNN (<code class="docutils literal notranslate"><span class="pre">model_final.pth</span></code>), Cutie, YOLO11s-seg</p></td>
+<td><p>No (or 20–50 frames to fine-tune)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">open_field_holeboard_mouse_maskrcnn</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Grounding DINO → SAM</strong></p></td>
-<td><p>Text-prompted bounding boxes + masks</p></td>
-<td><p>No</p></td>
-<td><p>Bootstrapping masks from text labels</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Cutie VOS</strong></p></td>
-<td><p>Multi-animal video mask tracking</p></td>
+<tr class="row-odd"><td><p><strong>Resident-Intruder Home-Cage Social Interaction</strong></p></td>
+<td><p>Two mice (top/oblique)</p></td>
+<td><p>Cutie Base Mega (<code class="docutils literal notranslate"><span class="pre">cutie-base-mega.pth</span></code>), DINOv3 / FastPose</p></td>
 <td><p>No (1 seed frame)</p></td>
-<td><p>Everyday 1–5 animal tracking</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cutie_base_mega_vos</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>SAM3 / SAM3 Agent</strong></p></td>
-<td><p>Long-video tracking, text prompts &amp; occlusion repair</p></td>
-<td><p>No</p></td>
-<td><p>Long videos, re-entries, NDJSON correction</p></td>
+<tr class="row-even"><td><p><strong>Multi-Animal Body-Part Segmentation</strong></p></td>
+<td><p>Mouse, rat, vole, fly (any)</p></td>
+<td><p>Cutie Compact SAM 3.1 + DINOv3 (<code class="docutils literal notranslate"><span class="pre">cutie-sam3-bodyparts.pth</span></code>, 30.3 MB)</p></td>
+<td><p>No (1 seed frame)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cutie_sam3_bodyparts_vos</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>DINOv3 Keypoint Tracker</strong></p></td>
-<td><p>Sparse anatomical body-part tracking</p></td>
-<td><p>No (seed points)</p></td>
-<td><p>Nose, ears, hips, tail base (<code class="docutils literal notranslate"><span class="pre">rodent_30fps</span></code> / <code class="docutils literal notranslate"><span class="pre">fly_70fps</span></code>)</p></td>
+<tr class="row-odd"><td><p><strong>Pair-Bonding &amp; Multi-Animal Occlusion</strong></p></td>
+<td><p>Prairie voles, 4+ mice (side/top)</p></td>
+<td><p>Cutie Base Mega, VideoMT ViT-S ONNX (<code class="docutils literal notranslate"><span class="pre">videomt_yt_2019_vit_small_52.8.onnx</span></code>)</p></td>
+<td><p>No (1 seed frame)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">videomt_vits_onnx_vos</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>INSID3 Video (DINOv3)</strong></p></td>
-<td><p>In-context frame-independent segmentation</p></td>
-<td><p>No (1 reference frame)</p></td>
-<td><p>Clean DINOv3 masks stored in NDJSON</p></td>
+<tr class="row-even"><td><p><strong>Three-Chamber &amp; Conditioned Place Preference</strong></p></td>
+<td><p>Mouse (side/top)</p></td>
+<td><p>GroundingDINO ONNX + EfficientViT-SAM L0 ONNX + Cutie</p></td>
+<td><p>No (text/click seed)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">groundingdino_swinb_onnx</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>TAPNext / CoWTracker</strong></p></td>
-<td><p>Dense &amp; sparse ONNX/PyTorch point tracking</p></td>
-<td><p>No</p></td>
-<td><p>Alternative point-tracking backends</p></td>
+<tr class="row-odd"><td><p><strong>Sparse Anatomical Keypoints &amp; Pose</strong></p></td>
+<td><p>Mouse, rat, fly (any)</p></td>
+<td><p>TAPNext ONNX (<code class="docutils literal notranslate"><span class="pre">tapnext.onnx</span></code>), DINOv3 Keypoints, YOLO26s-pose</p></td>
+<td><p>No (or few-shot fine-tune)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tapnext_onnx_point_tracker</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>YOLO11 / YOLO26 / YOLOE</strong></p></td>
-<td><p>Detection, instance seg &amp; pose estimation</p></td>
-<td><p>Optional (or pretrained)</p></td>
-<td><p>High-throughput cohorts &amp; real-time cameras</p></td>
+<tr class="row-even"><td><p><strong>Dense Multi-Fly Arenas &amp; Small-Object Counting</strong></p></td>
+<td><p><em>Drosophila</em>, pellets (top-down)</p></td>
+<td><p>CountGD (<code class="docutils literal notranslate"><span class="pre">checkpoint_best_regular.pth</span></code>), Cutie, YOLO11s-seg</p></td>
+<td><p>No (or few-shot fine-tune)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">countgd_dense_counting</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Video Depth Anything</strong></p></td>
-<td><p>Temporally consistent per-frame depth maps</p></td>
-<td><p>No</p></td>
-<td><p>2D→3D lifting, rearing height, point clouds</p></td>
+<tr class="row-odd"><td><p><strong>Thermal Urine Marking &amp; Microscopy / Cells</strong></p></td>
+<td><p>Mice (thermal), cells (microscopy)</p></td>
+<td><p>MEDIAR (<code class="docutils literal notranslate"><span class="pre">from_phase1.pth</span></code>, <code class="docutils literal notranslate"><span class="pre">from_phase2.pth</span></code>), YOLO11s-seg</p></td>
+<td><p>No / few-shot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mediar_microscopy_cell_seg</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Custom Arenas via 3D Sim-to-Real</strong></p></td>
+<td><p>Mouse, rat, fly (10+ arenas)</p></td>
+<td><p>YOLO11s-seg / YOLO26s-pose bootstrapped from 3D digital twins</p></td>
+<td><p>Zero labels to start, 20–50 real frames to tune</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yolo11s_seg_finetune_base</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Most checkpoints download automatically on first use via standard Hugging Face or Ultralytics caches (or can be prefetched with <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">dinov3-models</span></code> and <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">annolid.depth.download_weights</span></code>).</p>
 </section>
-<section id="example-annotated-dataset-coco-format">
-<h2>Example Annotated Dataset (COCO Format)<a class="headerlink" href="#example-annotated-dataset-coco-format" title="Link to this heading">#</a></h2>
-<p>An example behavioral dataset annotated with Annolid and exported to COCO format is available on Google Drive:</p>
-<ul class="simple">
-<li><p><a class="reference external" href="https://drive.google.com/file/d/1fUXCLnoJ5SwXg54mj0NBKGzidsV8ALVR/view?usp=sharing">Download example COCO dataset (Google Drive)</a></p></li>
-</ul>
-<figure class="align-default" id="zoo-coco-example">
-<a class="reference internal image-reference" href="../_images/novelctrlk6_8_coco_dataset_example.jpg"><img alt="Example annotated frame from the Annolid COCO sample dataset" src="../_images/novelctrlk6_8_coco_dataset_example.jpg" style="width: 78%;" />
-</a>
+<hr class="docutils" />
+<section id="behavioral-paradigms-pretrained-weights">
+<h2>Behavioral Paradigms &amp; Pretrained Weights<a class="headerlink" href="#behavioral-paradigms-pretrained-weights" title="Link to this heading">#</a></h2>
+<section id="open-field-6-object-olfactory-holeboard-novelctrlk6-8">
+<h3>1. Open Field &amp; 6-Object Olfactory Holeboard (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>)<a class="headerlink" href="#open-field-6-object-olfactory-holeboard-novelctrlk6-8" title="Link to this heading">#</a></h3>
+<div class="ann-pair docutils container">
+<figure class="align-default" id="id1">
+<img alt="Top-down open-field 6-object olfactory holeboard mouse arena from the Annolid COCO sample dataset" src="../_images/novelctrlk6_8_coco_dataset_example.jpg" />
 <figcaption>
-<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Sample annotated frame from the shared Annolid COCO example dataset.</span><a class="headerlink" href="#zoo-coco-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Top-down 6-object olfactory holeboard arena (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-</section>
-<section id="example-pretrained-models">
-<h2>Example Pretrained Models<a class="headerlink" href="#example-pretrained-models" title="Link to this heading">#</a></h2>
-<p>Pretrained model weights corresponding to the example datasets are available here:</p>
+<figure class="align-default" id="id2">
+<img alt="Mouse investigating an odor port in a holeboard arena with predicted object_investigation mask" src="../_images/holeboard_mouse_tracking.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 69 </span><span class="caption-text">Instance segmentation prediction on mouse object investigation.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://drive.google.com/drive/folders/1t1eXxoSN2irKRBJ8I7i3LHkjdGev7whF?usp=sharing">Browse shared pretrained models (Google Drive folder)</a></p></li>
+<li><p><strong>Classes:</strong> <code class="docutils literal notranslate"><span class="pre">mouse</span></code>, <code class="docutils literal notranslate"><span class="pre">object</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">corner</span></code></p></li>
+<li><p><strong>Trained weights:</strong> <a class="reference external" href="https://drive.google.com/file/d/16ElVOBTwYSCqHFE4eLDoghzPCZZeVnni/view?usp=sharing">Detectron2 Mask R-CNN <code class="docutils literal notranslate"><span class="pre">model_final.pth</span></code> (Google Drive)</a> (inside the <a class="reference external" href="https://drive.google.com/drive/folders/1t1eXxoSN2irKRBJ8I7i3LHkjdGev7whF?usp=sharing">shared <code class="docutils literal notranslate"><span class="pre">annolid_pretrained_models</span></code> folder</a>)</p></li>
+<li><p><strong>Example COCO dataset:</strong> <a class="reference external" href="https://drive.google.com/file/d/1fUXCLnoJ5SwXg54mj0NBKGzidsV8ALVR/view?usp=sharing">Download <code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code> COCO dataset (Google Drive)</a></p></li>
+<li><p><strong>CLI download:</strong> <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">model-zoo</span> <span class="pre">download</span> <span class="pre">open_field_holeboard_mouse_maskrcnn</span></code></p></li>
 </ul>
+</section>
+<section id="resident-intruder-home-cage-social-tracking-14-keypoints">
+<h3>2. Resident-Intruder Home-Cage Social Tracking &amp; 14 Keypoints<a class="headerlink" href="#resident-intruder-home-cage-social-tracking-14-keypoints" title="Link to this heading">#</a></h3>
+<figure class="align-default" id="zoo-mouse083-demo">
+<a class="reference internal image-reference" href="../_images/mouse083_tracking_demo.gif"><img alt="Animated resident-intruder home-cage tracking demo with polygons, 14 keypoints, and live social behavior overlay" src="../_images/mouse083_tracking_demo.gif" style="width: 84%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 70 </span><span class="caption-text">Multi-animal home-cage tracking (<code class="docutils literal notranslate"><span class="pre">mouse083_task1_annotator1</span></code>) with whole-body masks, 7-keypoint skeletons per mouse, and social ethogram bouts. See the <a class="reference internal" href="../tutorials/mouse083_resident_intruder_showcase.html"><span class="std std-doc">full mouse083 walkthrough</span></a>.</span><a class="headerlink" href="#zoo-mouse083-demo" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Pretrained weights:</strong> <a class="reference external" href="https://github.com/hkchengrex/Cutie/releases/download/v1.0/cutie-base-mega.pth">Cutie Base Mega <code class="docutils literal notranslate"><span class="pre">cutie-base-mega.pth</span></code> (GitHub Release v1.0, MD5 verified)</a> · <a class="reference external" href="https://drive.google.com/file/d/1dWvG9D7fLX0jHshryNj72iT1L7kiMnHg/view?usp=sharing">Google Drive mirror</a></p></li>
+<li><p><strong>Video demo:</strong> <a class="reference external" href="https://youtu.be/PNbPA649r78">Tracking four interacting mice with one labeled frame (YouTube)</a></p></li>
+<li><p><strong>CLI download:</strong> <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">model-zoo</span> <span class="pre">download</span> <span class="pre">cutie_base_mega_vos</span></code></p></li>
+</ul>
+</section>
+<section id="multi-animal-anatomical-body-part-segmentation">
+<h3>3. Multi-Animal Anatomical Body-Part Segmentation<a class="headerlink" href="#multi-animal-anatomical-body-part-segmentation" title="Link to this heading">#</a></h3>
+<figure class="align-default" id="zoo-body-parts">
+<a class="reference internal image-reference" href="../_images/sim_body_part_segmentation.png"><img alt="Comparison of 3D ground truth and Annolid predicted head, torso, and tail masks on two interacting mice" src="../_images/sim_body_part_segmentation.png" style="width: 82%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 71 </span><span class="caption-text">Hierarchical <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">torso</span></code>, and <code class="docutils literal notranslate"><span class="pre">tail</span></code> body-part segmentation powered by Annolid’s compact SAM 3.1 + DINOv3 distilled Cutie checkpoint. See <a class="reference internal" href="../tutorials/Body_part_segmentation.html"><span class="std std-doc">Body-Part Segmentation</span></a>.</span><a class="headerlink" href="#zoo-body-parts" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Pretrained weights:</strong> <a class="reference external" href="https://github.com/healthonrails/annolid/releases/download/v1.6.10/cutie-sam3-bodyparts.pth">Cutie Compact <code class="docutils literal notranslate"><span class="pre">cutie-sam3-bodyparts.pth</span></code> (GitHub Release v1.6.10, 30.3 MB, SHA-256 verified)</a></p></li>
+<li><p><strong>CLI download:</strong> <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">model-zoo</span> <span class="pre">download</span> <span class="pre">cutie_sam3_bodyparts_vos</span></code></p></li>
+</ul>
+</section>
+<section id="diverse-lab-paradigms-social-voles-three-chamber-multi-fly-thermal-place-preference">
+<h3>4. Diverse Lab Paradigms (Social Voles, Three-Chamber, Multi-Fly, Thermal &amp; Place Preference)<a class="headerlink" href="#diverse-lab-paradigms-social-voles-three-chamber-multi-fly-thermal-place-preference" title="Link to this heading">#</a></h3>
+<div class="ann-gallery docutils container">
+<div class="ann-card docutils container">
+<p><img alt="Side-view home-cage tracking of two interacting prairie voles" src="../_images/mutiple_animal_tracking.png" /></p>
+<div class="ann-card-body docutils container">
+<div class="ann-card-title">Pair-Bonding &amp; Social Occlusion</div>
+<p>Side-view home-cage tracking through bedding and huddling. Use <strong>Cutie Base Mega</strong> (<code class="docutils literal notranslate"><span class="pre">cutie_base_mega_vos</span></code>) or pure-ONNX <strong>VideoMT ViT-S</strong> (<a class="reference external" href="https://github.com/healthonrails/annolid/releases/download/v1.6.1/videomt_yt_2019_vit_small_52.8.onnx">v1.6.1 ONNX</a>).</p>
+</div>
+</div>
+<div class="ann-card docutils container">
+<p><img alt="Side-view three-chamber social preference segmentation" src="../_images/example_segmentation.png" /></p>
+<div class="ann-card-body docutils container">
+<div class="ann-card-title">Three-Chamber &amp; Place Preference</div>
+<p>Seed test mouse + stimulus cups with <strong>GroundingDINO ONNX</strong> (<a class="reference external" href="https://github.com/healthonrails/annolid/releases/download/v1.1.3/groundingdino_swinb_cogcoor_quant.onnx">v1.1.3</a>) + <strong>EfficientViT-SAM</strong> and pair with <a class="reference internal" href="../tutorials/Place_preference.html"><span class="std std-doc">Zone Analysis</span></a>.</p>
+</div>
+</div>
+<div class="ann-card docutils container">
+<p><img alt="Multi-fly Drosophila circular arena tracked in Annolid GUI" src="../_images/annolid_gui.png" /></p>
+<div class="ann-card-body docutils container">
+<div class="ann-card-title">Dense Multi-Fly <em>Drosophila</em> Arenas</div>
+<p>Bootstrap dense scenes with <strong>CountGD</strong> (<a class="reference external" href="https://github.com/healthonrails/annolid/releases/download/v1.2.0/checkpoint_best_regular.pth">v1.2.0</a>) or track sparse landmarks with <strong>TAPNext ONNX</strong> (<a class="reference external" href="https://github.com/healthonrails/annolid/releases/download/v1.6.6/tapnext.onnx">v1.6.6</a>).</p>
+</div>
+</div>
+<div class="ann-card docutils container">
+<p><img alt="Thermal infrared mouse and urine spot tracking" src="../_images/urine_tracking.png" /></p>
+<div class="ann-card-body docutils container">
+<div class="ann-card-title">Thermal, Microscopy &amp; 3D Arenas</div>
+<p>Adapt <strong>YOLO11s-seg</strong> (<code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">small_dataset</span></code>), run <strong>MEDIAR</strong> (<code class="docutils literal notranslate"><span class="pre">mediar_microscopy_cell_seg</span></code>) for cells, or bootstrap arenas with <a class="reference internal" href="../tutorials/Simulation_3d_digital_twins.html"><span class="std std-doc">3D Twins &amp; Sim-to-Real</span></a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="shared-local-pretrained-models-folder-annolid-models">
+<h2>Shared Local Pretrained Models Folder (<code class="docutils literal notranslate"><span class="pre">~/.annolid/models/</span></code>)<a class="headerlink" href="#shared-local-pretrained-models-folder-annolid-models" title="Link to this heading">#</a></h2>
+<p>Annolid discovers all downloaded, installed, and drop-in pretrained models in <code class="docutils literal notranslate"><span class="pre">~/.annolid/models/</span></code> (set <code class="docutils literal notranslate"><span class="pre">ANNOLID_MODELS_DIR=/path/to/shared_lab_models</span></code> to share one folder across lab workstations):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># List all curated &amp; local models</span>
+annolid-run<span class="w"> </span>model-zoo<span class="w"> </span>list
+
+<span class="c1"># Download a verified pretrained checkpoint into ~/.annolid/models/</span>
+annolid-run<span class="w"> </span>model-zoo<span class="w"> </span>download<span class="w"> </span>cutie_sam3_bodyparts_vos
+
+<span class="c1"># Install a trained lab model into ~/.annolid/models/ with metadata</span>
+annolid-run<span class="w"> </span>model-zoo<span class="w"> </span>install<span class="w"> </span>/path/to/run/weights/best.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span><span class="s2">"Open-Field Mouse YOLO11s-seg"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--paradigm<span class="w"> </span><span class="s2">"Open Field &amp; Object Investigation"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--species<span class="w"> </span>mouse<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--classes<span class="w"> </span>mouse,object,wall,corner
+
+<span class="c1"># Fine-tune an installed checkpoint on 20–50 frames of your own arena</span>
+annolid-run<span class="w"> </span>train<span class="w"> </span>yolo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data<span class="w"> </span>/path/to/my_small_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights<span class="w"> </span>~/.annolid/models/open_field_mouse_yolo11s_seg/best.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>small_dataset
+</pre></div>
+</div>
 </section>
 <section id="sharing-your-own-models-with-the-community">
 <h2>Sharing Your Own Models With the Community<a class="headerlink" href="#sharing-your-own-models-with-the-community" title="Link to this heading">#</a></h2>
-<p>To make a shared model effortless for other labs to run without retraining, include:</p>
-<ol class="arabic simple">
-<li><p>a small sample dataset (LabelMe JSON, COCO, or YOLO export),</p></li>
-<li><p>the trained checkpoint weights (noting model family, task, and recommended image size), and</p></li>
-<li><p>a short README listing exact class/keypoint names and camera setup notes.</p></li>
-</ol>
+<p>Package any trained Annolid checkpoint into a reproducible Model Zoo bundle (with <code class="docutils literal notranslate"><span class="pre">model_card.json</span></code>, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, SHA-256 digest, class/keypoint list, and an optional example frame):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>annolid-run<span class="w"> </span>model-zoo<span class="w"> </span><span class="nb">export</span><span class="w"> </span>/path/to/trained_run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./my_paradigm_bundle<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span><span class="s2">"My Paradigm Model"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--paradigm<span class="w"> </span><span class="s2">"Elevated Plus Maze"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--species<span class="w"> </span>mouse<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preview<span class="w"> </span>/path/to/example_frame.png
+</pre></div>
+</div>
+<p>Then share the bundle via Google Drive, Hugging Face, Zenodo, or GitHub Releases and <a class="reference internal" href="get_in_touch.html"><span class="std std-doc">get in touch</span></a> or open a pull request to add your behavioral paradigm to the Annolid Model Zoo.</p>
 </section>
 </section>
 
@@ -687,9 +809,15 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-ai-model-backends">Built-in AI Model Backends</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-annotated-dataset-coco-format">Example Annotated Dataset (COCO Format)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-pretrained-models">Example Pretrained Models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behavioral-paradigm-zoo-at-a-glance">Behavioral Paradigm Zoo at a Glance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behavioral-paradigms-pretrained-weights">Behavioral Paradigms &amp; Pretrained Weights</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-field-6-object-olfactory-holeboard-novelctrlk6-8">1. Open Field &amp; 6-Object Olfactory Holeboard (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-intruder-home-cage-social-tracking-14-keypoints">2. Resident-Intruder Home-Cage Social Tracking &amp; 14 Keypoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-animal-anatomical-body-part-segmentation">3. Multi-Animal Anatomical Body-Part Segmentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diverse-lab-paradigms-social-voles-three-chamber-multi-fly-thermal-place-preference">4. Diverse Lab Paradigms (Social Voles, Three-Chamber, Multi-Fly, Thermal &amp; Place Preference)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-local-pretrained-models-folder-annolid-models">Shared Local Pretrained Models Folder (<code class="docutils literal notranslate"><span class="pre">~/.annolid/models/</span></code>)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sharing-your-own-models-with-the-community">Sharing Your Own Models With the Community</a></li>
 </ul>
   </nav></div>
