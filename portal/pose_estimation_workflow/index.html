@@ -16,7 +16,7 @@
         <link rel="prev" href="../coco_data_flow/">
       
       
-        <link rel="next" href="../pose_interoperability/">
+        <link rel="next" href="../tutorials/fastpose_studio_tutorial/">
       
       
         
@@ -710,6 +710,8 @@
       
         
       
+        
+      
     
     
     
@@ -1252,6 +1254,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3182,7 +3212,7 @@
 <h1 id="pose-estimation-workflow-sleap-deeplabcut-parity">Pose Estimation Workflow (SLEAP &amp; DeepLabCut Parity)<a class="headerlink" href="#pose-estimation-workflow-sleap-deeplabcut-parity" title="Permanent link">&para;</a></h1>
 <p>Annolid provides an end-to-end pose estimation workflow spanning visual-diversity frame extraction, rapid multi-animal keypoint labeling, model training, DeepLabCut/SLEAP-grade evaluation, offline trajectory filtering and gap interpolation, active-learning outlier refinement, calibrated pose kinematics, and labeled skeleton video export.</p>
 <p>For bidirectional format conversion with DeepLabCut, Lightning Pose, SLEAP (<code>.slp</code>, <code>.pkg.slp</code>, <code>.analysis.h5</code>), SimBA, <code>movement</code>, and COCO Keypoints, see <a href="../pose_interoperability/">DeepLabCut, SLEAP &amp; Pose Interoperability</a>.</p>
-<p>For the Annolid FastPose v2.1 architecture, controlled ablations, and Apple Silicon hardware benchmarks, see <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>.</p>
+<p>For the Annolid FastPose v2.1 architecture, controlled ablations, and Apple Silicon hardware benchmarks, see <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>. For a guided walkthrough with screenshots on a generated dataset, see the <a href="../tutorials/fastpose_studio_tutorial/">FastPose Studio Tutorial (Train, Infer, Process &amp; Reports)</a>. In the GUI, open <strong>AI &amp; Models → FastPose Studio (Train, Infer &amp; Reports)…</strong> (or click <strong>FastPose Studio…</strong> inside the Pose Estimation Workbench) for end-to-end training with live curves, ONNX/INT8 export, video inference &amp; temporal tracking, head-to-head benchmarking, and HTML/Markdown/CSV results reports.</p>
 <hr />
 <h2 id="1-define-a-skeleton-poseschema">1. Define a Skeleton (<code>PoseSchema</code>)<a class="headerlink" href="#1-define-a-skeleton-poseschema" title="Permanent link">&para;</a></h2>
 <p>Choose a built-in species preset in <strong>Project Wizard → Pose Schema</strong> or <strong>Settings → Pose &amp; Keypoint Manager</strong>:</p>
