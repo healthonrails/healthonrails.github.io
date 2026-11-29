@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example Code Recipes &amp; Notebook Migration Guide &#8212; The Annolid Book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7ac63165" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/example_code_recipes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/annolid_logo.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Troubleshooting &amp; Frequently Asked Questions" href="troubleshooting_and_faq.html" />
+    <link rel="prev" title="Quick Reference: Shortcuts, Files &amp; Recipes" href="quick_reference_cheatsheet.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/annolid_logo.png" class="logo__image only-light" alt="The Annolid Book - Home"/>
+    <img src="../_static/annolid_logo.png" class="logo__image only-dark pst-js-only" alt="The Annolid Book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="README.html">
+                    The Annolid Book
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start Here</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="high_level_overview.html">How Annolid Works (Technical Overview)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how_to_install.html">Installation Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_reference_cheatsheet.html">Quick Reference: Shortcuts, Files &amp; Recipes</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Example Code Recipes &amp; Notebook Migration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting_and_faq.html">Troubleshooting &amp; Frequently Asked Questions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Prepare Videos &amp; Annotate</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="video_preparation.html">Preparing &amp; Compressing Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downsample_and_crop_videos.html">Downsample and crop videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extract_frames.html">Extracting Frames (Optional Workflow)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="labelling_images.html">Labeling Instances, Keypoints &amp; Zones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="labeling_instances_under_the_hood.html">AI-Assisted Labeling: Point &amp; Text Prompts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/GUI_power_tips_and_editing.html">GUI Power Tips: Merging Shapes, Reordering Lists &amp; Class Maps</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tracking, Segmentation &amp; Pose</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/mouse083_resident_intruder_showcase.html">Featured Walkthrough: Resident-Intruder Social Assay (<code class="docutils literal notranslate"><span class="pre">mouse083</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tracking_with_Cutie.html">Tracking From One Frame with Cutie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/SAM3_video_tracking.html">Long-Video Tracking &amp; Correction with SAM3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Segment_based_batch_tracking.html">Segment-Based Batch Tracking &amp; Long-Video Scale-Up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Body_part_segmentation.html">Hierarchical Instance Body-Part Segmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/DINOv3_keypoint_tracking.html">DINOv3 Keypoint Tracking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Point_tracking_tapnext_cowtracker.html">Point Tracking with TAPNext (ONNX) &amp; CoWTracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/INSID3_video_segmentation.html">INSID3 Video Segmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Pose_estimation_and_interop.html">Pose Estimation &amp; DeepLabCut / SLEAP Interoperability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="video_depth_anything.html">Video Depth Anything (Per-Frame Depth Estimation)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Behavior, Zones &amp; Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html">Freezing &amp; Dense Motion Assays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Frame_search_and_identity_repair.html">Semantic Frame Search &amp; Automated Identity Repair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Reporting_and_track_qc.html">Track QC, Statistics &amp; HTML5 Reports</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Train Models &amp; Scale Up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="model_training.html">Model Training &amp; Pose Interoperability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="combining_models.html">Combining Models &amp; Multi-Tool Pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/COCO_and_data_formats.html">Data Formats &amp; COCO / YOLO / NDJSON Cookbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_on_Google_Colab.html">Running Annolid on Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Downsample_video_batch_overrides.html">Batch downsampling with sequential video review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Realtime_and_multicamera.html">Real-Time Wireless &amp; Multi-Camera Live Detection</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Microscopy &amp; 3D Digital Twins</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Large_images_and_brain_3d.html">Large TIFF, Atlas Overlays &amp; Brain 3D Reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Simulation_3d_digital_twins.html">3D Digital Animal Twins &amp; Sim-to-Real Studio</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Automation, CLI &amp; Annolid Bot</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="prediction_review_agent.html">Annolid Bot &amp; Guided Track Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Integrations_mcp_cloud_memory.html">Integrations: MCP, Memory, Cloud Storage &amp; Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Expert_mode_CLI_tools.html">Power-User CLI (<code class="docutils literal notranslate"><span class="pre">annolid</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive Jupyter Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Extract_frames_from_a_video.html">Extract Frames from a Video</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_distances.html">Post-Processing: Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="annolid_zoo.html">Built-in Models &amp; Annolid ModelZoo</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.youtube.com/@annolid/videos">Annolid on YouTube</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://annolid.com/portal/">Annolid Docs Portal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_in_touch.html">Community &amp; Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cite_annolid.html">How to Cite Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="work_based_on_annolid.html">Publications &amp; Posters Using Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licence.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid/edit/main/book/content/example_code_recipes.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid/issues/new?title=Issue%20on%20page%20%2Fcontent/example_code_recipes.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/content/example_code_recipes.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Example Code Recipes & Notebook Migration Guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runnable-jupyter-book-notebooks">Runnable Jupyter Book Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-code-recipes-non-runnable-external-cloud-workflows">Example Code Recipes (Non-Runnable / External / Cloud Workflows)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloud-gpu-training-sliced-inference-yolo-sahi">1. Cloud GPU Training &amp; Sliced Inference (YOLO &amp; SAHI)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-video-inference-distributed-worker-serving">2. Batch Video Inference &amp; Distributed Worker Serving</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-evaluation-fiftyone-built-in-pose-evaluation">3. Model Evaluation (FiftyOne &amp; Built-In Pose Evaluation)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#video-embeddings-natural-language-behavior-search">4. Video Embeddings &amp; Natural-Language Behavior Search</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optical-flow-supervised-video-behavior-classification">5. Optical Flow &amp; Supervised Video Behavior Classification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-masking-prototypes-legacy-detectron2-yolact-reference">6. Zero-Shot Masking Prototypes &amp; Legacy Detectron2 / YOLACT Reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-migration-index-docs-tutorials-ipynb">Complete Migration Index (<code class="docutils literal notranslate"><span class="pre">docs/tutorials/*.ipynb</span></code>)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="example-code-recipes-notebook-migration-guide">
+<h1>Example Code Recipes &amp; Notebook Migration Guide<a class="headerlink" href="#example-code-recipes-notebook-migration-guide" title="Link to this heading">#</a></h1>
+<p>Not every research workflow belongs in a locally executed Jupyter notebook: some tutorials run cleanly on a laptop CPU with synthetic or local data, while others require cloud GPUs (Google Colab), third-party cluster stacks (Ray, FiftyOne, SAHI), or legacy frameworks (Detectron2, YOLACT, SlowFast).</p>
+<p>To keep <strong>The Annolid Book</strong> reliable and reproducible:</p>
+<ul class="simple">
+<li><p><strong>Runnable local tutorials</strong> live as verified, self-contained <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> notebooks in the <strong>Interactive Jupyter Notebooks</strong> part of this book (every cell runs offline on synthetic demo data out of the box, or on your own video/CSV by changing a single path variable).</p></li>
+<li><p><strong>Cloud-GPU notebooks</strong> remain directly launchable via one-click <strong>Open in Colab</strong> badges on <a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Running Annolid on Google Colab</span></a>.</p></li>
+<li><p><strong>Non-runnable / external-framework / legacy examples</strong> are distilled into copy-pasteable example code recipes right here, alongside their modern <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code> and Python equivalents.</p></li>
+</ul>
+<section id="runnable-jupyter-book-notebooks">
+<h2>Runnable Jupyter Book Notebooks<a class="headerlink" href="#runnable-jupyter-book-notebooks" title="Link to this heading">#</a></h2>
+<p>Open or download any of the five locally runnable notebooks included in this book:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Notebook</p></th>
+<th class="head"><p>What It Covers</p></th>
+<th class="head"><p>Companion Guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../tutorials/Extract_frames_from_a_video.html"><span class="std std-doc">Extract Frames from a Video</span></a></p></td>
+<td><p>Video metadata, <code class="docutils literal notranslate"><span class="pre">uniform</span></code> / <code class="docutils literal notranslate"><span class="pre">kmeans</span></code> smart frame sampling, explicit frame indices, and batch folders</p></td>
+<td><p><a class="reference internal" href="extract_frames.html"><span class="std std-doc">Extracting Frames</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_distances.html"><span class="std std-doc">Inter-Instance Distances &amp; Kinematics</span></a></p></td>
+<td><p>Occlusion gap filling, IQR outlier filtering, path length, speed, pairwise distances, <code class="docutils literal notranslate"><span class="pre">TrackingResultsAnalyzer</span></code>, and <code class="docutils literal notranslate"><span class="pre">analyze_kinematics</span></code></p></td>
+<td><p><a class="reference internal" href="../tutorials/Calculate_distances_between_instances.html"><span class="std std-doc">Inter-Instance Distances</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html"><span class="std std-doc">Fix Left/Right Label Switches &amp; Gaps</span></a></p></td>
+<td><p>Arena midline swap repair, static landmark mode fill, rolling-window gap repair, and <code class="docutils literal notranslate"><span class="pre">evaluate_track_qc</span></code> audit</p></td>
+<td><p><a class="reference internal" href="../tutorials/Reporting_and_track_qc.html"><span class="std std-doc">Track QC &amp; Reports</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html"><span class="std std-doc">Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</span></a></p></td>
+<td><p>COCO RLE mask decoding, area/perimeter filtering, IoU-based overlap merging, and batch CSV folder cleanup</p></td>
+<td><p><a class="reference internal" href="../tutorials/COCO_and_data_formats.html"><span class="std std-doc">COCO &amp; Data Formats</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html"><span class="std std-doc">Digging Bout &amp; ROI Overlap Analysis</span></a></p></td>
+<td><p>Frame-to-timestamp conversion, smoothed <code class="docutils literal notranslate"><span class="pre">rat</span></code>–<code class="docutils literal notranslate"><span class="pre">cup</span></code> mask IoU bout detection, bout onset merging, and CSV export</p></td>
+<td><p><a class="reference internal" href="../tutorials/Behavior_classification.html"><span class="std std-doc">Behavior Scoring &amp; Ethograms</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="example-code-recipes-non-runnable-external-cloud-workflows">
+<h2>Example Code Recipes (Non-Runnable / External / Cloud Workflows)<a class="headerlink" href="#example-code-recipes-non-runnable-external-cloud-workflows" title="Link to this heading">#</a></h2>
+<p>The snippets below preserve the useful code patterns from historical <code class="docutils literal notranslate"><span class="pre">docs/tutorials/*.ipynb</span></code> notebooks that depend on private datasets, cloud GPUs, or third-party external libraries, paired with Annolid’s current built-in workflows.</p>
+<section id="cloud-gpu-training-sliced-inference-yolo-sahi">
+<h3>1. Cloud GPU Training &amp; Sliced Inference (YOLO &amp; SAHI)<a class="headerlink" href="#cloud-gpu-training-sliced-inference-yolo-sahi" title="Link to this heading">#</a></h3>
+<p>For training <strong>YOLO11 / YOLO26 / YOLOE</strong> segmentation or pose models on cloud GPUs, prefer <a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Google Colab Studio</span></a> (<code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">colab</span></code>) or launch the official Colab notebooks directly. When detecting very small animals in wide high-resolution frames, combine Ultralytics weights with <strong>SAHI</strong> (Sliced Aided Hyper Inference):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example pattern (requires: pip install sahi ultralytics torch)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sahi</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoDetectionModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sahi.predict</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_sliced_prediction</span>
+
+<span class="n">detection_model</span> <span class="o">=</span> <span class="n">AutoDetectionModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="n">model_type</span><span class="o">=</span><span class="s2">"yolov8"</span><span class="p">,</span>
+    <span class="n">model_path</span><span class="o">=</span><span class="s2">"/path/to/best.pt"</span><span class="p">,</span>
+    <span class="n">confidence_threshold</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="s2">"cuda:0"</span><span class="p">,</span>  <span class="c1"># or "cpu"</span>
+<span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">get_sliced_prediction</span><span class="p">(</span>
+    <span class="s2">"/path/to/wide_arena_frame.png"</span><span class="p">,</span>
+    <span class="n">detection_model</span><span class="p">,</span>
+    <span class="n">slice_height</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">slice_width</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">overlap_height_ratio</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">overlap_width_ratio</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Detected </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">object_prediction_list</span><span class="p">)</span><span class="si">}</span><span class="s2"> objects across slices."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Modern built-in Annolid equivalent for training and inference:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Train locally or dispatch to a Colab T4/L4/A100 GPU</span>
+annolid-run<span class="w"> </span>colab<span class="w"> </span>train<span class="w"> </span>yolo<span class="w"> </span>--data<span class="w"> </span>./YOLO_dataset/data.yaml<span class="w"> </span>--weights<span class="w"> </span>yolo11s-seg.pt<span class="w"> </span>--gpu<span class="w"> </span>T4
+annolid-run<span class="w"> </span>predict<span class="w"> </span>yolo_labelme<span class="w"> </span>--source<span class="w"> </span>/path/to/video.mp4<span class="w"> </span>--weights<span class="w"> </span>/path/to/best.pt
+</pre></div>
+</div>
+</section>
+<section id="batch-video-inference-distributed-worker-serving">
+<h3>2. Batch Video Inference &amp; Distributed Worker Serving<a class="headerlink" href="#batch-video-inference-distributed-worker-serving" title="Link to this heading">#</a></h3>
+<p>Historical notebooks (<code class="docutils literal notranslate"><span class="pre">Annolid_video_batch_inference.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">Annolid_inference_ray_cluster.ipynb</span></code>) demonstrated batch processing videos with <code class="docutils literal notranslate"><span class="pre">annolid.inference.predict.Segmentor</span></code> and serving frames over HTTP with Ray Serve. Modern Annolid projects can batch-process videos directly via <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code> or wrap <code class="docutils literal notranslate"><span class="pre">Segmentor</span></code> inside a lightweight worker loop:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Modern batch CLI pattern (recommended — works with YOLO, Cutie, SAM3, pose models)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"/path/to/videos"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.mp4"</span><span class="p">)):</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="s2">"annolid-run"</span><span class="p">,</span>
+            <span class="s2">"predict"</span><span class="p">,</span>
+            <span class="s2">"yolo_labelme"</span><span class="p">,</span>
+            <span class="s2">"--source"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">video</span><span class="p">),</span>
+            <span class="s2">"--weights"</span><span class="p">,</span>
+            <span class="s2">"/path/to/best.pt"</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Conceptual HTTP worker pattern (adapted from the legacy Ray Serve cluster example; requires <code class="docutils literal notranslate"><span class="pre">ray[serve]</span></code> + trained Detectron2 weights):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example only — requires a trained Detectron2 checkpoint and Ray Serve 2.x</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ray</span><span class="w"> </span><span class="kn">import</span> <span class="n">serve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.inference.predict</span><span class="w"> </span><span class="kn">import</span> <span class="n">Segmentor</span>
+
+
+<span class="nd">@serve</span><span class="o">.</span><span class="n">deployment</span><span class="p">(</span><span class="n">num_replicas</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AnnolidFrameWorker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">Segmentor</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">model_path</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="k">await</span> <span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">()</span>
+        <span class="n">buf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imdecode</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_COLOR</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">on_image</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="model-evaluation-fiftyone-built-in-pose-evaluation">
+<h3>3. Model Evaluation (FiftyOne &amp; Built-In Pose Evaluation)<a class="headerlink" href="#model-evaluation-fiftyone-built-in-pose-evaluation" title="Link to this heading">#</a></h3>
+<p>To visually inspect COCO ground-truth vs. predicted masks in <strong>FiftyOne</strong> (adapted from <code class="docutils literal notranslate"><span class="pre">Annolid_model_evaluation.ipynb</span></code>, requires <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">fiftyone</span></code> and a COCO dataset + trained model):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example only — requires fiftyone + COCO validation dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">fiftyone</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">fiftyone</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">from_dir</span><span class="p">(</span>
+    <span class="n">dataset_type</span><span class="o">=</span><span class="n">fiftyone</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">COCODetectionDataset</span><span class="p">,</span>
+    <span class="n">data_path</span><span class="o">=</span><span class="s2">"/path/to/my_coco_dataset/valid"</span><span class="p">,</span>
+    <span class="n">labels_path</span><span class="o">=</span><span class="s2">"/path/to/my_coco_dataset/valid/annotations.json"</span><span class="p">,</span>
+    <span class="n">label_types</span><span class="o">=</span><span class="s2">"segmentations"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># After attaching predictions to each sample under sample["predictions"]:</span>
+<span class="n">eval_results</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">evaluate_detections</span><span class="p">(</span>
+    <span class="s2">"predictions"</span><span class="p">,</span>
+    <span class="n">gt_field</span><span class="o">=</span><span class="s2">"ground_truth"</span><span class="p">,</span>
+    <span class="n">eval_key</span><span class="o">=</span><span class="s2">"eval"</span><span class="p">,</span>
+    <span class="n">compute_mAP</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">eval_results</span><span class="o">.</span><span class="n">print_report</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Modern built-in Annolid alternatives (no external FiftyOne server required):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pose keypoint evaluation (PCK, OKS, RMSE, per-keypoint error tables)</span>
+annolid-run<span class="w"> </span>eval-pose<span class="w"> </span>./gt_labelme<span class="w"> </span>./pred_labelme<span class="w"> </span>--pose-schema<span class="w"> </span>./pose_schema.json<span class="w"> </span>--output-dir<span class="w"> </span>./pose_eval
+
+<span class="c1"># Track QC &amp; prioritized manual review queue</span>
+annolid-run<span class="w"> </span>track-qc<span class="w"> </span>session_tracked.csv<span class="w"> </span>--expected-instances<span class="w"> </span><span class="m">2</span><span class="w"> </span>--fps<span class="w"> </span><span class="m">30</span><span class="w"> </span>--review-csv<span class="w"> </span>review_queue.csv
+</pre></div>
+</div>
+</section>
+<section id="video-embeddings-natural-language-behavior-search">
+<h3>4. Video Embeddings &amp; Natural-Language Behavior Search<a class="headerlink" href="#video-embeddings-natural-language-behavior-search" title="Link to this heading">#</a></h3>
+<p>The legacy <code class="docutils literal notranslate"><span class="pre">Annolid_Video_Embeddings.ipynb</span></code> notebook extracted backbone box-predictor <code class="docutils literal notranslate"><span class="pre">in_features</span></code> from a trained Detectron2 model to inspect clusters in TensorBoard Projector. Today, Annolid ships native, zero-PyTorch semantic frame search powered by <strong>ONNX EmbeddingGemma 2</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Search hours of video using plain-English behavioral queries</span>
+annolid-run<span class="w"> </span>behavior-search<span class="w"> </span>/path/to/trial.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"mouse rearing near wall"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stride<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--index-cache<span class="w"> </span>./trial_eg2.npz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--json
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../tutorials/Frame_search_and_identity_repair.html"><span class="std std-doc">Frame Search &amp; Identity Repair</span></a> for GUI and Python usage.</p>
+</section>
+<section id="optical-flow-supervised-video-behavior-classification">
+<h3>5. Optical Flow &amp; Supervised Video Behavior Classification<a class="headerlink" href="#optical-flow-supervised-video-behavior-classification" title="Link to this heading">#</a></h3>
+<p>Historical research notebooks explored external optical-flow repos (<strong>RAFT</strong>, self-supervised optical flow) and <strong>SlowFast</strong> video clip classifiers (<code class="docutils literal notranslate"><span class="pre">pytorchvideo</span></code> / <code class="docutils literal notranslate"><span class="pre">fvcore</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example pattern (adapted from SlowFast tutorial; requires pytorchvideo + fvcore + pyav)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">hub</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"facebookresearch/pytorchvideo"</span><span class="p">,</span> <span class="s2">"slowfast_r50"</span><span class="p">,</span> <span class="n">pretrained</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For day-to-day lab work, Annolid now builds these capabilities directly into the main package:</p>
+<ul class="simple">
+<li><p><strong>Mask-scoped Farnebäck optical flow &amp; freezing bouts</strong>: see <a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html"><span class="std std-doc">Freezing &amp; Dense Motion Assays</span></a>.</p></li>
+<li><p><strong>Polygon/pose Temporal Convolutional Network (TCN) classifiers &amp; 1-second VLM ethogram labeling</strong>: see <a class="reference internal" href="../tutorials/Behavior_classification.html"><span class="std std-doc">Behavior Scoring &amp; Ethograms</span></a> and <a class="reference internal" href="../tutorials/TCN_behavior_classification.html"><span class="std std-doc">TCN Behavior Classification</span></a>.</p></li>
+</ul>
+</section>
+<section id="zero-shot-masking-prototypes-legacy-detectron2-yolact-reference">
+<h3>6. Zero-Shot Masking Prototypes &amp; Legacy Detectron2 / YOLACT Reference<a class="headerlink" href="#zero-shot-masking-prototypes-legacy-detectron2-yolact-reference" title="Link to this heading">#</a></h3>
+<p>Earlier prototype notebooks (<code class="docutils literal notranslate"><span class="pre">zero_shot_object_detection_and_tracking_with_grounding_dino.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">automatic_mask_generator_example.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">yolov8_tracking_tutorial.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">Follow_Anything.ipynb</span></code>) cloned external repositories in Colab. Today, Annolid integrates <strong>SAM AI-Polygons</strong>, <strong>Grounding DINO → SAM text prompts</strong>, <strong>SAM3</strong>, <strong>Cutie</strong>, <strong>INSID3</strong>, and <strong>YOLO11/YOLO26</strong> natively inside the desktop GUI and <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code>.</p>
+<p>For labs maintaining legacy <strong>Detectron2</strong> Mask R-CNN or <strong>PointRend</strong> datasets (<code class="docutils literal notranslate"><span class="pre">Annolid_on_Detectron2_Tutorial.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">PointRend_in_Detectron2_Tutorial.ipynb</span></code>), the core dataset-registration pattern is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example only — requires detectron2 installed in a compatible CUDA/PyTorch environment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detectron2.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_cfg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detectron2.data.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_coco_instances</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detectron2.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultPredictor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detectron2</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_zoo</span>
+
+<span class="n">register_coco_instances</span><span class="p">(</span><span class="s2">"annolid_train"</span><span class="p">,</span> <span class="p">{},</span> <span class="s2">"/path/to/train/annotations.json"</span><span class="p">,</span> <span class="s2">"/path/to/train"</span><span class="p">)</span>
+<span class="n">register_coco_instances</span><span class="p">(</span><span class="s2">"annolid_val"</span><span class="p">,</span> <span class="p">{},</span> <span class="s2">"/path/to/valid/annotations.json"</span><span class="p">,</span> <span class="s2">"/path/to/valid"</span><span class="p">)</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">get_cfg</span><span class="p">()</span>
+<span class="n">cfg</span><span class="o">.</span><span class="n">merge_from_file</span><span class="p">(</span>
+    <span class="n">model_zoo</span><span class="o">.</span><span class="n">get_config_file</span><span class="p">(</span><span class="s2">"COCO-InstanceSegmentation/mask_rcnn_R_50_FPN_3x.yaml"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">WEIGHTS</span> <span class="o">=</span> <span class="s2">"/path/to/model_final.pth"</span>
+<span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">ROI_HEADS</span><span class="o">.</span><span class="n">NUM_CLASSES</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">ROI_HEADS</span><span class="o">.</span><span class="n">SCORE_THRESH_TEST</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">predictor</span> <span class="o">=</span> <span class="n">DefaultPredictor</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Migrating off Detectron2 or YOLACT (<code class="docutils literal notranslate"><span class="pre">Train_networks_tutorial_v1.0.1.ipynb</span></code>)?</strong> Export your LabelMe or COCO annotations directly to YOLO format via <strong><code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">→</span> <span class="pre">Convert</span> <span class="pre">Labelme</span> <span class="pre">to</span> <span class="pre">YOLO</span> <span class="pre">format</span></code></strong> (or <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">index-to-yolo</span></code>), or track directly from a single seed frame with <a class="reference internal" href="tracking_with_Cutie.html"><span class="std std-doc">Cutie</span></a> or <a class="reference internal" href="../tutorials/SAM3_video_tracking.html"><span class="std std-doc">SAM3</span></a>.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="complete-migration-index-docs-tutorials-ipynb">
+<h2>Complete Migration Index (<code class="docutils literal notranslate"><span class="pre">docs/tutorials/*.ipynb</span></code>)<a class="headerlink" href="#complete-migration-index-docs-tutorials-ipynb" title="Link to this heading">#</a></h2>
+<p>Every historical notebook in <code class="docutils literal notranslate"><span class="pre">docs/tutorials/</span></code> is preserved at its original GitHub path for backward compatibility with external links and Colab badges, and mapped to its current home below:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source Notebook (<code class="docutils literal notranslate"><span class="pre">docs/tutorials/</span></code>)</p></th>
+<th class="head"><p>Classification</p></th>
+<th class="head"><p>Current Destination</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Extract_frames_from_a_video.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook</p></td>
+<td><p><a class="reference internal" href="../tutorials/Extract_frames_from_a_video.html"><span class="std std-doc">Extract Frames from a Video</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_post_processing_distances.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook</p></td>
+<td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_distances.html"><span class="std std-doc">Inter-Instance Distances &amp; Kinematics</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_post_processing_fix_left_right_switch.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook</p></td>
+<td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html"><span class="std std-doc">Fix Left/Right Label Switches &amp; Gaps</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_post_processinng_masks_ious_and_areas.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook</p></td>
+<td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html"><span class="std std-doc">Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_batch_post_processinng_tracking_csv_for_masks_ious_and_areas.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook (consolidated)</p></td>
+<td><p><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html"><span class="std std-doc">Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Digging_Analysis_tutorial.ipynb</span></code></p></td>
+<td><p>Runnable Book Notebook</p></td>
+<td><p><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html"><span class="std std-doc">Digging Bout &amp; ROI Overlap Analysis</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_Colab_Train_and_Inference.ipynb</span></code></p></td>
+<td><p>Active Colab GPU Notebook</p></td>
+<td><p><a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Google Colab Guide</span></a> · <a class="reference external" href="https://colab.research.google.com/github/healthonrails/annolid/blob/main/docs/tutorials/Annolid_Colab_Train_and_Inference.ipynb">Open in Colab</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_Instance_Segmentation_on_YOLO_Tutorial.ipynb</span></code></p></td>
+<td><p>Active Colab GPU Notebook</p></td>
+<td><p><a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Google Colab Guide</span></a> · <a class="reference external" href="https://colab.research.google.com/github/healthonrails/annolid/blob/main/docs/tutorials/Annolid_Instance_Segmentation_on_YOLO_Tutorial.ipynb">Open in Colab</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_Pose_Estimation_on_YOLO_Tutorial.ipynb</span></code></p></td>
+<td><p>Active Colab GPU Notebook</p></td>
+<td><p><a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Google Colab Guide</span></a> · <a class="reference external" href="https://colab.research.google.com/github/healthonrails/annolid/blob/main/docs/tutorials/Annolid_Pose_Estimation_on_YOLO_Tutorial.ipynb">Open in Colab</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">YOLO_SAHI_inference_for_ultralytics.ipynb</span></code></p></td>
+<td><p>Active Colab GPU Notebook / Example</p></td>
+<td><p>Recipe 1 above · <a class="reference external" href="https://colab.research.google.com/github/healthonrails/annolid/blob/main/docs/tutorials/YOLO_SAHI_inference_for_ultralytics.ipynb">Open in Colab</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_video_batch_inference.ipynb</span></code></p></td>
+<td><p>Example Code Recipe (Cloud/Legacy)</p></td>
+<td><p>Recipe 2 above · <a class="reference internal" href="Expert_mode_CLI_tools.html"><span class="std std-doc">Power-User CLI</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_inference_ray_cluster.ipynb</span></code></p></td>
+<td><p>Example Code Recipe (Cluster)</p></td>
+<td><p>Recipe 2 above</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_model_evaluation.ipynb</span></code></p></td>
+<td><p>Example Code Recipe (FiftyOne)</p></td>
+<td><p>Recipe 3 above · <a class="reference internal" href="../tutorials/Reporting_and_track_qc.html"><span class="std std-doc">Track QC &amp; Reports</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_Video_Embeddings.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Superseded</p></td>
+<td><p>Recipe 4 above · <a class="reference internal" href="../tutorials/Frame_search_and_identity_repair.html"><span class="std std-doc">Frame Search &amp; Identity Repair</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RAFT_optical_flow.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Superseded</p></td>
+<td><p>Recipe 5 above · <a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html"><span class="std std-doc">Freezing &amp; Dense Motion Assays</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Self_supervised_optical_flow_estimation.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Research</p></td>
+<td><p>Recipe 5 above · <a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html"><span class="std std-doc">Freezing &amp; Dense Motion Assays</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_behavior_video_classification_on_slowfast.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Superseded</p></td>
+<td><p>Recipe 5 above · <a class="reference internal" href="../tutorials/TCN_behavior_classification.html"><span class="std std-doc">TCN Behavior Classification</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zero_shot_object_detection_and_tracking_with_grounding_dino.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Integrated</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="labelling_images.html"><span class="std std-doc">Labeling Instances</span></a> &amp; <a class="reference internal" href="../tutorials/SAM3_video_tracking.html"><span class="std std-doc">SAM3</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">automatic_mask_generator_example.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Integrated</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="labelling_images.html"><span class="std std-doc">Labeling Instances</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">yolov8_tracking_tutorial.ipynb</span></code></p></td>
+<td><p>Example Code Recipe / Integrated</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="model_training.html"><span class="std std-doc">Model Training</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Follow_Anything.ipynb</span></code></p></td>
+<td><p>Example Code Recipe (External)</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="../tutorials/Realtime_and_multicamera.html"><span class="std std-doc">Realtime &amp; Multi-Camera</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Annolid_on_Detectron2_Tutorial.ipynb</span></code></p></td>
+<td><p>Legacy Colab / Example Code</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="Annolid_on_Google_Colab.html"><span class="std std-doc">Google Colab Guide</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PointRend_in_Detectron2_Tutorial.ipynb</span></code></p></td>
+<td><p>Legacy Example Code</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="model_training.html"><span class="std std-doc">Model Training</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Train_networks_tutorial_v1.0.1.ipynb</span></code></p></td>
+<td><p>Legacy Example Code (YOLACT)</p></td>
+<td><p>Recipe 6 above · <a class="reference internal" href="model_training.html"><span class="std std-doc">Model Training</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="quick_reference_cheatsheet.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quick Reference: Shortcuts, Files &amp; Recipes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="troubleshooting_and_faq.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Troubleshooting &amp; Frequently Asked Questions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runnable-jupyter-book-notebooks">Runnable Jupyter Book Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-code-recipes-non-runnable-external-cloud-workflows">Example Code Recipes (Non-Runnable / External / Cloud Workflows)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloud-gpu-training-sliced-inference-yolo-sahi">1. Cloud GPU Training &amp; Sliced Inference (YOLO &amp; SAHI)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-video-inference-distributed-worker-serving">2. Batch Video Inference &amp; Distributed Worker Serving</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-evaluation-fiftyone-built-in-pose-evaluation">3. Model Evaluation (FiftyOne &amp; Built-In Pose Evaluation)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#video-embeddings-natural-language-behavior-search">4. Video Embeddings &amp; Natural-Language Behavior Search</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optical-flow-supervised-video-behavior-classification">5. Optical Flow &amp; Supervised Video Behavior Classification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-masking-prototypes-legacy-detectron2-yolact-reference">6. Zero-Shot Masking Prototypes &amp; Legacy Detectron2 / YOLACT Reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-migration-index-docs-tutorials-ipynb">Complete Migration Index (<code class="docutils literal notranslate"><span class="pre">docs/tutorials/*.ipynb</span></code>)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chen Yang, Jeremy Forest, Matthew Einhorn, Thomas Cleland
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2020–2026 Computational Physiology Laboratory · Annolid Contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+  Looking for the full reference portal? Visit
+  <a href="https://annolid.com/portal/">Annolid Docs Portal</a> or
+  <a href="https://annolid.com/">annolid.com</a>.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

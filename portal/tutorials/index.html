@@ -1400,13 +1400,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#notebook-tutorials-in-docstutorials" class="md-nav__link">
+  <a href="#notebook-tutorials-example-code-recipes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Notebook Tutorials in docs/tutorials/
+        Notebook Tutorials &amp; Example Code Recipes
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Notebook Tutorials &amp; Example Code Recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#locally-runnable-jupyter-book-notebooks-booktutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Locally Runnable Jupyter Book Notebooks (book/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-google-colab-gpu-notebooks-docstutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Google Colab GPU Notebooks (docs/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-external-framework-example-notebooks-docstutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy &amp; External-Framework Example Notebooks (docs/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3116,13 +3155,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#notebook-tutorials-in-docstutorials" class="md-nav__link">
+  <a href="#notebook-tutorials-example-code-recipes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Notebook Tutorials in docs/tutorials/
+        Notebook Tutorials &amp; Example Code Recipes
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Notebook Tutorials &amp; Example Code Recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#locally-runnable-jupyter-book-notebooks-booktutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Locally Runnable Jupyter Book Notebooks (book/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-google-colab-gpu-notebooks-docstutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Google Colab GPU Notebooks (docs/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-external-framework-example-notebooks-docstutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy &amp; External-Framework Example Notebooks (docs/tutorials/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3324,21 +3402,27 @@
 <li><a href="../cowtracker/">CoWTracker point tracking</a></li>
 <li><a href="../atlas_overlay_workflow/">Large TIFF and atlas overlays</a></li>
 </ul>
-<h2 id="notebook-tutorials-in-docstutorials">Notebook Tutorials in <code>docs/tutorials/</code><a class="headerlink" href="#notebook-tutorials-in-docstutorials" title="Permanent link">&para;</a></h2>
-<p>Representative notebooks currently tracked in the repo:</p>
+<h2 id="notebook-tutorials-example-code-recipes">Notebook Tutorials &amp; Example Code Recipes<a class="headerlink" href="#notebook-tutorials-example-code-recipes" title="Permanent link">&para;</a></h2>
+<p>Annolid separates <strong>locally runnable Jupyter notebooks</strong> from <strong>cloud-GPU Colab notebooks</strong> and <strong>historical/external example snippets</strong>:</p>
+<h3 id="locally-runnable-jupyter-book-notebooks-booktutorials">Locally Runnable Jupyter Book Notebooks (<code>book/tutorials/</code>)<a class="headerlink" href="#locally-runnable-jupyter-book-notebooks-booktutorials" title="Permanent link">&para;</a></h3>
+<p>Each notebook below runs offline in a standard Annolid Python environment (auto-generating synthetic demo inputs when no custom path is set) and is published in <a href="https://annolid.com/book/">The Annolid Book</a>:</p>
+<ul>
+<li><code>book/tutorials/Extract_frames_from_a_video.ipynb</code> — smart frame sampling (<code>uniform</code>, <code>kmeans</code>, <code>flow</code>), explicit indices, and batch folders</li>
+<li><code>book/tutorials/Annolid_post_processing_distances.ipynb</code> — gap filling, IQR outlier filtering, path length, speed, pairwise distances, <code>TrackingResultsAnalyzer</code>, and <code>analyze_kinematics</code></li>
+<li><code>book/tutorials/Annolid_post_processing_fix_left_right_switch.ipynb</code> — midline swap repair, static landmark mode fill, rolling-window gap repair, and <code>evaluate_track_qc</code></li>
+<li><code>book/tutorials/Annolid_post_processing_masks_ious_and_areas.ipynb</code> — COCO RLE mask areas/perimeters, IoU overlap merging, and batch CSV cleanup (consolidates both single-file and batch mask post-processing tutorials)</li>
+<li><code>book/tutorials/Digging_Analysis_tutorial.ipynb</code> — timestamp conversions, smoothed <code>rat</code>–<code>cup</code> mask IoU bout onset detection, and CSV export</li>
+</ul>
+<h3 id="active-google-colab-gpu-notebooks-docstutorials">Active Google Colab GPU Notebooks (<code>docs/tutorials/</code>)<a class="headerlink" href="#active-google-colab-gpu-notebooks-docstutorials" title="Permanent link">&para;</a></h3>
+<p>Launch these GPU-backed workflows directly in Google Colab (see <a href="../google_colab/">Google Colab Training and Inference</a>):</p>
 <ul>
 <li><code>docs/tutorials/Annolid_Colab_Train_and_Inference.ipynb</code></li>
-<li><code>docs/tutorials/Extract_frames_from_a_video.ipynb</code></li>
-<li><code>docs/tutorials/yolov8_tracking_tutorial.ipynb</code></li>
-<li><code>docs/tutorials/Annolid_video_batch_inference.ipynb</code></li>
-<li><code>docs/tutorials/Annolid_model_evaluation.ipynb</code></li>
-<li><code>docs/tutorials/Annolid_Pose_Estimation_on_YOLO_Tutorial.ipynb</code></li>
 <li><code>docs/tutorials/Annolid_Instance_Segmentation_on_YOLO_Tutorial.ipynb</code></li>
+<li><code>docs/tutorials/Annolid_Pose_Estimation_on_YOLO_Tutorial.ipynb</code></li>
 <li><code>docs/tutorials/YOLO_SAHI_inference_for_ultralytics.ipynb</code></li>
-<li><code>docs/tutorials/zero_shot_object_detection_and_tracking_with_grounding_dino.ipynb</code></li>
-<li><code>docs/tutorials/RAFT_optical_flow.ipynb</code></li>
-<li><code>docs/tutorials/Annolid_behavior_video_classification_on_slowfast.ipynb</code></li>
 </ul>
+<h3 id="legacy-external-framework-example-notebooks-docstutorials">Legacy &amp; External-Framework Example Notebooks (<code>docs/tutorials/</code>)<a class="headerlink" href="#legacy-external-framework-example-notebooks-docstutorials" title="Permanent link">&para;</a></h3>
+<p>Historical notebooks depending on Detectron2, YOLACT, Ray Serve, FiftyOne, SlowFast, RAFT, or third-party Colab repositories remain in <code>docs/tutorials/</code> for link compatibility. Distilled copy-paste example code and modern <code>annolid-run</code> replacements for all 24 notebooks are available in the <a href="https://annolid.com/book/content/example_code_recipes.html">Example Code Recipes &amp; Notebook Migration Guide</a>.</p>
 <h2 id="how-to-choose">How To Choose<a class="headerlink" href="#how-to-choose" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Start with the GUI/video workflow if you are labeling or reviewing data interactively.</li>

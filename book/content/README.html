@@ -230,6 +230,7 @@
 <li class="toctree-l1"><a class="reference internal" href="high_level_overview.html">How Annolid Works (Technical Overview)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how_to_install.html">Installation Options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quick_reference_cheatsheet.html">Quick Reference: Shortcuts, Files &amp; Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_code_recipes.html">Example Code Recipes &amp; Notebook Migration Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="troubleshooting_and_faq.html">Troubleshooting &amp; Frequently Asked Questions</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Prepare Videos &amp; Annotate</span></p>
@@ -283,6 +284,14 @@
 <li class="toctree-l1"><a class="reference internal" href="prediction_review_agent.html">Annolid Bot &amp; Guided Track Review</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Integrations_mcp_cloud_memory.html">Integrations: MCP, Memory, Cloud Storage &amp; Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Expert_mode_CLI_tools.html">Power-User CLI (<code class="docutils literal notranslate"><span class="pre">annolid</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive Jupyter Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Extract_frames_from_a_video.html">Extract Frames from a Video</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_distances.html">Post-Processing: Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="nav bd-sidenav">
@@ -602,8 +611,8 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Start Here</strong></p></td>
-<td><p>What Annolid does, how the pipeline fits together, tabbed installation, lab-bench cheat sheet, and FAQ.</p></td>
-<td><p><a class="reference internal" href="introduction.html"><span class="std std-doc">Introduction</span></a> · <a class="reference internal" href="how_to_install.html"><span class="std std-doc">Installation</span></a> · <a class="reference internal" href="quick_reference_cheatsheet.html"><span class="std std-doc">Cheat Sheet</span></a> · <a class="reference internal" href="troubleshooting_and_faq.html"><span class="std std-doc">FAQ</span></a></p></td>
+<td><p>What Annolid does, how the pipeline fits together, tabbed installation, lab-bench cheat sheet, example code recipes, and FAQ.</p></td>
+<td><p><a class="reference internal" href="introduction.html"><span class="std std-doc">Introduction</span></a> · <a class="reference internal" href="how_to_install.html"><span class="std std-doc">Installation</span></a> · <a class="reference internal" href="quick_reference_cheatsheet.html"><span class="std std-doc">Cheat Sheet</span></a> · <a class="reference internal" href="example_code_recipes.html"><span class="std std-doc">Example Code Recipes</span></a> · <a class="reference internal" href="troubleshooting_and_faq.html"><span class="std std-doc">FAQ</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Prepare Videos &amp; Annotate</strong></p></td>
 <td><p>Batch downsample &amp; crop folders, label polygons/keypoints with SAM clicks or text prompts, merge shapes, and reorder lists.</p></td>
@@ -629,7 +638,11 @@
 <td><p>Annolid Bot slash commands (<code class="docutils literal notranslate"><span class="pre">/track</span></code>, <code class="docutils literal notranslate"><span class="pre">/qc</span></code>, <code class="docutils literal notranslate"><span class="pre">/stats</span></code>, <code class="docutils literal notranslate"><span class="pre">/report</span></code>, <code class="docutils literal notranslate"><span class="pre">/sim2real</span></code>), MCP servers, LanceDB Memory, Google/Box integrations, security audits, and <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code> CLI.</p></td>
 <td><p><a class="reference internal" href="prediction_review_agent.html"><span class="std std-doc">Annolid Bot</span></a> · <a class="reference internal" href="../tutorials/Integrations_mcp_cloud_memory.html"><span class="std std-doc">MCP, Memory &amp; Security</span></a> · <a class="reference internal" href="Expert_mode_CLI_tools.html"><span class="std std-doc">CLI Reference</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Resources &amp; Community</strong></p></td>
+<tr class="row-odd"><td><p><strong>Interactive Jupyter Notebooks</strong></p></td>
+<td><p>Self-contained, locally runnable <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> tutorials for frame extraction, distances/kinematics, left/right swap repair, mask IoU merging, and digging bout analysis.</p></td>
+<td><p><a class="reference internal" href="../tutorials/Extract_frames_from_a_video.html"><span class="std std-doc">Extract Frames Notebook</span></a> · <a class="reference internal" href="../tutorials/Annolid_post_processing_distances.html"><span class="std std-doc">Distances Notebook</span></a> · <a class="reference internal" href="example_code_recipes.html"><span class="std std-doc">All Recipes &amp; Migration Index</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Resources &amp; Community</strong></p></td>
 <td><p>ModelZoo datasets, YouTube tutorials, citation BibTeX, publications using Annolid, contributing, and license.</p></td>
 <td><p><a class="reference internal" href="annolid_zoo.html"><span class="std std-doc">ModelZoo</span></a> · <a class="reference internal" href="cite_annolid.html"><span class="std std-doc">Cite Annolid</span></a></p></td>
 </tr>
@@ -645,6 +658,8 @@
 <p><strong>Book vs. Docs Portal:</strong> This book is designed for step-by-step, visual, chapter-style learning. For exhaustive CLI flags, API contracts, MCP/security references, and operational docs, visit the <a class="reference external" href="https://annolid.com/portal/">Annolid Docs Portal</a>.</p>
 </div>
 </section>
+<div class="toctree-wrapper compound">
+</div>
 <div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">

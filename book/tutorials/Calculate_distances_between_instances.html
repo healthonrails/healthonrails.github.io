@@ -227,6 +227,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../content/high_level_overview.html">How Annolid Works (Technical Overview)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../content/how_to_install.html">Installation Options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../content/quick_reference_cheatsheet.html">Quick Reference: Shortcuts, Files &amp; Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/example_code_recipes.html">Example Code Recipes &amp; Notebook Migration Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../content/troubleshooting_and_faq.html">Troubleshooting &amp; Frequently Asked Questions</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Prepare Videos &amp; Annotate</span></p>
@@ -280,6 +281,14 @@
 <li class="toctree-l1"><a class="reference internal" href="../content/prediction_review_agent.html">Annolid Bot &amp; Guided Track Review</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Integrations_mcp_cloud_memory.html">Integrations: MCP, Memory, Cloud Storage &amp; Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../content/Expert_mode_CLI_tools.html">Power-User CLI (<code class="docutils literal notranslate"><span class="pre">annolid</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive Jupyter Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Extract_frames_from_a_video.html">Extract Frames from a Video</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_distances.html">Post-Processing: Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="nav bd-sidenav">
@@ -572,7 +581,7 @@ annolid-run<span class="w"> </span>kinematics<span class="w"> </span>mouse083_tr
 <p class="admonition-title">Tip</p>
 <p><strong>Converting pixels to millimeters or centimeters:</strong> Measure a known arena edge (for example a <code class="docutils literal notranslate"><span class="pre">40</span> <span class="pre">cm</span></code> box wall spanning <code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">px</span></code> → <code class="docutils literal notranslate"><span class="pre">12.5</span> <span class="pre">px/cm</span></code>), then divide pixel distances by <code class="docutils literal notranslate"><span class="pre">12.5</span></code> — or pass <code class="docutils literal notranslate"><span class="pre">--px-per-cm</span> <span class="pre">12.5</span></code> (or <code class="docutils literal notranslate"><span class="pre">--calibration</span> <span class="pre">arena_cal.json</span></code>) directly to <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">kinematics</span></code> and <code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">report</span></code>.</p>
 </div>
-<p>Next: put Track QC, kinematics, zones, ethograms, IRR, and cohort stats together in <a class="reference internal" href="Reporting_and_track_qc.html"><span class="std std-doc">Track QC, Statistics &amp; HTML5 Reports</span></a>.</p>
+<p>Next: run this workflow interactively in the <a class="reference internal" href="Annolid_post_processing_distances.html"><span class="std std-doc">Inter-Instance Distances &amp; Kinematics notebook</span></a>, or put Track QC, kinematics, zones, ethograms, IRR, and cohort stats together in <a class="reference internal" href="Reporting_and_track_qc.html"><span class="std std-doc">Track QC, Statistics &amp; HTML5 Reports</span></a>.</p>
 </section>
 </section>
 
