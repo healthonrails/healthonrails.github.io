@@ -502,8 +502,16 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effortless-ai-assisted-labeling-sam-ai-polygons">Effortless AI-Assisted Labeling (SAM AI-Polygons)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-you-label">What Can You Label?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-shape-tool">Choosing the Right Shape Tool</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-labeling-examples">Worked Labeling Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-1-mouse-interacting-with-an-object">Example 1: Mouse Interacting with an Object</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-multi-animal-social-assay-residentintruder">Example 2: Multi-Animal Social Assay (Resident–Intruder)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-3-spatial-zones-place-preference">Example 3: Spatial Zones &amp; Place Preference</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-by-step-label-your-first-seed-frame">Step-by-Step: Label Your First Seed Frame</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#naming-rule-individual-tracking-vs-class-generalization">Naming Rule: Individual Tracking vs. Class Generalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls-export-gotchas">Common Pitfalls &amp; Export Gotchas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-frames-should-you-label">How Many Frames Should You Label?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorials">Video Tutorials</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#labeling-zones-saving-labels-in-annolid">Labeling zones &amp; saving labels in Annolid</a></li>
@@ -553,6 +561,95 @@
 <p><span class="caption-number">Fig. 11 </span><span class="caption-text">The Annolid annotation workspace combining whole-body polygons, anatomical keypoints, the active behavior badge (<code class="docutils literal notranslate"><span class="pre">•</span> <span class="pre">investigation</span></code>), and synchronized right-hand docks.</span><a class="headerlink" href="#label-modern-workspace" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="choosing-the-right-shape-tool">
+<h2>Choosing the Right Shape Tool<a class="headerlink" href="#choosing-the-right-shape-tool" title="Link to this heading">#</a></h2>
+<p>Picking the right shape upfront keeps your annotations clean and compatible with tracking, pose, and COCO/YOLO export:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape Tool</p></th>
+<th class="head"><p>Shortcut</p></th>
+<th class="head"><p>How to Draw</p></th>
+<th class="head"><p>Best Used For</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>AI-Polygon</strong></p></td>
+<td><p>Right-click → <code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">AI-Polygon</span></code></p></td>
+<td><p>Click foreground points (<code class="docutils literal notranslate"><span class="pre">Shift+Click</span></code> to exclude background), then <code class="docutils literal notranslate"><span class="pre">Ctrl+Left-Click</span></code> (<code class="docutils literal notranslate"><span class="pre">Cmd+Click</span></code>) to finish</p></td>
+<td><p>Fast, tight outlines of animals and irregular arena objects</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Polygon</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+N</span></code></p></td>
+<td><p>Click <strong>at least 3 distinct vertices</strong>; click vertex 1, double-click, or press <code class="docutils literal notranslate"><span class="pre">Enter</span></code> to close</p></td>
+<td><p>Manual outlines of animals, novel objects, or irregular zones</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Rectangle</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code></p></td>
+<td><p><strong>Two clicks</strong>: click one corner, move the cursor, and click the opposite corner <em>(not click-and-drag)</em></p></td>
+<td><p>Interaction/contact regions, bounding-box detection datasets, rectangular chambers</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Oriented Rectangle</strong></p></td>
+<td><p>Edit menu / toolbar</p></td>
+<td><p>3 clicks (first edge + perpendicular extent); <code class="docutils literal notranslate"><span class="pre">Shift+Drag</span></code> a corner to rotate</p></td>
+<td><p>Rotated boxes for elongated animals or oriented objects</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Point</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+I</span></code> (or Keypoint Sequencer <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+K</span></code>)</p></td>
+<td><p>Single click per landmark (<code class="docutils literal notranslate"><span class="pre">Shift+Click</span></code> marks occluded <code class="docutils literal notranslate"><span class="pre">v=1</span></code>)</p></td>
+<td><p>Anatomical keypoints (<code class="docutils literal notranslate"><span class="pre">nose</span></code>, <code class="docutils literal notranslate"><span class="pre">ears</span></code>, <code class="docutils literal notranslate"><span class="pre">tail_base</span></code>) — never use Polygon mode for single points</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Circle</strong> / <strong>Circle (3-Point)</strong></p></td>
+<td><p>Edit menu / toolbar</p></td>
+<td><p>Center + edge click, or 3 circumference clicks</p></td>
+<td><p>Circular dishes, cylinders, burrow openings, circular zones</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Line</strong> / <strong>Line Strip</strong></p></td>
+<td><p>Edit menu / toolbar</p></td>
+<td><p>2 clicks (Line) or multi-click + <code class="docutils literal notranslate"><span class="pre">Ctrl+Click</span></code> / double-click (Line Strip)</p></td>
+<td><p>Scale bars, arena dividers, open midline traces</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Flags &amp; Timeline</strong></p></td>
+<td><p><strong>Flags</strong> / <strong>Timeline</strong> docks</p></td>
+<td><p>Toggle checkboxes or mark start/stop intervals</p></td>
+<td><p>Temporal behavior bouts (<code class="docutils literal notranslate"><span class="pre">grooming</span></code>, <code class="docutils literal notranslate"><span class="pre">rearing</span></code>, <code class="docutils literal notranslate"><span class="pre">investigation</span></code>, <code class="docutils literal notranslate"><span class="pre">freezing</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="worked-labeling-examples">
+<h2>Worked Labeling Examples<a class="headerlink" href="#worked-labeling-examples" title="Link to this heading">#</a></h2>
+<p>If you are unsure how to break a behavioral assay into shapes, start from these proven patterns:</p>
+<section id="example-1-mouse-interacting-with-an-object">
+<h3>Example 1: Mouse Interacting with an Object<a class="headerlink" href="#example-1-mouse-interacting-with-an-object" title="Link to this heading">#</a></h3>
+<p>Suppose you want to label a mouse investigating a novel object (such as a block, cup, or teaball):</p>
+<ol class="arabic simple">
+<li><p><strong>Use a Polygon (or AI-Polygon)</strong> to outline the mouse (<code class="docutils literal notranslate"><span class="pre">mouse</span></code>).</p></li>
+<li><p><strong>Use a second Polygon (or AI-Polygon)</strong> to outline the object (<code class="docutils literal notranslate"><span class="pre">object</span></code> or <code class="docutils literal notranslate"><span class="pre">novel_object</span></code>).</p></li>
+<li><p><strong>Use a Rectangle (<code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code>)</strong> enclosing the mouse + object contact region to label the interaction (<code class="docutils literal notranslate"><span class="pre">interaction</span></code> or <code class="docutils literal notranslate"><span class="pre">object_investigation</span></code>) on frames where contact occurs.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Non-interacting frame:   mouse (polygon), object (polygon)
+Interacting frame:       mouse (polygon), object (polygon), interaction (rectangle)
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you also want exact ethogram bout durations or nose-to-object distances, pair your <code class="docutils literal notranslate"><span class="pre">mouse</span></code> and <code class="docutils literal notranslate"><span class="pre">object</span></code> polygons with a <code class="docutils literal notranslate"><span class="pre">nose</span></code> <strong>Point</strong> (<code class="docutils literal notranslate"><span class="pre">Ctrl+I</span></code>) and score temporal bouts in the <strong>Flags</strong> / <strong>Timeline</strong> dock.</p>
+</div>
+</section>
+<section id="example-2-multi-animal-social-assay-residentintruder">
+<h3>Example 2: Multi-Animal Social Assay (Resident–Intruder)<a class="headerlink" href="#example-2-multi-animal-social-assay-residentintruder" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Individual tracking (Cutie / SAM3 / DINOv3)</strong>: Outline each animal with a <strong>Polygon</strong> using a distinct identity label (<code class="docutils literal notranslate"><span class="pre">resident</span></code>, <code class="docutils literal notranslate"><span class="pre">intruder</span></code> or <code class="docutils literal notranslate"><span class="pre">mouse_1</span></code>, <code class="docutils literal notranslate"><span class="pre">mouse_2</span></code>), and optionally add a <strong>Rectangle</strong> for spatial contact regions or <strong>Flags / Timeline</strong> bouts for ethograms (<code class="docutils literal notranslate"><span class="pre">investigation</span></code>, <code class="docutils literal notranslate"><span class="pre">mount</span></code>).</p></li>
+<li><p><strong>Multi-animal pose</strong>: Assign a matching numeric <code class="docutils literal notranslate"><span class="pre">group_id</span></code> (for example <code class="docutils literal notranslate"><span class="pre">1</span></code> for <code class="docutils literal notranslate"><span class="pre">resident</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code> for <code class="docutils literal notranslate"><span class="pre">intruder</span></code>) to each animal’s body polygon and all of its <strong>Point</strong> keypoints (<code class="docutils literal notranslate"><span class="pre">nose</span></code>, <code class="docutils literal notranslate"><span class="pre">left_ear</span></code>, <code class="docutils literal notranslate"><span class="pre">right_ear</span></code>, <code class="docutils literal notranslate"><span class="pre">tail_base</span></code>).</p></li>
+<li><p><strong>General class detector</strong>: If you are training a detector to recognize <em>any</em> mouse across new cages, use the shared class label <code class="docutils literal notranslate"><span class="pre">mouse</span></code> on every animal (with distinct <code class="docutils literal notranslate"><span class="pre">group_id</span></code>s).</p></li>
+</ul>
+</section>
+<section id="example-3-spatial-zones-place-preference">
+<h3>Example 3: Spatial Zones &amp; Place Preference<a class="headerlink" href="#example-3-spatial-zones-place-preference" title="Link to this heading">#</a></h3>
+<p>Draw chambers or ports (<code class="docutils literal notranslate"><span class="pre">left_chamber</span></code>, <code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">right_chamber</span></code>) through <strong>Video Tools → Zones</strong> using <strong>Polygon</strong>, <strong>Rectangle</strong>, or <strong>Circle</strong>, and save them once as <code class="docutils literal notranslate"><span class="pre">&lt;rig&gt;_zones.json</span></code>. Zone shapes carry <code class="docutils literal notranslate"><span class="pre">semantic_type=zone</span></code> so Annolid excludes them automatically from COCO/YOLO animal training exports.</p>
+</section>
 </section>
 <section id="step-by-step-label-your-first-seed-frame">
 <h2>Step-by-Step: Label Your First Seed Frame<a class="headerlink" href="#step-by-step-label-your-first-seed-frame" title="Link to this heading">#</a></h2>
@@ -618,6 +715,49 @@
 <p class="admonition-title">Warning</p>
 <p>If you manually edit a saved <code class="docutils literal notranslate"><span class="pre">labels.txt</span></code> file outside Annolid, keep the first two header lines (<code class="docutils literal notranslate"><span class="pre">__ignore__</span></code> and <code class="docutils literal notranslate"><span class="pre">_background_</span></code>) intact if they are present.</p>
 </div>
+</section>
+<section id="common-pitfalls-export-gotchas">
+<h2>Common Pitfalls &amp; Export Gotchas<a class="headerlink" href="#common-pitfalls-export-gotchas" title="Link to this heading">#</a></h2>
+<p>Avoid these frequent mistakes before running tracking or exporting to COCO/YOLO:</p>
+<ol class="arabic simple">
+<li><p><strong>Triple-clicking in Polygon mode thinking it creates a point</strong>:</p>
+<ul class="simple">
+<li><p>Rapidly clicking in <strong>Polygon</strong> mode (<code class="docutils literal notranslate"><span class="pre">Ctrl+N</span></code>) looks like a dot on screen, but in legacy LabelMe it creates a degenerate <strong>1- or 2-point polygon</strong>. External <code class="docutils literal notranslate"><span class="pre">labelme2coco</span></code> scripts fail on export because COCO polygons require <strong>at least 3 vertices (6 coordinates)</strong> and non-zero area.</p></li>
+<li><p><strong>Fix</strong>: Always switch to <strong>Point</strong> mode (<code class="docutils literal notranslate"><span class="pre">Ctrl+I</span></code>) for single-point landmarks/keypoints. Annolid’s canvas prevents closing a polygon with fewer than <strong>3 distinct vertices</strong> (press <code class="docutils literal notranslate"><span class="pre">Backspace</span></code>/<code class="docutils literal notranslate"><span class="pre">Delete</span></code> to remove the last vertex or <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to cancel an unfinished shape), and Annolid’s built-in <code class="docutils literal notranslate"><span class="pre">labelme2coco</span></code> converter logs a warning and skips legacy <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">3</span></code>-vertex polygons rather than crashing—review export logs and fix any flagged JSONs so annotations are not omitted.</p></li>
+</ul>
+</li>
+<li><p><strong>Clicking and dragging to draw a Rectangle</strong>:</p>
+<ul class="simple">
+<li><p><strong>Rectangle</strong> (<code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code>) uses <strong>two separate clicks</strong> (click corner 1, move the mouse, click opposite corner 2)—not click-and-drag. Clicking twice in the same place creates a zero-area box.</p></li>
+</ul>
+</li>
+<li><p><strong>Using too few or too many polygon vertices</strong>:</p>
+<ul class="simple">
+<li><p>Fewer than 3 vertices is invalid, while tracing 100+ vertices slows editing and bloats JSON files. Aim for roughly <strong>8–25 vertices</strong> around curved silhouettes, or use <strong>AI-Polygon</strong>.</p></li>
+</ul>
+</li>
+<li><p><strong>Inconsistent label spelling or capitalization</strong>:</p>
+<ul class="simple">
+<li><p>Mixing <code class="docutils literal notranslate"><span class="pre">mouse_1</span></code>, <code class="docutils literal notranslate"><span class="pre">Mouse_1</span></code>, and <code class="docutils literal notranslate"><span class="pre">mouse</span> <span class="pre">1</span></code> splits one target into three separate classes in COCO, YOLO, and CSV exports. Define canonical names once in <code class="docutils literal notranslate"><span class="pre">project.annolid.json</span></code> or <code class="docutils literal notranslate"><span class="pre">labels.txt</span></code> and pick them from the <strong>Labels</strong> list.</p></li>
+</ul>
+</li>
+<li><p><strong>Picking an occluded or touching seed frame</strong>:</p>
+<ul class="simple">
+<li><p>Starting tracking on a frame where two animals overlap can merge masks and trigger immediate ID swaps. Pick a frame where subjects are clearly separated.</p></li>
+</ul>
+</li>
+<li><p><strong>Forgetting <code class="docutils literal notranslate"><span class="pre">group_id</span></code> on multi-animal keypoints</strong>:</p>
+<ul class="simple">
+<li><p>In COCO keypoints export, ungrouped <code class="docutils literal notranslate"><span class="pre">point</span></code> shapes without a <code class="docutils literal notranslate"><span class="pre">group_id</span></code> (or <code class="docutils literal notranslate"><span class="pre">&lt;instance&gt;:</span></code> prefix) merge into a single default instance per frame. Assign the same <code class="docutils literal notranslate"><span class="pre">group_id</span></code> to an animal’s body polygon and its keypoints (or use the <strong>Keypoint Sequencer</strong>).</p></li>
+</ul>
+</li>
+<li><p><strong>Drawing zones as regular shapes</strong>:</p>
+<ul class="simple">
+<li><p>Regular polygons are exported as trainable object classes. Use <strong>Video Tools → Zones</strong> so arena regions carry <code class="docutils literal notranslate"><span class="pre">semantic_type=zone</span></code> and stay excluded from training exports.</p></li>
+</ul>
+</li>
+</ol>
+<p>For the full reference checklist and COCO/YOLO pre-export checks, see the <a class="reference external" href="https://annolid.com/portal/labeling_guide/">Labeling Guide</a> on the Docs Portal and <a class="reference internal" href="../tutorials/COCO_and_data_formats.html"><span class="std std-doc">Data Formats &amp; COCO / YOLO / NDJSON Cookbook</span></a>.</p>
 </section>
 <section id="how-many-frames-should-you-label">
 <h2>How Many Frames Should You Label?<a class="headerlink" href="#how-many-frames-should-you-label" title="Link to this heading">#</a></h2>
@@ -726,8 +866,16 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effortless-ai-assisted-labeling-sam-ai-polygons">Effortless AI-Assisted Labeling (SAM AI-Polygons)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-you-label">What Can You Label?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-shape-tool">Choosing the Right Shape Tool</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-labeling-examples">Worked Labeling Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-1-mouse-interacting-with-an-object">Example 1: Mouse Interacting with an Object</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-multi-animal-social-assay-residentintruder">Example 2: Multi-Animal Social Assay (Resident–Intruder)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-3-spatial-zones-place-preference">Example 3: Spatial Zones &amp; Place Preference</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-by-step-label-your-first-seed-frame">Step-by-Step: Label Your First Seed Frame</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#naming-rule-individual-tracking-vs-class-generalization">Naming Rule: Individual Tracking vs. Class Generalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls-export-gotchas">Common Pitfalls &amp; Export Gotchas</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-frames-should-you-label">How Many Frames Should You Label?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorials">Video Tutorials</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#labeling-zones-saving-labels-in-annolid">Labeling zones &amp; saving labels in Annolid</a></li>

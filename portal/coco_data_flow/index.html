@@ -449,6 +449,8 @@
       
         
       
+        
+      
     
     
     
@@ -511,6 +513,34 @@
     
   
     Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
   
 
     
@@ -3545,6 +3575,7 @@ Annolid also accepts a dataset root and will auto-discover <code>annotations/</c
 <li>when using a YOLO pose model, prefer <code>person_keypoints_*.json</code> over detection-only <code>instances_*.json</code></li>
 <li>DinoKPSEG inputs are COCO pose, not COCO detection</li>
 <li>if your YAML has no <code>names</code>/<code>nc</code>, ensure COCO <code>categories</code> contain valid names for class inference</li>
+<li>when converting from LabelMe JSONs via <code>labelme2coco</code>, every <code>polygon</code> shape must have <strong>at least 3 distinct vertices</strong> (legacy 1- or 2-point polygons—for example from rapid clicking in Polygon mode instead of <strong>Point</strong> mode—are skipped with a warning and error out in external LabelMe COCO scripts); see the <a href="../labeling_guide/#5-common-pitfalls-how-to-avoid-them">Labeling Guide</a> for full annotation hygiene checks</li>
 </ul>
 <h2 id="implementation-note">Implementation Note<a class="headerlink" href="#implementation-note" title="Permanent link">&para;</a></h2>
 <p>The shared COCO implementation lives in <code>annolid/datasets/coco.py</code>.</p>

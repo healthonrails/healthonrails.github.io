@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../installation/">
+        <link rel="next" href="../labeling_guide/">
       
       
         
@@ -451,6 +451,8 @@
       
         
       
+        
+      
     
     
     
@@ -635,6 +637,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3209,7 +3239,7 @@
 <li><code>annolid-run --help</code></li>
 <li>Launch the GUI with <code>annolid</code>.</li>
 <li>Open a short sample video.</li>
-<li>Label one or more instances on a representative frame.</li>
+<li>Label one or more instances on a representative frame (see the <a href="../labeling_guide/">Labeling Guide</a> for shape choices, worked examples, and common pitfalls).</li>
 <li>Run tracking/propagation and review identity consistency.</li>
 <li>Export results for downstream analysis.</li>
 </ol>
@@ -3235,7 +3265,7 @@ annolid-run<span class="w"> </span>list-models
 <li>Review overlap, occlusion, swaps, and high-motion sections early.</li>
 <li>Save LabelMe-compatible JSON files and export any analysis CSVs you need.</li>
 </ul>
-<p>See the <a href="../tutorials/mouse083_resident_intruder_showcase/">Resident-Intruder End-to-End Walkthrough (<code>mouse083_task1_annotator1</code>)</a> for a real worked example with live tracking results, or <a href="../workflows/">Workflows</a> for detailed operating patterns.</p>
+<p>See the <a href="../labeling_guide/">Labeling Guide</a> for detailed examples of what to label (polygons, rectangles for interactions, keypoints, zones) and pitfalls to avoid before COCO/YOLO export, the <a href="../tutorials/mouse083_resident_intruder_showcase/">Resident-Intruder End-to-End Walkthrough (<code>mouse083_task1_annotator1</code>)</a> for a real worked example with live tracking results, or <a href="../workflows/">Workflows</a> for detailed operating patterns.</p>
 <h2 id="first-cli-session-checklist">First CLI Session Checklist<a class="headerlink" href="#first-cli-session-checklist" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>--help
 annolid-run<span class="w"> </span>list-models
