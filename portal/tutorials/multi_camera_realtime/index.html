@@ -712,6 +712,8 @@
       
         
       
+        
+      
     
     
     
@@ -1821,6 +1823,34 @@
     
   
     Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
   
 
     
@@ -2954,6 +2984,7 @@ hardware synchronized and a separate cross-camera re-identification step is used
 <p>For command-line use, run one process per camera:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>annolid.realtime.perception<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-id<span class="w"> </span>front_cam<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--camera-index<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--publisher<span class="w"> </span>tcp://*:5555<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--model<span class="w"> </span>yolo11n-seg.pt<span class="w"> </span><span class="se">\</span>
@@ -2963,6 +2994,7 @@ python<span class="w"> </span>-m<span class="w"> </span>annolid.realtime.percept
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>annolid.realtime.perception<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-id<span class="w"> </span>side_cam<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--camera-index<span class="w"> </span><span class="s1">'rtsp://user:pass@192.168.1.50:554/stream1'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--publisher<span class="w"> </span>tcp://*:5556<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--model<span class="w"> </span>yolo11n-seg.pt<span class="w"> </span><span class="se">\</span>

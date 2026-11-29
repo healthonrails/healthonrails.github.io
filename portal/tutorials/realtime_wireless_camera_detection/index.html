@@ -712,6 +712,8 @@
       
         
       
+        
+      
     
     
     
@@ -1533,10 +1535,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-enter-camera-source" class="md-nav__link">
+  <a href="#2-enter-and-test-camera-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Enter camera source
+        2. Enter and test camera source
       
     </span>
   </a>
@@ -1572,10 +1574,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-tune-realtime-performance" class="md-nav__link">
+  <a href="#1-performance-viewer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Tune realtime performance
+        1. Performance &amp; Viewer
       
     </span>
   </a>
@@ -1583,10 +1585,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-choose-output-behavior" class="md-nav__link">
+  <a href="#2-interactive-blink-controls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Choose output behavior
+        2. Interactive &amp; Blink Controls
       
     </span>
   </a>
@@ -1594,10 +1596,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-save-mp4-on-detections" class="md-nav__link">
+  <a href="#3-recording-logging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Save MP4 on detections
+        3. Recording &amp; Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-bot-reports-cloud-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bot Reports &amp; Cloud Upload
       
     </span>
   </a>
@@ -1610,10 +1623,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#start-and-stop" class="md-nav__link">
+  <a href="#start-inspect-logs-and-stop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start and Stop
+        Start, Inspect Logs, and Stop
       
     </span>
   </a>
@@ -2013,6 +2026,34 @@
     
   
     Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
   
 
     
@@ -3086,10 +3127,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-enter-camera-source" class="md-nav__link">
+  <a href="#2-enter-and-test-camera-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Enter camera source
+        2. Enter and test camera source
       
     </span>
   </a>
@@ -3125,10 +3166,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-tune-realtime-performance" class="md-nav__link">
+  <a href="#1-performance-viewer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Tune realtime performance
+        1. Performance &amp; Viewer
       
     </span>
   </a>
@@ -3136,10 +3177,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-choose-output-behavior" class="md-nav__link">
+  <a href="#2-interactive-blink-controls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Choose output behavior
+        2. Interactive &amp; Blink Controls
       
     </span>
   </a>
@@ -3147,10 +3188,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-save-mp4-on-detections" class="md-nav__link">
+  <a href="#3-recording-logging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Save MP4 on detections
+        3. Recording &amp; Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-bot-reports-cloud-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bot Reports &amp; Cloud Upload
       
     </span>
   </a>
@@ -3163,10 +3215,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#start-and-stop" class="md-nav__link">
+  <a href="#start-inspect-logs-and-stop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start and Stop
+        Start, Inspect Logs, and Stop
       
     </span>
   </a>
@@ -3290,8 +3342,9 @@
 <h1 id="realtime-detection-with-wireless-cameras-gui">Realtime Detection with Wireless Cameras (GUI)<a class="headerlink" href="#realtime-detection-with-wireless-cameras-gui" title="Permanent link">&para;</a></h1>
 <p>This guide shows how to run realtime YOLO detection from USB cameras, RTSP streams, and MJPEG URLs, then save MP4 event segments when selected objects are detected.</p>
 <h2 id="open-realtime-control">Open Realtime Control<a class="headerlink" href="#open-realtime-control" title="Permanent link">&para;</a></h2>
-<p>In Annolid desktop, open the realtime window and use the control panel on the left.</p>
-<p>The panel now has two tabs:</p>
+<p>In Annolid desktop, open the <strong>Realtime Control</strong> dock from the Tools/Realtime menu.</p>
+<p>At the top of the panel, the <strong>Realtime Session</strong> header displays live session state (<code>Idle</code>, <code>Starting</code>, <code>Running</code>, <code>Reconnecting</code>, <code>Stopping</code>, <code>Error</code>) along with live <code>FPS</code>, <code>Latency</code>, <code>Detections</code>, <code>Clips</code>, and active <code>Source</code> telemetry.</p>
+<p>Below the telemetry strip, settings are organized into two tabs:</p>
 <ol>
 <li><code>Setup</code></li>
 <li><code>Run &amp; Output</code></li>
@@ -3299,53 +3352,57 @@
 <h2 id="setup-tab">Setup Tab<a class="headerlink" href="#setup-tab" title="Permanent link">&para;</a></h2>
 <h3 id="1-select-a-model">1. Select a model<a class="headerlink" href="#1-select-a-model" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Choose a preset YOLO model from <strong>Preset</strong>, or</li>
-<li>Select <strong>Custom…</strong> and browse to your own <code>*.pt</code>, <code>*.onnx</code>, <code>*.engine</code>, or <code>*.mlpackage</code> model.</li>
-<li>Enable <strong>View only (no detection or inference)</strong> when you only want to watch a camera or video stream. In this mode Annolid does not load a model, run detections, send bot detection reports, or save detection-triggered clips.</li>
+<li>Choose a realtime-compatible preset (YOLO / YOLOE or MediaPipe) from <strong>Preset</strong>, or</li>
+<li>Select <strong>Custom…</strong> and browse to your own <code>*.pt</code>, <code>*.onnx</code>, <code>*.engine</code>, <code>*.mlpackage</code>, or <code>*.task</code> model.</li>
+<li>Enable <strong>View only (no detection or inference)</strong> when you only want to watch a camera or video stream. In this mode Annolid skips model loading, inference, bot detection reports, and detection-triggered clips while preserving your saved inference checkboxes for when you turn View only back off.</li>
 </ul>
-<h3 id="2-enter-camera-source">2. Enter camera source<a class="headerlink" href="#2-enter-camera-source" title="Permanent link">&para;</a></h3>
+<h3 id="2-enter-and-test-camera-source">2. Enter and test camera source<a class="headerlink" href="#2-enter-and-test-camera-source" title="Permanent link">&para;</a></h3>
 <p>In <strong>Camera / Stream</strong>, you can use:</p>
 <ul>
 <li>USB camera index: <code>0</code></li>
 <li>RTSP: <code>rtsp://camera-host:554/stream1</code></li>
 <li>RTP multicast: <code>rtp://@239.0.0.1:5004</code></li>
 <li>MJPEG URL: <code>http://camera-host/img/video.mjpeg</code></li>
-<li>Local video file path</li>
+<li>Local video file path (via <strong>File…</strong>)</li>
 </ul>
+<p>Click <strong>Test</strong> to probe the camera or network URL in the background and confirm resolution and frame rate before starting a session.</p>
 <p>For many IP cameras that expose a control page such as <code>http://camera.local/img/main.cgi?next_file=main.htm</code>, Annolid automatically normalizes it to <code>.../img/video.mjpeg</code>.</p>
 <h3 id="3-configure-transport-and-endpoints">3. Configure transport and endpoints<a class="headerlink" href="#3-configure-transport-and-endpoints" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>RTSP Transport</strong>: <code>Auto</code> (default), <code>TCP</code>, or <code>UDP</code></li>
-<li><strong>Publisher Bind</strong> and <strong>Subscriber Address</strong>: keep defaults unless you use a custom pipeline.</li>
 <li><strong>Target Behaviours</strong>: optional comma-separated labels to focus reporting.</li>
+<li>Expand <strong>Network &amp; ZMQ Endpoints</strong> only if you need a custom remote server or custom <strong>Publisher Bind</strong> / <strong>Subscriber Address</strong> ports (an inline warning appears if the ports do not match).</li>
 </ul>
 <h2 id="run-output-tab">Run &amp; Output Tab<a class="headerlink" href="#run-output-tab" title="Permanent link">&para;</a></h2>
-<h3 id="1-tune-realtime-performance">1. Tune realtime performance<a class="headerlink" href="#1-tune-realtime-performance" title="Permanent link">&para;</a></h3>
+<h3 id="1-performance-viewer">1. Performance &amp; Viewer<a class="headerlink" href="#1-performance-viewer" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Frame Width / Height</strong></li>
-<li><strong>Max FPS</strong></li>
-<li><strong>Confidence</strong> threshold</li>
+<li><strong>Preferred Viewer</strong>: <code>PyQt Canvas</code> or <code>Three.js Viewer</code></li>
+<li><strong>Frame Size</strong> (<code>Width × Height</code>), <strong>Max FPS</strong>, and <strong>Confidence</strong> threshold</li>
+<li><strong>Publish frames to GUI</strong> and <strong>Send annotated frames</strong></li>
 </ul>
-<h3 id="2-choose-output-behavior">2. Choose output behavior<a class="headerlink" href="#2-choose-output-behavior" title="Permanent link">&para;</a></h3>
+<h3 id="2-interactive-blink-controls">2. Interactive &amp; Blink Controls<a class="headerlink" href="#2-interactive-blink-controls" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Publish frames to GUI</strong></li>
-<li><strong>Send annotated frames</strong></li>
-<li>Optional bot digest/email reporting</li>
+<li><strong>Enable Eye Control</strong> and <strong>Enable Hand Control</strong> (can also be toggled live while a Three.js realtime session is running)</li>
+<li><strong>Classify Eye Blinks</strong> (available when a MediaPipe Face model is selected), with <strong>Blink EAR Threshold</strong> and <strong>Blink Min Frames</strong></li>
 </ul>
-<h3 id="3-save-mp4-on-detections">3. Save MP4 on detections<a class="headerlink" href="#3-save-mp4-on-detections" title="Permanent link">&para;</a></h3>
-<p>Enable <strong>Save MP4 segments on detections</strong> and set:</p>
+<h3 id="3-recording-logging">3. Recording &amp; Logging<a class="headerlink" href="#3-recording-logging" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Log detections to NDJSON</strong> with optional output directory</li>
+<li>Enable <strong>Save MP4 segments on detections</strong> and set:</li>
 <li><strong>Segment Targets</strong>: default <code>animal,car,person</code></li>
-<li><strong>Segment Output</strong>: folder path for event clips</li>
+<li><strong>Segment Output</strong>: folder path for event clips (with <strong>Browse…</strong>)</li>
 <li><strong>Prebuffer</strong>: seconds before first detection</li>
 <li><strong>Postbuffer</strong>: seconds after last detection</li>
 <li><strong>Min Duration / Max Duration</strong>: clip length bounds</li>
 </ul>
 <p>This records only when detections match the target classes.</p>
-<h2 id="start-and-stop">Start and Stop<a class="headerlink" href="#start-and-stop" title="Permanent link">&para;</a></h2>
+<h3 id="4-bot-reports-cloud-upload">4. Bot Reports &amp; Cloud Upload<a class="headerlink" href="#4-bot-reports-cloud-upload" title="Permanent link">&para;</a></h3>
+<p>Expand <strong>Bot Reports &amp; Cloud Upload</strong> to enable Annolid Bot detection digests, email alerts, or automatic Google Drive upload of saved detection clips (uploads run in the background without blocking the UI).</p>
+<h2 id="start-inspect-logs-and-stop">Start, Inspect Logs, and Stop<a class="headerlink" href="#start-inspect-logs-and-stop" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Click <strong>Start Realtime</strong> to launch</li>
-<li>Check status text for errors or runtime state</li>
+<li>Click <strong>Start Realtime</strong> (or <strong>Start Viewer</strong> in view-only mode) to launch</li>
+<li>Monitor live FPS, latency, detections, and clip counts in the top telemetry strip</li>
+<li>Click <strong>Open Logs</strong> to jump directly to the saved clips or NDJSON logs directory</li>
 <li>Click <strong>Stop</strong> to end realtime inference or viewing</li>
 </ul>
 <h2 id="recommended-wireless-camera-preset">Recommended Wireless Camera Preset<a class="headerlink" href="#recommended-wireless-camera-preset" title="Permanent link">&para;</a></h2>
