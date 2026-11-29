@@ -3437,6 +3437,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 <h2 id="release-validation">Release Validation<a class="headerlink" href="#release-validation" title="Permanent link">&para;</a></h2>
 <p>Before publishing a release, run the smallest checks that cover the changed surface:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>scripts/check_environment.py<span class="w"> </span>--mode<span class="w"> </span>all<span class="w"> </span>--gui-smoke
 pytest
 python<span class="w"> </span>-m<span class="w"> </span>build
 python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>dist/*
