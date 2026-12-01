@@ -1579,6 +1579,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#agent-assisted-open-ended-behavior-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent-Assisted Open-Ended Behavior Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prompt-cookbook-copypaste" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3446,6 +3457,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#agent-assisted-open-ended-behavior-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent-Assisted Open-Ended Behavior Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prompt-cookbook-copypaste" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3788,10 +3810,18 @@ clearly visible.</p>
 <p>Prompting behavior used by Annolid Bot labeling:</p>
 <ul>
 <li>The model is instructed to act as an animal behavior observer.</li>
-<li>It must describe only observable mouse posture/motion facts (2–4 concise sentences).</li>
-<li>It must classify each segment to exactly one label from your defined behavior list.</li>
-<li>Output is constrained to strict JSON (<code>label</code>, <code>confidence</code>, <code>description</code>) before Annolid writes timeline/log outputs.</li>
+<li>It must describe only observable posture/motion facts for the active subject (<code>animal</code>, <code>mouse</code>, <code>fly</code>, <code>zebrafish</code>, etc.) in 2–4 concise sentences.</li>
+<li>It must classify each segment to exactly one label from your defined behavior list (or <code>no_behavior</code> when none is visible).</li>
+<li>Output is constrained to strict JSON (<code>label</code>, <code>confidence</code>, <code>description</code>) before Annolid writes timeline/log outputs atomically.</li>
 </ul>
+<h2 id="agent-assisted-open-ended-behavior-description">Agent-Assisted Open-Ended Behavior Description<a class="headerlink" href="#agent-assisted-open-ended-behavior-description" title="Permanent link">&para;</a></h2>
+<p>You can also ask <strong>Annolid Bot</strong> to describe observable behavior without restricting output to a fixed label list (or pick a Describe mode in <code>/behavior</code>):</p>
+<div class="highlight"><pre><span></span><code>Describe mouse behavior in /path/to/video.mp4 from 00:00:05 to 00:00:15
+</code></pre></div>
+<p>Or generate a per-step timestamped timeline:</p>
+<div class="highlight"><pre><span></span><code>Describe behavior timeline in /path/to/video.mp4 every 2s
+</code></pre></div>
+<p>While background behavior labeling or description runs in <strong>Annolid Bot</strong>, an inline progress bar and <strong>Stop</strong> button let you monitor progress or cancel cleanly while saving completed intervals.</p>
 <h2 id="prompt-cookbook-copypaste">Prompt Cookbook (Copy/Paste)<a class="headerlink" href="#prompt-cookbook-copypaste" title="Permanent link">&para;</a></h2>
 <p>Use these prompts in <strong>Annolid Bot</strong>.</p>
 <h3 id="1-basic-use-behavior-names-already-defined-in-schemaflagstimeline">1. Basic: use behavior names already defined in schema/flags/timeline<a class="headerlink" href="#1-basic-use-behavior-names-already-defined-in-schemaflagstimeline" title="Permanent link">&para;</a></h3>
