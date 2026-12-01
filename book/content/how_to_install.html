@@ -599,15 +599,14 @@ uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </s
 <input id="sd-tab-item-4" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
 Conda</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>annolid-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
-conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
-conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>git<span class="w"> </span>ffmpeg
-git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
 <span class="nb">cd</span><span class="w"> </span>annolid
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui]"</span>
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml
+conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
 annolid
 </pre></div>
 </div>
+<p>Need a different profile? Substitute <code class="docutils literal notranslate"><span class="pre">environment_no_GPU.yml</span></code> (CPU workstation), <code class="docutils literal notranslate"><span class="pre">environment_gpu.yml</span></code> (<code class="docutils literal notranslate"><span class="pre">annolid-gpu</span></code>, GPU tracking/training), or <code class="docutils literal notranslate"><span class="pre">environment_dev.yml</span></code> (<code class="docutils literal notranslate"><span class="pre">annolid-dev</span></code>, tests/lint/docs). For manual setup, use <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">create</span> <span class="pre">-n</span> <span class="pre">annolid-env</span> <span class="pre">-c</span> <span class="pre">conda-forge</span> <span class="pre">--override-channels</span> <span class="pre">python=3.11</span> <span class="pre">pip</span> <span class="pre">ffmpeg</span> <span class="pre">git</span></code>.</p>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
@@ -623,13 +622,24 @@ annolid-run<span class="w"> </span>runtime<span class="w"> </span>install<span c
 </div>
 <input id="sd-tab-item-6" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-6-content" class="sd-tab-label" for="sd-tab-item-6">
-Docker (Linux X11)</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>annolid/docker
-docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>annolid<span class="w"> </span>.
+Docker (CLI / Linux X11 / GPU)</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run from the repository root</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--target<span class="w"> </span>headless<span class="w"> </span>-t<span class="w"> </span>annolid:headless<span class="w"> </span>.
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">:/workspace"</span><span class="w"> </span>annolid:headless<span class="w"> </span>list-models
+
+<span class="c1"># Linux X11 desktop GUI (revoke X11 access when done)</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>-t<span class="w"> </span>annolid:gui<span class="w"> </span>.
 xhost<span class="w"> </span>+local:docker
-docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>-v<span class="w"> </span>/tmp/.X11-unix:/tmp/.X11-unix/<span class="w"> </span>-e<span class="w"> </span><span class="nv">DISPLAY</span><span class="o">=</span><span class="nv">$DISPLAY</span><span class="w"> </span>annolid
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--shm-size<span class="o">=</span>2g<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--security-opt<span class="w"> </span>no-new-privileges:true<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>/tmp/.X11-unix:/tmp/.X11-unix:rw<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">:/workspace"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">DISPLAY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$DISPLAY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>annolid:gui
+xhost<span class="w"> </span>-local:docker
 </pre></div>
 </div>
+<p>For Compose profiles (<code class="docutils literal notranslate"><span class="pre">cli</span></code>, <code class="docutils literal notranslate"><span class="pre">gui</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu</span></code>), see <code class="docutils literal notranslate"><span class="pre">docker/compose.yaml</span></code>.</p>
 </div>
 </div>
 <section id="choose-an-installer-profile">

@@ -16,7 +16,7 @@
         <link rel="prev" href="../redirects/">
       
       
-        <link rel="next" href="../zone_analysis/">
+        <link rel="next" href="../configuration/">
       
       
         
@@ -653,6 +653,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -1922,6 +1926,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../voice_and_narration/" class="md-nav__link">
         
   
@@ -2769,6 +2829,8 @@
       
         
       
+        
+      
     
     
     
@@ -2953,6 +3015,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3317,9 +3407,12 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>agent<span class="w"> </span>acp<span class="w"> </span>bridge<span class="w"> </span>--workspace<span class="w"> </span>/path/to/repo
 </code></pre></div>
 <h2 id="important-config-files">Important Config Files<a class="headerlink" href="#important-config-files" title="Permanent link">&para;</a></h2>
+<p>For full precedence rules, CLI <code>--run-config</code> templates, environment variables, and secret hygiene, see the <a href="../configuration/">Configuration Guide</a>.</p>
 <ul>
 <li>LLM and Annolid Bot model settings:
   <code>~/.annolid/llm_settings.json</code></li>
+<li>Global environment fallback for provider keys:
+  <code>~/.annolid/.env</code></li>
 <li>Annolid agent runtime and channel config:
   <code>~/.annolid/config.json</code></li>
 <li>Annolid agent local private secret store:
@@ -3330,12 +3423,17 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
   <code>~/.annolid/agent/google_oauth_token.json</code></li>
 <li>Annolid agent sessions directory:
   <code>~/.annolid/sessions/</code></li>
+<li>TTS and voice profile settings:
+  <code>~/.annolid/tts_settings.json</code> and <code>~/.annolid/voice_profiles.json</code></li>
 <li>LabelMe/GUI-style user config:
   <code>~/.labelmerc</code></li>
+<li>Reproducible CLI model run templates:
+  <code>annolid/configs/runs/*.yaml</code></li>
 </ul>
 <h2 id="current-docs-pages">Current Docs Pages<a class="headerlink" href="#current-docs-pages" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../installation/">Installation</a></li>
+<li><a href="../configuration/">Configuration Guide</a></li>
 <li><a href="../install_with_uv/">uv Setup</a></li>
 <li><a href="../one_line_install_choices/">One-Line Installer</a></li>
 <li><a href="../workflows/">Workflows</a></li>

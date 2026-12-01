@@ -750,6 +750,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1925,6 +1929,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../voice_and_narration/" class="md-nav__link">
         
   
@@ -2180,10 +2240,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#geometry-metrics" class="md-nav__link">
+  <a href="#geometry-and-motion-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Geometry Metrics
+        Geometry and Motion Metrics
       
     </span>
   </a>
@@ -3038,6 +3098,8 @@
       
         
       
+        
+      
     
     
     
@@ -3100,6 +3162,34 @@
     
   
     Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
   
 
     
@@ -3407,10 +3497,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#geometry-metrics" class="md-nav__link">
+  <a href="#geometry-and-motion-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Geometry Metrics
+        Geometry and Motion Metrics
       
     </span>
   </a>
@@ -3588,32 +3678,36 @@ when assay-specific evidence can identify an animal after a period of ambiguity.
 <li>conservative repair with audit output.</li>
 </ul>
 <h2 id="what-it-does">What It Does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
-<p>Given a folder of LabelMe-style frame JSON files, the governor:</p>
+<p>Given a folder of LabelMe-style frame JSON files and/or <code>AnnotationStore</code> (<code>*_annotations.ndjson</code>) records, the governor:</p>
 <ol>
-<li>reads per-shape observations (<code>label</code>, <code>instance_label</code>, IDs, geometry),</li>
-<li>computes metrics per frame (distance, zone, area),</li>
-<li>evaluates your rules to produce identity evidence,</li>
-<li>backtracks to the last ambiguous frame when configured,</li>
-<li>forward-propagates through short uncertainty gaps,</li>
-<li>writes a report (always),</li>
-<li>optionally rewrites JSON atomically (apply mode).</li>
+<li>reads whole-animal observations (<code>label</code>, <code>instance_label</code>, explicit IDs including <code>0</code>, or label-only identities, while excluding zone shapes, body-part polygons, and pose keypoints from animal matching),</li>
+<li>computes per-frame geometry, motion, pairwise distance, and vectorized zone metrics,</li>
+<li>validates policy syntax, operators, aliases, and zone references,</li>
+<li>evaluates your rules to produce identity evidence with per-rule streak thresholds,</li>
+<li>backtracks through ambiguity windows and forward-propagates safely without overlapping or conflicting spans,</li>
+<li>audits post-repair duplicate-label conflicts and keeps child body-part polygons and pose keypoints synchronized during swaps,</li>
+<li>writes an atomic JSON audit report (always) and optionally rewrites disk JSON and <code>AnnotationStore</code> records atomically (apply mode).</li>
 </ol>
 <h2 id="current-interface">Current Interface<a class="headerlink" href="#current-interface" title="Permanent link">&para;</a></h2>
-<p>Current entry point is Python API:</p>
+<p>Python API:</p>
 <ul>
 <li><code>annolid.postprocessing.run_identity_governor</code></li>
 <li><code>annolid.postprocessing.IdentityGovernor</code></li>
 <li><code>annolid.postprocessing.GovernorPolicy</code></li>
+<li><code>annolid.postprocessing.validate_governor_policy</code></li>
+<li><code>annolid.postprocessing.inspect_annotation_folder</code></li>
 <li><code>annolid.postprocessing.run_temporal_identity_repair</code></li>
+</ul>
+<p>CLI entry point:</p>
+<ul>
+<li><code>annolid-run repair-tracks &lt;annotation_dir&gt; [--mode temporal|governor] [--start-frame N] [--end-frame M] [--policy policy.json|policy.yaml] [--zones zones.json] [--apply]</code></li>
 </ul>
 <p>GUI entry points:</p>
 <ul>
 <li><code>Video Tools -&gt; Identity Governor...</code></li>
 <li><code>Analysis -&gt; Identity Governor...</code></li>
 </ul>
-<p>If these menu items are not visible, update Annolid to a build that includes the
-Identity Governor dialog. Older builds may only have the Python post-processing
-API, or may not include the temporal repair mode.</p>
+<p>The GUI dialog runs dry-run previews and apply passes in a background worker thread, supports both per-frame <code>.json</code> and <code>*_annotations.ndjson</code> folders, loads/saves JSON or YAML policies, provides <strong>Inspect Folder</strong> (with automatic <code>*_zones.json</code> discovery) and <strong>Validate</strong> controls, supports optional inclusive <code>Start</code> / <code>End</code> frame bounds, displays <strong>Corrections</strong> and <strong>Diagnostics</strong> tabs, and lets you double-click any correction or diagnostic row to jump straight to that frame in the viewer.</p>
 <p>Built-in GUI policy snippets:</p>
 <ul>
 <li>Generic identity template</li>
@@ -3814,13 +3908,17 @@ if no safe correction was made.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zone.inside.right_zone"</span><span class="p">,</span><span class="w"> </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eq"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
 </code></pre></div>
-<h3 id="geometry-metrics">Geometry Metrics<a class="headerlink" href="#geometry-metrics" title="Permanent link">&para;</a></h3>
+<h3 id="geometry-and-motion-metrics">Geometry and Motion Metrics<a class="headerlink" href="#geometry-and-motion-metrics" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>area</code> (shape area in pixels)</li>
-<li><code>x</code>, <code>y</code> (shape centroid)</li>
+<li><code>width</code>, <code>height</code> (bounding-box dimensions in pixels)</li>
+<li><code>aspect_ratio</code> (<code>max(width, height) / min(width, height)</code>)</li>
+<li><code>x</code>, <code>y</code> (shape centroid; <code>centroid_x</code> and <code>centroid_y</code> are also supported)</li>
+<li><code>speed</code> (per-frame centroid displacement in pixels/frame for the track)</li>
+<li><code>frame_number</code>, <code>track_id</code>, <code>label</code></li>
 </ul>
 <h2 id="condition-operators">Condition Operators<a class="headerlink" href="#condition-operators" title="Permanent link">&para;</a></h2>
-<p>Supported operators:</p>
+<p>Supported operators (validated up front before execution):</p>
 <ul>
 <li><code>eq</code>, <code>==</code></li>
 <li><code>ne</code>, <code>!=</code></li>
@@ -3828,18 +3926,20 @@ if no safe correction was made.</p>
 <li><code>gte</code>, <code>&gt;=</code></li>
 <li><code>lt</code>, <code>&lt;</code></li>
 <li><code>lte</code>, <code>&lt;=</code></li>
-<li><code>in</code></li>
-<li><code>not_in</code></li>
+<li><code>in</code> (requires a list value)</li>
+<li><code>not_in</code> (requires a list value)</li>
 </ul>
 <h2 id="scope-and-safety-controls">Scope and Safety Controls<a class="headerlink" href="#scope-and-safety-controls" title="Permanent link">&para;</a></h2>
 <ul>
+<li><code>start_frame</code> / <code>end_frame</code>: optional inclusive frame range bounds (API, CLI <code>--start-frame</code>/<code>--end-frame</code>, and GUI)</li>
 <li><code>interesting_labels</code>: only evaluate listed labels</li>
 <li><code>interesting_track_ids</code>: only evaluate listed track IDs</li>
-<li><code>min_streak_frames</code>: require evidence persistence before correction</li>
+<li><code>min_streak_frames</code>: per-rule evidence persistence before correction (counted in distinct frames)</li>
 <li><code>ambiguity_conditions</code>: define what counts as uncertain overlap</li>
-<li><code>max_backtrack_frames</code>: bound reverse extension</li>
+<li><code>max_backtrack_frames</code>: bound reverse extension (set <code>0</code> to disable backtracking)</li>
 <li><code>max_forward_gap_frames</code>: allow short forward missing gaps</li>
-<li><code>min_correction_span_frames</code>: minimum relabeled span length</li>
+<li><code>min_correction_span_frames</code>: minimum relabeled span length (in distinct frames)</li>
+<li>Post-repair duplicate-label audit: dry-run and apply reports flag any frame where two tracks would receive the same label after applying corrections</li>
 </ul>
 <h2 id="id-repair-behavior">ID Repair Behavior<a class="headerlink" href="#id-repair-behavior" title="Permanent link">&para;</a></h2>
 <p>When <code>canonical_track_ids</code> is set, apply mode also normalizes ID fields for corrected shapes:</p>

@@ -746,6 +746,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1920,6 +1924,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../voice_and_narration/" class="md-nav__link">
         
   
@@ -2765,6 +2825,8 @@
       
         
       
+        
+      
     
     
     
@@ -2827,6 +2889,34 @@
     
   
     Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
   
 
     
@@ -3079,6 +3169,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#gui-ai-dropdown-and-pred-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI AI Dropdown and Pred Adapters
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3192,6 +3293,17 @@
     <span class="md-ellipsis">
       
         Fallback Behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gui-ai-dropdown-and-pred-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI AI Dropdown and Pred Adapters
       
     </span>
   </a>
@@ -3403,6 +3515,30 @@ without modifying the default <code>.venv</code>.</p>
 work. The CLI falls back to heuristic grouping for those cases.</p>
 <p>Built-in plugins in this repository are expected to define explicit sections,
 and the test suite enforces that contract.</p>
+<h2 id="gui-ai-dropdown-and-pred-adapters">GUI AI Dropdown and <code>Pred</code> Adapters<a class="headerlink" href="#gui-ai-dropdown-and-pred-adapters" title="Permanent link">&para;</a></h2>
+<p>To expose a new frame-wise video, multi-page PDF, or single-image AI model in
+Annolid's desktop <strong>AI Model</strong> dropdown and background <strong><code>Pred</code></strong> pipeline
+without editing core GUI mixins, register both a declarative <code>ModelConfig</code> and
+a <code>PredictionModelAdapter</code> via <code>register_video_frame_model</code>:</p>
+<ul>
+<li><strong><code>annolid.gui.models_registry.ModelConfig</code></strong>: declares <code>display_name</code>,
+  <code>identifier</code>, <code>weight_file</code>, <code>family</code>, <code>category</code>, <code>recommended</code>,
+  <code>requires_seed_shapes</code>, <code>supports_video</code>, <code>supports_image</code>, <code>supports_pdf</code>,
+  <code>capability_key</code>, <code>description</code>, and optional <code>status_provider</code>.</li>
+<li><strong><code>annolid.services.frame_results.FrameResultStore</code></strong>: dual-storage-safe
+  <code>O(1)</code> (<code>get_frame_fast</code>) reader/writer backing <code>&lt;stem&gt;_annotations.ndjson</code>
+  with non-destructive shape merging, <code>replace_predicate</code>, caption
+  preservation, and optional atomic per-frame <code>.json</code> mirroring.</li>
+<li><strong><code>annolid.services.frame_results.BaseVideoFrameProcessor</code></strong> and
+  <strong><code>BasePdfPageProcessor</code></strong>: reusable Cutie-compatible runners handling
+  OpenCV/PyMuPDF capture, inclusive <code>end_frame</code> normalization, cooperative
+  cancellation, progress reporting, and batched <code>AnnotationStore.write_session</code>.</li>
+<li><strong><code>annolid.gui.prediction_adapters.register_video_frame_model()</code></strong>: registers
+  the <code>ModelConfig</code> and a <code>VideoFrameProcessorAdapter</code> in one call (use
+  <code>unregister_video_frame_model()</code> in tests to clean up).</li>
+</ul>
+<p>See the worked developer example in the
+<a href="../tutorials/ocr_video_pdf_tutorial/#step-6-developers-adding-a-new-ai-model-using-the-same-pipeline">OCR Tutorial</a>.</p>
 
 
 

@@ -748,6 +748,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1922,6 +1926,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../voice_and_narration/" class="md-nav__link">
         
   
@@ -3038,6 +3098,8 @@
       
         
       
+        
+      
     
     
     
@@ -3100,6 +3162,34 @@
     
   
     Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
   
 
     
@@ -3727,10 +3817,15 @@ closed when Docker is unavailable instead of silently falling back to the host.
 Shell guards also inspect absolute paths after option separators such as
 <code>--output=/outside/path</code>.</p>
 <p>The default Docker image is pinned to a reviewed immutable SHA-256 digest.
-Floating image tags are refused at execution time and reported by
-<code>agent-security-audit</code>. Existing configurations can explicitly set
-<code>tools.restrict_to_workspace=false</code>, but doing so re-enables host-backed managed
-shell sessions and is reported as a high-severity finding.</p>
+Floating tags or malformed image references are refused at execution time and
+reported by <code>agent-security-audit</code> (<code>sandbox-image-unpinned</code>). Enabling
+<code>tools.exec.allow_host_fallback=true</code> (<code>sandbox-host-fallback-enabled</code>) or
+weakening container isolation controls such as capabilities, <code>no-new-privileges</code>,
+network/IPC isolation, read-only mounts/rootfs, or resource limits
+(<code>sandbox-hardening-weakened</code>) is also flagged by <code>agent-security-audit</code>.
+Existing configurations can explicitly set <code>tools.restrict_to_workspace=false</code>,
+but doing so re-enables host-backed managed shell sessions and is reported as a
+high-severity finding.</p>
 <p>Filesystem tools report workspace-boundary failures as hard policy boundaries.
 If the same outside target is retried across equivalent tools, the tool registry
 returns a refusal that tells the agent to ask the user how to proceed instead of

@@ -1,0 +1,4237 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/ocr_ocria_nano/">
+      
+      
+        <link rel="prev" href="../reporting_and_statistics/">
+      
+      
+        <link rel="next" href="../tutorials/ocr_video_pdf_tutorial/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Local OCR (OCRia-nano-1) - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#local-ocr-with-ocria-nano-1-videos-pdfs-images" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Local OCR (OCRia-nano-1)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-Mouse 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture &amp; Data Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What You Can OCR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-model-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Model Weights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Model Weights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-storage-offline-air-gapped-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Storage &amp; Offline / Air-Gapped Machines
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gui-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUI Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-cutie-style-video-ocr-from-the-ai-dropdown-pred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Cutie-Style Video OCR from the AI Dropdown (Pred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cutie-style-multi-page-pdf-ocr-canvas-page-stack-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cutie-Style Multi-Page PDF OCR (Canvas Page-Stack &amp; PDF Viewer)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Cutie-Style Multi-Page PDF OCR (Canvas Page-Stack &amp; PDF Viewer)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-one-click-from-the-integrated-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: One-click from the integrated PDF Viewer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-open-a-pdf-directly-on-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Open a PDF directly on the Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-single-image-ocr-from-the-ai-dropdown-pred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Single-Image OCR from the AI Dropdown (Pred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-full-workspace-ocr-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Full Workspace: OCR Studio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-outputs-annotation-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved Outputs &amp; Annotation Schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saved Outputs &amp; Annotation Schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-integrity-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data-Integrity Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-reference-annolid-run-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Reference (annolid-run ocr)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI Reference (annolid-run ocr)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-cli-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common CLI Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-shot-service-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Shot Service Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutie-compatible-batch-processors-ocriavideoprocessor-ocriapdfprocessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutie-Compatible Batch Processors (OcriaVideoProcessor &amp; OcriaPdfProcessor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annolid-bot-agent-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annolid Bot Agent Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribution-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribution &amp; License
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture &amp; Data Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What You Can OCR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-model-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Model Weights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Model Weights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-storage-offline-air-gapped-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Storage &amp; Offline / Air-Gapped Machines
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gui-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI Workflows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUI Workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-cutie-style-video-ocr-from-the-ai-dropdown-pred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Cutie-Style Video OCR from the AI Dropdown (Pred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cutie-style-multi-page-pdf-ocr-canvas-page-stack-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cutie-Style Multi-Page PDF OCR (Canvas Page-Stack &amp; PDF Viewer)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Cutie-Style Multi-Page PDF OCR (Canvas Page-Stack &amp; PDF Viewer)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-one-click-from-the-integrated-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: One-click from the integrated PDF Viewer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-open-a-pdf-directly-on-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Open a PDF directly on the Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-single-image-ocr-from-the-ai-dropdown-pred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Single-Image OCR from the AI Dropdown (Pred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-full-workspace-ocr-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Full Workspace: OCR Studio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-outputs-annotation-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved Outputs &amp; Annotation Schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saved Outputs &amp; Annotation Schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-integrity-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data-Integrity Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-reference-annolid-run-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Reference (annolid-run ocr)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI Reference (annolid-run ocr)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-cli-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common CLI Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-shot-service-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Shot Service Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutie-compatible-batch-processors-ocriavideoprocessor-ocriapdfprocessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutie-Compatible Batch Processors (OcriaVideoProcessor &amp; OcriaPdfProcessor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annolid-bot-agent-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annolid Bot Agent Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribution-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribution &amp; License
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/ocr_ocria_nano.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/ocr_ocria_nano.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="local-ocr-with-ocria-nano-1-videos-pdfs-images">Local OCR with OCRia-nano-1 (Videos, PDFs &amp; Images)<a class="headerlink" href="#local-ocr-with-ocria-nano-1-videos-pdfs-images" title="Permanent link">&para;</a></h1>
+<p>Annolid integrates <a href="https://huggingface.co/llamaindex/OCRia-nano-1"><strong><code>llamaindex/OCRia-nano-1</code></strong></a> — an 8.1M-parameter local CPU OCR pipeline from LlamaIndex — directly through <strong>ONNX Runtime</strong> with no PyTorch, GPU, or cloud API requirement.</p>
+<div class="ann-metrics-strip">
+  <div class="ann-stat">
+    <strong>8.1M params · CPU ONNX</strong>
+    <span>Zero PyTorch or cloud API dependency</span>
+  </div>
+  <div class="ann-stat">
+    <strong>13.3 MB multilingual</strong>
+    <span>1.45 MB Latin-only · +17.2 MB LayoutNet</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Videos · PDFs · Images</strong>
+    <span>AI dropdown <code>Pred</code> + OCR Studio + CLI</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Non-destructive store</strong>
+    <span>Merges into <code>*_annotations.ndjson</code></span>
+  </div>
+</div>
+
+<div class="admonition tip">
+<p class="admonition-title">Looking for a hands-on walkthrough?</p>
+<p>Follow the <a href="../tutorials/ocr_video_pdf_tutorial/">OCR Tutorial: Video Overlays, Multi-Page PDFs &amp; Images</a> to generate a ready-to-run demo video and hybrid PDF and walk through every GUI, CLI, and Python workflow step by step.</p>
+</div>
+<hr />
+<h2 id="architecture-data-flow">Architecture &amp; Data Flow<a class="headerlink" href="#architecture-data-flow" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A["Input: Video / PDF / Image / Folder"] --&gt; B["GUI AI Dropdown + Pred&lt;br/&gt;or OCR Studio / CLI / Bot"]
+    B --&gt; C{"Input Type"}
+    C --&gt;|"Video"| D["OcriaVideoProcessor&lt;br/&gt;(step + optional ocr_roi)"]
+    C --&gt;|"PDF"| E["OcriaPdfProcessor&lt;br/&gt;(auto / ocr_only / hybrid @ 200 DPI)"]
+    C --&gt;|"Image"| F["ocr_image()&lt;br/&gt;(8-bit, 16-bit &amp; float TIFF)"]
+    D --&gt; G["FrameResultStore (O(1) merge)&lt;br/&gt;&amp;lt;stem&amp;gt;_annotations.ndjson"]
+    E --&gt; G
+    D --&gt; H["Sidecars: _ocr.csv, .srt, .json, .md"]
+    E --&gt; I["Sidecars: _ocr.md, .csv, .json"]
+    F --&gt; J["Editable Canvas Shapes"]
+    G --&gt; K["Auto-load on Canvas &amp;amp; Timeline Scrub"]</code></pre>
+<hr />
+<h2 id="what-you-can-ocr">What You Can OCR<a class="headerlink" href="#what-you-can-ocr" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Video frames &amp; overlays:</strong> Read burned-in camera timestamps, trial counters, cage IDs, arena displays, oscilloscope labels, or subtitles across sampled frames. Restrict OCR to a drawn canvas <strong><code>ocr_roi</code></strong> shape (or prompt coordinates <code>x1,y1,x2,y2</code>) for speed, deduplicate unchanged consecutive frames into timeline events, jump directly to detected frames in the GUI, and export <code>.srt</code> captions, <code>.csv</code>, <code>.json</code>, <code>.md</code>, per-frame LabelMe <code>.json</code> files, or Annolid's <code>*_annotations.ndjson</code> <code>AnnotationStore</code>.</li>
+<li><strong>Multi-page PDFs (born-digital, scanned &amp; hybrid):</strong> Open PDFs directly as navigable canvas page stacks (<code>PdfPageStackVideo</code> at 200 DPI) or launch OCR with one click from the PDF Viewer's <strong>OCR Pages (Annotate)</strong> button. Reuse crisp native PDF text boxes via PyMuPDF on digital pages and automatically run OCRia-nano-1 on scanned/image-only pages (<code>auto</code>), force ONNX OCR on every page (<code>ocr_only</code>), or combine both for figures/diagrams (<code>hybrid</code>).</li>
+<li><strong>Images &amp; image folders:</strong> Detect oriented text lines and word bounding boxes on single images (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tif</code>/<code>.tiff</code> including 12-bit/16-bit &amp; float scientific TIFFs, <code>.webp</code>, <code>.bmp</code>) or entire directories, adding editable polygons or rectangles directly onto the canvas.</li>
+<li><strong>Native LayoutNet tables &amp; semantic blocks (<code>--layout</code>):</strong> Optional native ONNX Runtime execution of <code>tablenet.onnx</code> (~17.2 MB) detects spanning-cell tables (<code>rowspan</code>/<code>colspan</code>, header rows, GFM Markdown and semantic HTML output) and classifies lines/blocks into 13 layout classes (<code>Title</code>, <code>Heading</code>, <code>Text</code>, <code>List</code>, <code>Table</code>, <code>Caption</code>, <code>Footnote</code>, <code>Code</code>, <code>Formula</code>, <code>KeyValue</code>, <code>FigureText</code>, <code>PageHeader</code>, <code>PageFooter</code>) on both scanned and born-digital pages — with no <code>liteparse</code> dependency required.</li>
+<li><strong>Multilingual scripts:</strong> Automatically routes lines across four specialized INT8 CTC recognizers (<strong>Latin</strong>, <strong>CJK</strong>, <strong>RTL</strong> Arabic/Hebrew with BiDi bracket mirroring and embedded LTR phrase handling, and <strong>World</strong> ~17 scripts) with automatic sideways/upside-down orientation handling, multi-column gutter splitting, adaptive small-print re-detection, and optional dense large-page tiling.</li>
+</ul>
+<hr />
+<h2 id="prerequisites-model-weights">Prerequisites &amp; Model Weights<a class="headerlink" href="#prerequisites-model-weights" title="Permanent link">&para;</a></h2>
+<p>Install Annolid's lightweight ONNX extra (plus <code>pdf</code> for PDF OCR and canvas PDF page stacks):</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"annolid[onnx,pdf]"</span>
+</code></pre></div>
+<p>On lean <code>annolid[gui]</code> installs, Annolid also prompts to install the <code>ocr</code> / <code>pdf</code> runtime automatically on demand when you first invoke OCR or open a PDF.</p>
+<p>Download and SHA-256 verify the pinned <code>v1.0.0</code> ONNX weights (~13.3 MB multilingual, ~1.45 MB with <code>--latin-only</code>, plus optional ~17.2 MB <code>tablenet.onnx</code> with <code>--with-layout</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Full multilingual pack (Latin + CJK + RTL + World, ~13.3 MB)</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>download
+
+<span class="c1"># Multilingual + native ONNX LayoutNet (tablenet.onnx, +17.2 MB)</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>download<span class="w"> </span>--with-layout
+
+<span class="c1"># Compact Latin-only pack (~1.45 MB)</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>download<span class="w"> </span>--latin-only
+
+<span class="c1"># Verify local weights and runtimes</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class="w"> </span>--with-layout<span class="w"> </span>--verify
+</code></pre></div>
+<h3 id="model-storage-offline-air-gapped-machines">Model Storage &amp; Offline / Air-Gapped Machines<a class="headerlink" href="#model-storage-offline-air-gapped-machines" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Default weight directory: <code>~/.annolid/models/ocria_nano_1</code> (override with <code>ANNOLID_OCRIA_MODEL_DIR</code> or <code>--model-dir</code>).</li>
+<li>Existing LiteParse cache reuse: if you previously ran <code>lit models pull ocria-nano</code>, Annolid automatically detects and reuses <code>~/.cache/liteparse/models/ocria-nano</code>.</li>
+<li><strong>Air-gapped lab workstations:</strong> Run <code>annolid-run ocr download --with-layout</code> on an online machine, copy <code>~/.annolid/models/ocria_nano_1</code> to the offline workstation, and pass <code>--no-download</code> (CLI) or set <code>ANNOLID_OCRIA_MODEL_DIR=/path/to/ocria_nano_1</code>.</li>
+</ul>
+<hr />
+<h2 id="gui-workflows">GUI Workflows<a class="headerlink" href="#gui-workflows" title="Permanent link">&para;</a></h2>
+<h3 id="1-cutie-style-video-ocr-from-the-ai-dropdown-pred">1. Cutie-Style Video OCR from the AI Dropdown (<code>Pred</code>)<a class="headerlink" href="#1-cutie-style-video-ocr-from-the-ai-dropdown-pred" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open a video in Annolid (<strong>File → Open Video…</strong>).</li>
+<li>Select <strong><code>OCRia-nano-1 (ONNX OCR)</code></strong> from the toolbar <strong>AI Model</strong> dropdown.</li>
+<li><em>(Optional)</em> Limit OCR to a burned-in timestamp, cage ID, or counter strip:</li>
+<li>Draw a rectangle or polygon on the canvas and label it <strong><code>ocr_roi</code></strong> (or <strong><code>ocr roi</code></strong> / <strong><code>ocr-roi</code></strong>), <strong>or</strong></li>
+<li>Type pixel coordinates <code>x1,y1,x2,y2</code> into the toolbar <strong>Text Prompt</strong> box.</li>
+<li>Set the toolbar <strong>Step Size</strong> spinbox (e.g., <code>1</code> for every frame, <code>10</code> or <code>30</code> for periodic timestamp overlays).</li>
+<li>Click the green <strong><code>Pred</code></strong> button — <strong>no seed label frame is required</strong>.</li>
+<li>Live progress updates on the seekbar and slider marks just like Cutie tracking.</li>
+<li>Click <strong><code>Stop</code></strong> at any time to cancel cooperatively: completed frames stay saved in <code>AnnotationStore</code>, and existing completed sidecars (<code>_ocr.{csv,srt,json,md}</code>) are not overwritten by partial runs.</li>
+<li>When finished, the active frame reloads immediately and scrubbing or playing the video automatically loads each frame's OCR polygons, text badges, and captions. Reopening the video later reloads the saved OCR annotations automatically.</li>
+</ol>
+<h3 id="2-cutie-style-multi-page-pdf-ocr-canvas-page-stack-pdf-viewer">2. Cutie-Style Multi-Page PDF OCR (Canvas Page-Stack &amp; PDF Viewer)<a class="headerlink" href="#2-cutie-style-multi-page-pdf-ocr-canvas-page-stack-pdf-viewer" title="Permanent link">&para;</a></h3>
+<p>Annolid supports two seamless GUI entry points for multi-page PDFs — both store per-page OCR results in <code>&lt;pdf_stem&gt;/&lt;pdf_stem&gt;_annotations.ndjson</code> at <strong>200 DPI</strong> so boxes align pixel-for-pixel with every rendered page on the canvas:</p>
+<h4 id="option-a-one-click-from-the-integrated-pdf-viewer">Option A: One-click from the integrated PDF Viewer<a class="headerlink" href="#option-a-one-click-from-the-integrated-pdf-viewer" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Open any PDF as usual via <strong>File → Open PDF…</strong>.</li>
+<li>In the right-side <strong>PDF Controls</strong> dock, click <strong><code>OCR Pages (Annotate)</code></strong>.</li>
+<li>Annolid switches the PDF into Canvas Page-Stack mode, selects <strong><code>OCRia-nano-1 (ONNX OCR)</code></strong>, runs background OCR across all pages (<code>1..N</code>) with live progress, and lands back on the page you were reading with editable OCR bounding boxes loaded.</li>
+</ol>
+<p><em>(If you trigger <code>Pred</code> with <code>OCRia-nano-1 (ONNX OCR)</code> selected while a PDF is open in the PDF Viewer, Annolid also detects the active PDF automatically, runs full-document OCR, and opens the annotated pages on the canvas.)</em></p>
+<h4 id="option-b-open-a-pdf-directly-on-the-canvas">Option B: Open a PDF directly on the Canvas<a class="headerlink" href="#option-b-open-a-pdf-directly-on-the-canvas" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Choose <strong>File → Open Video…</strong> and select a <code>.pdf</code> file.</li>
+<li>Annolid opens the PDF with <code>PdfPageStackVideo</code> (200 DPI, <strong>Step Size</strong> automatically set to <code>1</code> so no pages are skipped).</li>
+<li>Navigate pages with the seekbar or arrow keys, optionally draw an <strong><code>ocr_roi</code></strong> region on any page, select <strong><code>OCRia-nano-1 (ONNX OCR)</code></strong>, and click <strong><code>Pred</code></strong>.</li>
+<li>Born-digital pages reuse PyMuPDF's embedded text layer instantaneously (no ONNX overhead) while scanned/image-only pages automatically invoke OCRia-nano-1. Scrubbing across pages loads every page's saved OCR boxes, captions, and metadata instantly.</li>
+</ol>
+<h3 id="3-single-image-ocr-from-the-ai-dropdown-pred">3. Single-Image OCR from the AI Dropdown (<code>Pred</code>)<a class="headerlink" href="#3-single-image-ocr-from-the-ai-dropdown-pred" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open any image (<code>.png</code>, <code>.jpg</code>, <code>.tif</code>/<code>.tiff</code>, <code>.webp</code>, <code>.bmp</code>).</li>
+<li>Select <strong><code>OCRia-nano-1 (ONNX OCR)</code></strong> and optionally draw an <strong><code>ocr_roi</code></strong> box.</li>
+<li>Click <strong><code>Pred</code></strong> — recognized text polygons are added onto the canvas non-destructively (preserving manual shapes and replacing prior OCR boxes).</li>
+</ol>
+<h3 id="4-full-workspace-ocr-studio">4. Full Workspace: OCR Studio<a class="headerlink" href="#4-full-workspace-ocr-studio" title="Permanent link">&para;</a></h3>
+<p>Open <strong>AI &amp; Models → OCR Studio (OCRia-nano-1)…</strong> when you want interactive tables, LayoutNet controls, custom PDF modes (<code>auto</code> / <code>ocr_only</code> / <code>hybrid</code>), DPI tuning, batch image folders, or model inspection:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frame / Image</strong></td>
+<td>Click <strong>OCR Active Canvas</strong> or browse any image; click <strong>From Selection</strong> to crop to the selected canvas shape; toggle <strong>LayoutNet (tables)</strong> for structured table/block parsing; inspect per-line confidence, script, layout class, and bboxes; click <strong>Add OCR Boxes to Canvas</strong>.</td>
+</tr>
+<tr>
+<td><strong>Video Frames</strong></td>
+<td>Choose <code>Start</code>, <code>End</code>, <code>Every N frames</code>, and optional ROI; double-click any detected row to jump the video player to that frame; export <code>.srt</code>, <code>.csv</code>, <code>.json</code>, <code>.md</code>, per-frame LabelMe <code>.json</code>, or <code>*_annotations.ndjson</code>.</td>
+</tr>
+<tr>
+<td><strong>PDF &amp; Batch</strong></td>
+<td>OCR the currently open PDF or browse any PDF / image folder with <code>Auto</code>, <code>OCR Only</code>, or <code>Hybrid</code> mode, custom DPI (<code>72</code>–<code>600</code>), page range, and optional <strong>LayoutNet (tables)</strong>; export Markdown, Text, JSON, CSV, LabelMe JSONs, or NDJSON.</td>
+</tr>
+<tr>
+<td><strong>Models &amp; Settings</strong></td>
+<td>Inspect ONNX artifacts (including <code>tablenet.onnx</code>), download or SHA-256 verify weights, switch between multilingual and Latin-only packs, or copy the reproducible <code>annolid-run ocr</code> CLI command.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="saved-outputs-annotation-schema">Saved Outputs &amp; Annotation Schema<a class="headerlink" href="#saved-outputs-annotation-schema" title="Permanent link">&para;</a></h2>
+<p>Running video or PDF OCR via <code>Pred</code> writes results into <code>&lt;media_stem&gt;/</code> beside the source file:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Produced For</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_annotations.ndjson</code></td>
+<td>Videos &amp; PDFs</td>
+<td>Canonical append-only <code>AnnotationStore</code> with per-frame / per-page LabelMe records (auto-loaded on canvas scrub and reopen).</td>
+</tr>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_000000000.json</code> <em>(optional)</em></td>
+<td>Videos &amp; PDFs when <code>persist_labelme_json=True</code></td>
+<td>Per-frame / per-page LabelMe JSON mirror.</td>
+</tr>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_ocr.md</code></td>
+<td>Videos &amp; PDFs</td>
+<td>Combined Markdown transcript (with LayoutNet headings and GFM/HTML tables when enabled).</td>
+</tr>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_ocr.csv</code></td>
+<td>Videos &amp; PDFs</td>
+<td>Flat tabular export (<code>frame_index</code>, <code>page_index</code>, <code>timestamp_s</code>, <code>text</code>, <code>confidence</code>, <code>script</code>, <code>x1..y2</code>, <code>used_ocr</code>, <code>backend</code>).</td>
+</tr>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_ocr.json</code></td>
+<td>Videos &amp; PDFs</td>
+<td>Full structured <code>OCRDocumentResult</code> JSON (lines, words, polygons, tables, layout blocks, timeline events).</td>
+</tr>
+<tr>
+<td><code>&lt;stem&gt;/&lt;stem&gt;_ocr.srt</code></td>
+<td>Videos</td>
+<td>SubRip subtitles built from deduplicated consecutive video OCR timeline spans.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-integrity-guarantees">Data-Integrity Guarantees<a class="headerlink" href="#data-integrity-guarantees" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Non-destructive shape merging:</strong> Existing manual annotations and Cutie/YOLO/keypoint tracks on any frame or PDF page are preserved. Re-running OCR replaces only prior OCR shapes (<code>flags.ocr == true</code> or <code>ocr_model</code> present) so repeated runs stay idempotent.</li>
+<li><strong>Manual caption preservation:</strong> Existing non-empty frame captions are never overwritten by automatic OCR text.</li>
+<li><strong>Full metadata round-trip:</strong> Each OCR shape stores <code>description</code> (recognized text, rendered as a canvas badge), <code>flags: {"ocr": true}</code>, <code>ocr_text</code>, <code>ocr_confidence</code>, <code>ocr_script</code>, <code>ocr_model</code>, optional <code>ocr_layout_class</code>, and optional <code>ocr_words</code>. Annolid's store-backed loader preserves all shape metadata and frame-level <code>otherData["ocr"]</code> across reload.</li>
+<li><strong>Atomic writes &amp; Stop safety:</strong> All JSON/text exports use atomic replacement, and stopping an in-progress run preserves already-written frames in <code>AnnotationStore</code> without overwriting prior complete <code>_ocr.{csv,srt,json,md}</code> sidecars.</li>
+</ul>
+<hr />
+<h2 id="cli-reference-annolid-run-ocr">CLI Reference (<code>annolid-run ocr</code>)<a class="headerlink" href="#cli-reference-annolid-run-ocr" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Inspect runtimes and SHA-256 verify local weights</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class="w"> </span>--with-layout<span class="w"> </span>--verify
+
+<span class="c1"># Download weights (add --latin-only for 1.45 MB pack, --with-layout for tablenet.onnx)</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>download<span class="w"> </span>--with-layout
+
+<span class="c1"># Auto-detect input kind (image, video, PDF, or directory)</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>run<span class="w"> </span>scan.pdf<span class="w"> </span>--layout<span class="w"> </span>--output<span class="w"> </span>scan.md
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>run<span class="w"> </span>frame.png<span class="w"> </span>--output<span class="w"> </span>frame.json<span class="w"> </span>--format<span class="w"> </span>labelme<span class="w"> </span>--shape-type<span class="w"> </span>polygon
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>run<span class="w"> </span>./scanned_images/<span class="w"> </span>--recursive<span class="w"> </span>--output<span class="w"> </span>batch.csv
+
+<span class="c1"># Read burned-in video timestamps from a top-left ROI every 30 frames -&gt; SRT + NDJSON store</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>video<span class="w"> </span>session.mp4<span class="w"> </span>--step<span class="w"> </span><span class="m">30</span><span class="w"> </span>--roi<span class="w"> </span><span class="m">0</span>,0,420,60<span class="w"> </span>--output<span class="w"> </span>timestamps.srt
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>video<span class="w"> </span>session.mp4<span class="w"> </span>--frames<span class="w"> </span><span class="m">0</span>,150,300<span class="w"> </span>--output<span class="w"> </span>session/session_annotations.ndjson<span class="w"> </span>--format<span class="w"> </span>ndjson
+
+<span class="c1"># Force OCRia-nano-1 + LayoutNet on a scanned PDF at 250 DPI</span>
+annolid-run<span class="w"> </span>ocr<span class="w"> </span>pdf<span class="w"> </span>lab_notebook_scan.pdf<span class="w"> </span>--pdf-mode<span class="w"> </span>ocr_only<span class="w"> </span>--layout<span class="w"> </span>--dpi<span class="w"> </span><span class="m">250</span><span class="w"> </span>--output<span class="w"> </span>notebook.md
+</code></pre></div>
+<h3 id="common-cli-flags">Common CLI Flags<a class="headerlink" href="#common-cli-flags" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Applies To</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--output</code>, <code>-o</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Output path (format inferred from <code>.md</code>, <code>.txt</code>, <code>.json</code>, <code>.csv</code>, <code>.srt</code>, <code>.ndjson</code> unless <code>--format</code> is set).</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Explicit export format: <code>auto</code>, <code>markdown</code>, <code>txt</code>, <code>json</code>, <code>csv</code>, <code>srt</code>, <code>labelme</code>, <code>ndjson</code>.</td>
+</tr>
+<tr>
+<td><code>--roi x1,y1,x2,y2</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Restrict OCR to pixel bounding box <code>(x1, y1, x2, y2)</code>.</td>
+</tr>
+<tr>
+<td><code>--step N</code></td>
+<td><code>run</code>, <code>video</code></td>
+<td>Process every <code>N</code>th frame (default <code>30</code> in CLI <code>ocr video</code>).</td>
+</tr>
+<tr>
+<td><code>--start-frame</code>, <code>--end-frame</code></td>
+<td><code>run</code>, <code>video</code></td>
+<td>Inclusive 0-based frame range (<code>-1</code> = last frame).</td>
+</tr>
+<tr>
+<td><code>--frames 0,30,60</code></td>
+<td><code>run</code>, <code>video</code></td>
+<td>Explicit comma-separated frame indices.</td>
+</tr>
+<tr>
+<td><code>--pdf-mode</code></td>
+<td><code>run</code>, <code>pdf</code></td>
+<td><code>auto</code> (digital fast-path + OCR fallback), <code>ocr_only</code>, or <code>hybrid</code>.</td>
+</tr>
+<tr>
+<td><code>--dpi N</code></td>
+<td><code>run</code>, <code>pdf</code></td>
+<td>PDF render resolution (<code>72</code>–<code>600</code>, default <code>200</code>).</td>
+</tr>
+<tr>
+<td><code>--start-page</code>, <code>--end-page</code>, <code>--max-pages</code></td>
+<td><code>run</code>, <code>pdf</code></td>
+<td>1-based PDF page range limits.</td>
+</tr>
+<tr>
+<td><code>--layout</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Enable native ONNX LayoutNet (<code>tablenet.onnx</code>) for tables and 13 semantic layout classes.</td>
+</tr>
+<tr>
+<td><code>--tiling</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Enable overlapping tile OCR for dense high-resolution pages.</td>
+</tr>
+<tr>
+<td><code>--latin-only</code></td>
+<td><code>download</code>, <code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Use the compact ~1.45 MB Latin recognizer pack.</td>
+</tr>
+<tr>
+<td><code>--min-conf FLOAT</code></td>
+<td><code>run</code>, <code>video</code>, <code>pdf</code></td>
+<td>Filter exported LabelMe shapes below confidence threshold (<code>0.0</code>–<code>1.0</code>).</td>
+</tr>
+<tr>
+<td><code>--model-dir DIR</code> / <code>--no-download</code></td>
+<td>all subcommands</td>
+<td>Pin a custom weight directory or disable automatic downloads for offline use.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h2>
+<h3 id="one-shot-service-functions">One-Shot Service Functions<a class="headerlink" href="#one-shot-service-functions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.domain.ocr</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCROptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.services.ocr_service</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">export_ocr_result</span><span class="p">,</span>
+    <span class="n">ocr_image</span><span class="p">,</span>
+    <span class="n">ocr_pdf</span><span class="p">,</span>
+    <span class="n">ocr_video</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 1. Single image or NumPy RGB array (with optional native LayoutNet tables/blocks)</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">ocr_image</span><span class="p">(</span><span class="s2">"frame.png"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">OCROptions</span><span class="p">(</span><span class="n">enable_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">markdown</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">tables</span><span class="p">),</span> <span class="s2">"table(s) detected"</span><span class="p">)</span>
+
+<span class="c1"># 2. Video timestamps inside an ROI -&gt; SRT + Annolid NDJSON AnnotationStore</span>
+<span class="n">vid_res</span> <span class="o">=</span> <span class="n">ocr_video</span><span class="p">(</span><span class="s2">"trial.mp4"</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="n">deduplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">export_ocr_result</span><span class="p">(</span><span class="n">vid_res</span><span class="p">,</span> <span class="s2">"trial_ocr.srt"</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"srt"</span><span class="p">)</span>
+<span class="n">export_ocr_result</span><span class="p">(</span>
+    <span class="n">vid_res</span><span class="p">,</span>
+    <span class="s2">"trial/trial_annotations.ndjson"</span><span class="p">,</span>
+    <span class="n">fmt</span><span class="o">=</span><span class="s2">"ndjson"</span><span class="p">,</span>
+    <span class="n">replace_existing_ocr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Scanned or born-digital PDF with LayoutNet tables</span>
+<span class="n">pdf_res</span> <span class="o">=</span> <span class="n">ocr_pdf</span><span class="p">(</span>
+    <span class="s2">"scanned_paper.pdf"</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">OCROptions</span><span class="p">(</span><span class="n">enable_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">export_ocr_result</span><span class="p">(</span><span class="n">pdf_res</span><span class="p">,</span> <span class="s2">"scanned_paper.md"</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"markdown"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="cutie-compatible-batch-processors-ocriavideoprocessor-ocriapdfprocessor">Cutie-Compatible Batch Processors (<code>OcriaVideoProcessor</code> &amp; <code>OcriaPdfProcessor</code>)<a class="headerlink" href="#cutie-compatible-batch-processors-ocriavideoprocessor-ocriapdfprocessor" title="Permanent link">&para;</a></h3>
+<p>Use the processor classes when you want $O(1)$ batched <code>AnnotationStore</code> persistence, non-destructive merging with manual/tracked shapes, progress callbacks, and cooperative cancellation:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.services.ocr_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">OcriaPdfProcessor</span><span class="p">,</span> <span class="n">OcriaVideoProcessor</span>
+
+<span class="c1"># Video processor -&gt; writes trial/trial_annotations.ndjson + _ocr.{csv,srt,json,md}</span>
+<span class="n">vid_proc</span> <span class="o">=</span> <span class="n">OcriaVideoProcessor</span><span class="p">(</span>
+    <span class="n">video_path</span><span class="o">=</span><span class="s2">"trial.mp4"</span><span class="p">,</span>
+    <span class="n">roi</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span>
+    <span class="n">persist_json</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">replace_existing_ocr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vid_proc</span><span class="o">.</span><span class="n">process_video_frames</span><span class="p">(</span><span class="n">start_frame</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end_frame</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">15</span><span class="p">))</span>
+
+<span class="c1"># Multi-page PDF processor -&gt; writes paper/paper_annotations.ndjson + _ocr.{md,csv,json}</span>
+<span class="n">pdf_proc</span> <span class="o">=</span> <span class="n">OcriaPdfProcessor</span><span class="p">(</span>
+    <span class="n">pdf_path</span><span class="o">=</span><span class="s2">"paper.pdf"</span><span class="p">,</span>
+    <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">replace_existing_ocr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pdf_proc</span><span class="o">.</span><span class="n">process_pdf_pages</span><span class="p">(</span><span class="n">start_frame</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end_frame</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</code></pre></div>
+<p>To plug your own frame-wise or PDF-page AI model into Annolid's AI dropdown, background <code>Pred</code> runner, and <code>AnnotationStore</code> pipeline using <code>BaseVideoFrameProcessor</code>, <code>BasePdfPageProcessor</code>, and <code>register_video_frame_model()</code>, see <a href="../model_plugin_help/#gui-ai-dropdown-and-pred-adapters">Model Plugin Help</a>.</p>
+<hr />
+<h2 id="annolid-bot-agent-tools">Annolid Bot Agent Tools<a class="headerlink" href="#annolid-bot-agent-tools" title="Permanent link">&para;</a></h2>
+<p>Annolid Bot exposes workspace-sandboxed OCR tools for conversational workflows:</p>
+<ul>
+<li><code>ocr_status</code>: Check whether OCRia-nano-1 weights and local ONNX/PDF runtimes are installed.</li>
+<li><code>run_ocr</code>: Run OCRia-nano-1 on any allowed workspace image, video, PDF, or image folder with optional ROI cropping, LayoutNet tables, and file export.</li>
+<li><code>extract_pdf_text(..., ocr_fallback=True)</code>: Automatically falls back to OCRia-nano-1 on scanned PDF pages with no embedded text layer.</li>
+</ul>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause &amp; Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onnxruntime</code> missing when clicking <code>Pred</code></td>
+<td>Install with <code>pip install "annolid[onnx]"</code> (or accept Annolid's automatic runtime installer prompt).</td>
+</tr>
+<tr>
+<td>PyMuPDF missing when opening or OCR'ing a PDF</td>
+<td>Install with <code>pip install "annolid[pdf]"</code> (or <code>pip install "annolid[onnx,pdf]"</code>).</td>
+</tr>
+<tr>
+<td>PDF pages skipped when clicking <code>Pred</code></td>
+<td>Check the toolbar <strong>Step Size</strong> spinbox (<code>1</code> processes every page). Opening a <code>.pdf</code> via <strong>Open Video</strong> or clicking <strong>OCR Pages (Annotate)</strong> sets <code>Step Size = 1</code> automatically.</td>
+</tr>
+<tr>
+<td>Born-digital PDF has figures/charts with raster text that were skipped</td>
+<td>Switch PDF mode from <code>auto</code> to <code>hybrid</code> (merges embedded PDF text with ONNX OCR on non-overlapping figure text) or <code>ocr_only</code> in <strong>OCR Studio</strong> or via <code>--pdf-mode hybrid</code>.</td>
+</tr>
+<tr>
+<td>Small or dense text missed on high-resolution scans</td>
+<td>Enable <strong>Tiling</strong> (<code>--tiling</code>) and/or increase <code>--dpi</code> (e.g., <code>250</code>–<code>300</code>) for PDFs.</td>
+</tr>
+<tr>
+<td>Video OCR is slow on long recordings</td>
+<td>Draw an <code>ocr_roi</code> box around only the timestamp/label strip and increase <strong>Step Size</strong> (e.g., <code>15</code> or <code>30</code> frames).</td>
+</tr>
+<tr>
+<td>Air-gapped machine cannot download Hugging Face weights</td>
+<td>Pre-download once on an online machine with <code>annolid-run ocr download --with-layout</code>, transfer <code>~/.annolid/models/ocria_nano_1</code>, and set <code>ANNOLID_OCRIA_MODEL_DIR</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attribution-license">Attribution &amp; License<a class="headerlink" href="#attribution-license" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Model weights: <a href="https://huggingface.co/llamaindex/OCRia-nano-1"><code>llamaindex/OCRia-nano-1</code></a> by LlamaIndex (OCRia-nano-1 Model License, OpenRAIL-M).</li>
+<li>ONNX pipeline specification: aligned with LlamaIndex's Apache-2.0 <a href="https://github.com/run-llama/liteparse"><code>run-llama/liteparse</code></a> reference implementation.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

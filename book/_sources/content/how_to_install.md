@@ -70,14 +70,14 @@ uv pip install -e ".[gui]"
 
 :::{tab-item} Conda
 ```bash
-conda create -n annolid-env python=3.11
-conda activate annolid-env
-conda install -c conda-forge git ffmpeg
 git clone --recurse-submodules https://github.com/healthonrails/annolid.git
 cd annolid
-pip install -e ".[gui]"
+conda env create -f environment.yml
+conda activate annolid-env
 annolid
 ```
+
+Need a different profile? Substitute `environment_no_GPU.yml` (CPU workstation), `environment_gpu.yml` (`annolid-gpu`, GPU tracking/training), or `environment_dev.yml` (`annolid-dev`, tests/lint/docs). For manual setup, use `conda create -n annolid-env -c conda-forge --override-channels python=3.11 pip ffmpeg git`.
 :::
 
 :::{tab-item} Air-Gapped / Offline
@@ -91,13 +91,25 @@ annolid-run runtime install --profile workstation --wheelhouse ./annolid-wheelho
 ```
 :::
 
-:::{tab-item} Docker (Linux X11)
+:::{tab-item} Docker (CLI / Linux X11 / GPU)
 ```bash
-cd annolid/docker
-docker build -t annolid .
+# Run from the repository root
+docker build -f docker/Dockerfile --target headless -t annolid:headless .
+docker run --rm -v "$PWD:/workspace" annolid:headless list-models
+
+# Linux X11 desktop GUI (revoke X11 access when done)
+docker build -f docker/Dockerfile -t annolid:gui .
 xhost +local:docker
-docker run -it -v /tmp/.X11-unix:/tmp/.X11-unix/ -e DISPLAY=$DISPLAY annolid
+docker run --rm -it --shm-size=2g \
+  --security-opt no-new-privileges:true \
+  -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  -v "$PWD:/workspace" \
+  -e DISPLAY="$DISPLAY" \
+  annolid:gui
+xhost -local:docker
 ```
+
+For Compose profiles (`cli`, `gui`, `gpu`), see `docker/compose.yaml`.
 :::
 
 ::::

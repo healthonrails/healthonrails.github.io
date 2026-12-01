@@ -690,6 +690,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -869,6 +880,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2138,6 +2153,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../voice_and_narration/" class="md-nav__link">
         
   
@@ -2983,6 +3054,8 @@
       
         
       
+        
+      
     
     
     
@@ -3045,6 +3118,34 @@
     
   
     Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
   
 
     
@@ -3273,6 +3374,17 @@
     <span class="md-ellipsis">
       
         Conda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker
       
     </span>
   </a>
@@ -3576,14 +3688,81 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"anno
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui]"</span>
 </code></pre></div>
 <h3 id="conda">Conda<a class="headerlink" href="#conda" title="Permanent link">&para;</a></h3>
-<p>Conda still works well when you want environment management plus FFmpeg and native libraries from conda-forge:</p>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>annolid-env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+<p>Conda works well when you want isolated environment management plus FFmpeg and Git from <code>conda-forge</code>. Annolid ships <code>conda-forge</code>-only (<code>nodefaults</code>) environment manifests that delegate Python package resolution to <code>pyproject.toml</code> extras so Conda and pip never clash on Qt or OpenCV:</p>
+<table>
+<thead>
+<tr>
+<th>Manifest</th>
+<th>Environment name</th>
+<th>Included extras</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>environment.yml</code></td>
+<td><code>annolid-env</code></td>
+<td><code>.[gui]</code></td>
+<td>Default lean desktop GUI + CLI</td>
+</tr>
+<tr>
+<td><code>environment_no_GPU.yml</code></td>
+<td><code>annolid-env</code></td>
+<td><code>.[gui,onnx,scientific]</code></td>
+<td>CPU-only workstation</td>
+</tr>
+<tr>
+<td><code>environment_gpu.yml</code></td>
+<td><code>annolid-gpu</code></td>
+<td><code>.[gui,ml,tracking,cutie,training]</code></td>
+<td>GPU tracking and training workstation</td>
+</tr>
+<tr>
+<td><code>environment_dev.yml</code></td>
+<td><code>annolid-dev</code></td>
+<td><code>.[gui,test]</code> + lint and docs tools</td>
+<td>Contributors, CI parity, and docs</td>
+</tr>
+</tbody>
+</table>
+<p>From a repository checkout:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
+<span class="nb">cd</span><span class="w"> </span>annolid
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml
 conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
-conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>ffmpeg<span class="w"> </span>git
+</code></pre></div>
+<p>Or create an environment manually from <code>conda-forge</code>:</p>
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>annolid-env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>pip<span class="w"> </span>ffmpeg<span class="w"> </span>git
+conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
 git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
 <span class="nb">cd</span><span class="w"> </span>annolid
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui]"</span>
 </code></pre></div>
+<h3 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h3>
+<p>Annolid ships a multi-target <code>docker/Dockerfile</code> and <code>docker/compose.yaml</code> built from your local repository checkout (with <code>.dockerignore</code> excluding local secrets, virtual environments, and model weights). All stages run as a non-root user without passwordless <code>sudo</code>.</p>
+<p>Build from the repository root:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Lean desktop GUI image (default, PySide6-Essentials)</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>-t<span class="w"> </span>annolid:gui<span class="w"> </span>.
+
+<span class="c1"># Headless CLI image (`annolid-run` for batch processing, servers, and CI)</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--target<span class="w"> </span>headless<span class="w"> </span>-t<span class="w"> </span>annolid:headless<span class="w"> </span>.
+
+<span class="c1"># NVIDIA CUDA GPU workstation image (PyTorch &gt;=2.5 + CUDA 12.4 + tracking + GUI)</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--target<span class="w"> </span>gpu<span class="w"> </span>-t<span class="w"> </span>annolid:gpu<span class="w"> </span>.
+</code></pre></div>
+<p>Run workflows with Docker Compose profiles:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Headless CLI (`annolid-run`)</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/compose.yaml<span class="w"> </span>--profile<span class="w"> </span>cli<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>annolid-cli<span class="w"> </span>list-models
+
+<span class="c1"># Linux X11 desktop GUI (revoke X11 access after closing)</span>
+xhost<span class="w"> </span>+local:docker
+<span class="nv">ANNOLID_DATA_DIR</span><span class="o">=</span>/path/to/videos<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/compose.yaml<span class="w"> </span>--profile<span class="w"> </span>gui<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>annolid-gui
+xhost<span class="w"> </span>-local:docker
+
+<span class="c1"># NVIDIA CUDA GPU workstation</span>
+<span class="nv">ANNOLID_DATA_DIR</span><span class="o">=</span>/path/to/videos<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/compose.yaml<span class="w"> </span>--profile<span class="w"> </span>gpu<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>annolid-gpu<span class="w"> </span>annolid-run<span class="w"> </span>list-models
+</code></pre></div>
+<p>Pass <code>--build-arg USER_ID=$(id -u) --build-arg GROUP_ID=$(id -g)</code> (or set <code>ANNOLID_UID</code> / <code>ANNOLID_GID</code> for Compose) on Linux so files written inside <code>/workspace</code> match your host user ownership. For Annolid Bot's Docker-isolated shell tool, see <a href="../tutorials/sandboxed_shell/">Sandboxed Shell</a>.</p>
 <h2 id="optional-extras">Optional Extras<a class="headerlink" href="#optional-extras" title="Permanent link">&para;</a></h2>
 <p>Useful extras currently defined in <code>pyproject.toml</code> include:</p>
 <ul>
