@@ -1,0 +1,4432 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/tutorials/boris_ethogram_analysis_reporting/">
+      
+      
+        <link rel="prev" href="../behavior_timeline_flags_bot/">
+      
+      
+        <link rel="next" href="../polygon_tcn_video_collection/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>BORIS Ethogram, Sequence Analysis & Reporting - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#step-by-step-tutorial-boris-ethogram-coding-sequence-analysis-reporting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BORIS Ethogram, Sequence Analysis & Reporting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-Mouse 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-configure-ethogram-modifiers-import-boris-praat-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Configure Ethogram Modifiers &amp; Import BORIS / Praat Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Configure Ethogram Modifiers &amp; Import BORIS / Praat Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-clean-event-logs-fix-unpaired-states-shift-time-find-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Clean Event Logs (Fix Unpaired States, Shift Time, Find &amp; Replace)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Clean Event Logs (Fix Unpaired States, Shift Time, Find &amp; Replace)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-behavior-log-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Behavior Log -&gt; Tools ▾)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli-annolid-run-behavior-qc-fix-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI (annolid-run behavior-qc --fix-out)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-modifier-stratified-time-budget-cue-latency-boris-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Modifier-Stratified Time Budget, Cue Latency &amp; BORIS Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Modifier-Stratified Time Budget, Cue Latency &amp; BORIS Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-budget-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Budget Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-analysis-analysis-reporting-studio-behavior-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Analysis -&gt; Analysis &amp; Reporting Studio… → Behavior Tab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-behatrix-transition-permutation-tests-significance-styled-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Behatrix Transition Permutation Tests &amp; Significance-Styled Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Behatrix Transition Permutation Tests &amp; Significance-Styled Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-modifier-aware-irr-needlemanwunsch-sequence-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Modifier-Aware IRR &amp; Needleman–Wunsch Sequence Alignment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Modifier-Aware IRR &amp; Needleman–Wunsch Sequence Alignment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-analysis-studio-irr-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Analysis Studio → IRR Tab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-boris-ecosystem-exports-multi-sheet-excel-workbooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: BORIS Ecosystem Exports &amp; Multi-Sheet Excel Workbooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-self-contained-observation-cohort-html5-markdown-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Self-Contained Observation &amp; Cohort HTML5 / Markdown Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7: Self-Contained Observation &amp; Cohort HTML5 / Markdown Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-single-observation-unified-report-works-behavior-only-without-pandas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Single-Observation Unified Report (Works Behavior-Only Without pandas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-multi-recording-cohort-html5-markdown-excel-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Multi-Recording Cohort HTML5 + Markdown + Excel Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart-5-second-offline-demo-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart: 5-Second Offline Demo Script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-mapping-boris-behatrix-annolid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Mapping: BORIS / Behatrix → Annolid
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-configure-ethogram-modifiers-import-boris-praat-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Configure Ethogram Modifiers &amp; Import BORIS / Praat Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Configure Ethogram Modifiers &amp; Import BORIS / Praat Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-clean-event-logs-fix-unpaired-states-shift-time-find-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Clean Event Logs (Fix Unpaired States, Shift Time, Find &amp; Replace)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Clean Event Logs (Fix Unpaired States, Shift Time, Find &amp; Replace)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-behavior-log-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Behavior Log -&gt; Tools ▾)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli-annolid-run-behavior-qc-fix-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI (annolid-run behavior-qc --fix-out)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-modifier-stratified-time-budget-cue-latency-boris-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Modifier-Stratified Time Budget, Cue Latency &amp; BORIS Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Modifier-Stratified Time Budget, Cue Latency &amp; BORIS Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-budget-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Budget Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-analysis-analysis-reporting-studio-behavior-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Analysis -&gt; Analysis &amp; Reporting Studio… → Behavior Tab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-behatrix-transition-permutation-tests-significance-styled-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Behatrix Transition Permutation Tests &amp; Significance-Styled Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Behatrix Transition Permutation Tests &amp; Significance-Styled Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-modifier-aware-irr-needlemanwunsch-sequence-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Modifier-Aware IRR &amp; Needleman–Wunsch Sequence Alignment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Modifier-Aware IRR &amp; Needleman–Wunsch Sequence Alignment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-gui-analysis-studio-irr-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the GUI (Analysis Studio → IRR Tab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-boris-ecosystem-exports-multi-sheet-excel-workbooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: BORIS Ecosystem Exports &amp; Multi-Sheet Excel Workbooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-self-contained-observation-cohort-html5-markdown-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Self-Contained Observation &amp; Cohort HTML5 / Markdown Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7: Self-Contained Observation &amp; Cohort HTML5 / Markdown Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-single-observation-unified-report-works-behavior-only-without-pandas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Single-Observation Unified Report (Works Behavior-Only Without pandas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-multi-recording-cohort-html5-markdown-excel-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Multi-Recording Cohort HTML5 + Markdown + Excel Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart-5-second-offline-demo-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart: 5-Second Offline Demo Script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-mapping-boris-behatrix-annolid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Mapping: BORIS / Behatrix → Annolid
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/tutorials/boris_ethogram_analysis_reporting.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/tutorials/boris_ethogram_analysis_reporting.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="step-by-step-tutorial-boris-ethogram-coding-sequence-analysis-reporting">Step-by-Step Tutorial: BORIS Ethogram Coding, Sequence Analysis &amp; Reporting<a class="headerlink" href="#step-by-step-tutorial-boris-ethogram-coding-sequence-analysis-reporting" title="Permanent link">&para;</a></h1>
+<p>This tutorial walks through Annolid's complete <strong>BORIS &amp; Behatrix–inspired behavioral observation, interoperability, statistical analysis, and reporting workflow</strong> across the GUI, <code>annolid-run</code> CLI, and Python API.</p>
+<p>By the end of this walkthrough you will be able to:</p>
+<ol>
+<li>Configure a BORIS-compatible ethogram with <strong>State/Point behaviors</strong>, mutual exclusions, and <strong><code>single</code> / <code>multi</code> / <code>numeric</code> / <code>text</code> modifiers</strong>, or import existing <code>.boris</code> / Praat <code>.TextGrid</code> files.</li>
+<li>Clean and maintain event logs in batches (<strong>Fix Unpaired State Events</strong>, <strong>Shift Timestamps</strong>, <strong>Find &amp; Replace</strong>) from the Behavior Log or CLI.</li>
+<li>Compute <strong>modifier-stratified time budgets</strong>, <strong>out-of-sight–adjusted percentages</strong>, <strong>cue-to-target latencies</strong>, and render <strong>BORIS-style Ethogram &amp; Time Budget SVG plots</strong>.</li>
+<li>Run <strong>Behatrix-style Monte Carlo transition permutation tests</strong> and generate significance-styled SVG / Graphviz DOT flow diagrams.</li>
+<li>Evaluate <strong>modifier-aware Inter-Rater Reliability (IRR)</strong> with <strong>Needleman–Wunsch behavioral sequence alignment</strong>.</li>
+<li>Export to <strong>BORIS ecosystem formats</strong> (<code>.boris</code>, Binary Table CSV, Behatrix Sequences, Praat <code>.TextGrid</code>, SubRip <code>.srt</code>, SDIS <code>.sds</code> for GSEQ, Synthetic Time Budget CSV) and <strong>multi-sheet Excel (<code>.xlsx</code>) workbooks</strong> without requiring <code>openpyxl</code> or <code>pandas</code>.</li>
+<li>Build <strong>self-contained HTML5 + inline SVG + Markdown reports</strong> for both single behavior observations (lean, <code>pandas</code>-free) and multi-group experimental cohorts.</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    A["Code / Import Events\n(.boris, CSV, .TextGrid)"] --&gt; B["Clean &amp; Validate\n(QC, Fix Unpaired, Shift, Replace)"]
+    B --&gt; C["Single-Session Analytics\n(Modifiers, Cue Latency, Co-occurrence)"]
+    B --&gt; D["Reliability Audit\n(Modifier IRR + Needleman-Wunsch)"]
+    C --&gt; E["Sequence &amp; Plots\n(Ethogram SVG, Time Budget SVG, Perm Transitions)"]
+    C --&gt; F["Ecosystem Exports\n(Binary, Sequences, TextGrid, SRT, SDIS, XLSX)"]
+    E --&gt; G["Reports\n(Unified HTML/MD + Cohort HTML/MD/XLSX)"]</code></pre>
+<p>For the full CLI reference across tracking, kinematics, zones, and ARRIVE 2.0 provenance, see <a href="../../reporting_and_statistics/">Reporting, Statistics &amp; Analysis Studio</a> and <a href="../behavior_timeline_flags_bot/">Behavior Labeling (Timeline + Flags + Bot)</a>.</p>
+<hr />
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Annolid installed</strong> in a virtual environment (<code>.venv</code>). See <a href="../../installation/">Installation</a>.</li>
+<li><strong>Zero optional ML or spreadsheet packages required</strong>: All BORIS/Behatrix exports, SVG plots, permutation tests, pure-stdlib <code>.xlsx</code> Excel workbooks, behavior-only Unified Reports, Cohort HTML/Markdown reports, and Analysis Studio behavior/IRR/cohort tabs run in lean <code>annolid[gui]</code> (no GPU, PyTorch, <code>pandas</code>, <code>matplotlib</code>, or <code>openpyxl</code> needed).</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Try the entire pipeline in 5 seconds (no video needed)</p>
+<p>Jump to <a href="#quickstart-5-second-offline-demo-script">Quickstart: 5-Second Offline Demo Script</a> to synthesize a 4-recording cohort, repair a broken event log, run permutation tests and modifier-aware IRR, and inspect real HTML5, SVG, <code>.TextGrid</code>, <code>.srt</code>, <code>.sds</code>, and <code>.xlsx</code> outputs locally.</p>
+</div>
+<hr />
+<h2 id="step-1-configure-ethogram-modifiers-import-boris-praat-data">Step 1: Configure Ethogram Modifiers &amp; Import BORIS / Praat Data<a class="headerlink" href="#step-1-configure-ethogram-modifiers-import-boris-praat-data" title="Permanent link">&para;</a></h2>
+<h3 id="in-the-gui">In the GUI<a class="headerlink" href="#in-the-gui" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <strong><code>Settings -&gt; Project Schema</code></strong> to configure your ethogram:</li>
+<li><strong>Behaviors</strong>: Mark each code as <code>State</code> (paired start/stop bouts) or <code>Point</code> (instantaneous marker), assign single-key shortcuts and display colors, and group behaviors into categories.</li>
+<li><strong>Exclusion Matrix</strong>: Check mutually-exclusive state pairs (for example, <code>attack</code> excludes <code>groom</code> and <code>out_of_sight</code>). With <strong><code>Auto-stop Excluded</code></strong> enabled in the Behavior Controls dock, starting a new exclusive state automatically closes conflicting active states for that subject.</li>
+<li><strong>Modifiers</strong> (<code>Mode (multi/single/numeric/text)</code>):<ul>
+<li><code>single</code>: radio-button choices within a group (e.g. Target = <code>flank</code> vs <code>dorsum</code>).</li>
+<li><code>multi</code>: toggleable tags (e.g. Intensity = <code>mild</code>, <code>severe</code>).</li>
+<li><code>numeric</code>: validated numeric text box (<code>QDoubleValidator</code>, e.g. <code>Distance_cm=12.5</code>).</li>
+<li><code>text</code>: free-text input box (e.g. <code>Context=near_nest</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Independent Variables</strong>: Define session-level experimental factors (<code>Treatment</code>, <code>Genotype</code>, <code>Dose</code>).</p>
+</li>
+<li>
+<p>To import existing observations from BORIS or Praat:</p>
+</li>
+<li>Choose <strong><code>Convert -&gt; Import BORIS Project / Events…</code></strong> and select a <code>.boris</code> project, BORIS Tabular CSV/TSV, BORIS Aggregated CSV/TSV, or <strong>Praat <code>.TextGrid</code></strong> file.</li>
+<li>Praat <code>IntervalTier</code> spans import cleanly as paired state start/stop bouts, and <code>TextTier</code> markers import as point events (preserving modifiers in <code>behavior (mod1|mod2)</code> labels).</li>
+</ol>
+<h3 id="from-the-cli">From the CLI<a class="headerlink" href="#from-the-cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Convert a .boris project into an Annolid schema + per-observation event CSVs + cohort manifest</span>
+annolid-run<span class="w"> </span>boris-import<span class="w"> </span>study.boris<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-dir<span class="w"> </span>./annolid_from_boris<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--group-variable<span class="w"> </span>Treatment
+</code></pre></div>
+<hr />
+<h2 id="step-2-clean-event-logs-fix-unpaired-states-shift-time-find-replace">Step 2: Clean Event Logs (Fix Unpaired States, Shift Time, Find &amp; Replace)<a class="headerlink" href="#step-2-clean-event-logs-fix-unpaired-states-shift-time-find-replace" title="Permanent link">&para;</a></h2>
+<p>Manual coding often leaves trailing unclosed state starts, duplicate starts, orphan stops, time offsets from camera synchronization, or inconsistent typos across behavior/modifier labels.</p>
+<h3 id="in-the-gui-behavior-log-tools">In the GUI (<code>Behavior Log -&gt; Tools ▾</code>)<a class="headerlink" href="#in-the-gui-behavior-log-tools" title="Permanent link">&para;</a></h3>
+<p>Open the <strong>Behavior Event Log</strong> dock and click <strong><code>Tools ▾</code></strong>:</p>
+<ul>
+<li><strong>Fix Unpaired State Events</strong>: Drops orphan stop markers, closes active bouts right before duplicate starts, and closes trailing unclosed starts at the end of the recording (or latest timestamp).</li>
+<li><strong>Shift Event Timestamps…</strong>: Adds a positive or negative Δ seconds offset (with optional subject/behavior filter and zero clamping) and re-indexes frames automatically.</li>
+<li><strong>Find &amp; Replace Events…</strong>: Batch-renames values across <code>behavior</code>, <code>subject</code>, <code>modifier</code>, or <code>comment</code> fields.</li>
+</ul>
+<p>All three operations rebuild timeline intervals, refresh slider marks, and persist atomically to the video's <code>AnnotationStore</code>.</p>
+<h3 id="from-the-cli-annolid-run-behavior-qc-fix-out">From the CLI (<code>annolid-run behavior-qc --fix-out</code>)<a class="headerlink" href="#from-the-cli-annolid-run-behavior-qc-fix-out" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>behavior-qc<span class="w"> </span>raw_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--fix-out<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--close-unclosed-at<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--shift-seconds<span class="w"> </span>-1.5<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--find-field<span class="w"> </span>behavior<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--find-value<span class="w"> </span>old_sniff<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--replace-value<span class="w"> </span>sniff
+</code></pre></div>
+<p>When <code>--fix-out</code> is specified, Annolid applies Find &amp; Replace, applies <code>--shift-seconds</code>, repairs unpaired state boundaries, writes <code>cleaned_events.csv</code> atomically, and runs Ethogram QC on the repaired output so you get immediate <code>PASSED</code> verification.</p>
+<hr />
+<h2 id="step-3-modifier-stratified-time-budget-cue-latency-boris-plots">Step 3: Modifier-Stratified Time Budget, Cue Latency &amp; BORIS Plots<a class="headerlink" href="#step-3-modifier-stratified-time-budget-cue-latency-boris-plots" title="Permanent link">&para;</a></h2>
+<h3 id="time-budget-options">Time Budget Options<a class="headerlink" href="#time-budget-options" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Out-of-sight exclusion (<code>--exclude-behaviors out_of_sight</code>)</strong>: Subtracts per-subject union duration of occluded/excluded periods from the session denominator when computing <code>% of session</code> and <code>Rate (/min)</code>.</li>
+<li><strong>Modifier stratification (<code>--include-modifiers</code>)</strong>: Splits summary and time-binned rows by <code>(Subject, Behavior, Modifiers)</code> (e.g., <code>attack (flank|severe)</code> vs <code>attack (dorsum)</code>). When disabled, existing CSV headers stay unchanged without a <code>Modifiers</code> column.</li>
+<li><strong>Cue-to-target latency (<code>--latency-reference tone_cue</code>)</strong>: Measures elapsed time from each reference cue's <code>start</code> or <code>end</code> edge (<code>--latency-edge</code>) to the next onset of each target behavior, tracking paired counts, right-censored cues (including optional <code>--latency-max</code>), first/mean/SD/median/min/max latency, and cross-subject global cues (<code>--latency-cross-subject</code>).</li>
+<li><strong>BORIS visual plots</strong>:</li>
+<li><code>--ethogram-svg</code>: Multi-subject State bars + Point diamond markers using schema/category colors.</li>
+<li><code>--time-budget-svg</code>: Dual-panel horizontal bar chart comparing <strong>Total Duration (s) / % Session</strong> and <strong>Occurrences / Rate (/min)</strong> side by side.</li>
+</ul>
+<h3 id="in-the-gui-analysis-analysis-reporting-studio-behavior-tab">In the GUI (<code>Analysis -&gt; Analysis &amp; Reporting Studio…</code> → Behavior Tab)<a class="headerlink" href="#in-the-gui-analysis-analysis-reporting-studio-behavior-tab" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Check <strong><code>Include modifiers</code></strong> to stratify the Time Budget and Binned tables by modifier combination.</li>
+<li>Enter one or more comma-separated reference cue behaviors in <strong><code>Latency Cue Ref(s)</code></strong> (e.g., <code>tone_cue</code>) and click <strong><code>Run Time Budget &amp; Ethogram QC</code></strong>.</li>
+<li>Inspect the <strong><code>Latency (N)</code></strong> subtab alongside <code>Time Budget</code>, <code>Binned</code>, and <code>Ethogram QC</code>.</li>
+<li>Click <strong><code>Export Ethogram SVG…</code></strong>, <strong><code>Export Time Budget SVG…</code></strong>, <strong><code>Export Transitions SVG / DOT…</code></strong>, <strong><code>Export BORIS / SRT / TextGrid…</code></strong>, or <strong><code>Export Excel (.xlsx)…</code></strong>.</li>
+</ol>
+<h3 id="from-the-cli_1">From the CLI<a class="headerlink" href="#from-the-cli_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>time-budget<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--exclude-behaviors<span class="w"> </span>out_of_sight<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-modifiers<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--bin-size<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--latency-reference<span class="w"> </span>tone_cue<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--latency-targets<span class="w"> </span>attack,freeze<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--latency-max<span class="w"> </span><span class="m">15</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--latency-csv<span class="w"> </span>cue_latency.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cooccurrence-csv<span class="w"> </span>cooccurrence.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ethogram-svg<span class="w"> </span>ethogram.svg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--time-budget-svg<span class="w"> </span>time_budget_bars.svg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--xlsx-out<span class="w"> </span>session_workbook.xlsx<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>time_budget.csv
+</code></pre></div>
+<hr />
+<h2 id="step-4-behatrix-transition-permutation-tests-significance-styled-diagrams">Step 4: Behatrix Transition Permutation Tests &amp; Significance-Styled Diagrams<a class="headerlink" href="#step-4-behatrix-transition-permutation-tests-significance-styled-diagrams" title="Permanent link">&para;</a></h2>
+<p>Raw Markov transition counts alone cannot distinguish a true behavioral motif (e.g., <code>approach -&gt; sniff -&gt; attack</code>) from coincidental adjacency between two frequent behaviors.</p>
+<p>Annolid implements <strong>Behatrix-style Monte Carlo sequence permutation testing</strong>:</p>
+<ul>
+<li>Splits each subject's event stream into contiguous chains (respecting <code>--max-transition-gap</code> when provided).</li>
+<li>Shuffles behavior order inside each chain <code>N</code> times with a deterministic RNG seed (preserving marginal frequencies and chain boundaries).</li>
+<li>Computes expected mean/SD counts, <em>z</em>-score, empirical upper/lower/two-sided <em>p</em>-values, Benjamini–Hochberg FDR <em>q</em>-values, and direction (<code>enriched</code>, <code>depleted</code>, or <code>ns</code>).</li>
+<li>Automatically highlights significant edges in exported <strong>SVG</strong> and <strong>Graphviz DOT</strong> flow diagrams:</li>
+<li><strong>Solid blue arrows</strong> (<code>*</code> <em>p</em> &lt; 0.05, <code>**</code> <em>p</em> &lt; 0.01, <code>***</code> <em>p</em> &lt; 0.001): significantly <strong>enriched</strong> transitions.</li>
+<li><strong>Dashed amber arrows</strong>: significantly <strong>depleted</strong> transitions.</li>
+<li><strong>Muted gray arrows</strong>: non-significant transitions (or hidden when <code>only_significant=True</code>).</li>
+</ul>
+<h3 id="from-the-cli_2">From the CLI<a class="headerlink" href="#from-the-cli_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>time-budget<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transition-permutations<span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transitions-sig-csv<span class="w"> </span>transitions_sig.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transitions-svg<span class="w"> </span>transitions_flow.svg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transitions-dot<span class="w"> </span>transitions_flow.dot
+</code></pre></div>
+<h3 id="in-python">In Python<a class="headerlink" href="#in-python" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.event_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_parsed_event_rows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.time_budget</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_behavior_intervals</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.transitions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">compute_observation_transition_permutations</span><span class="p">,</span>
+    <span class="n">compute_observation_transitions</span><span class="p">,</span>
+    <span class="n">write_transitions_svg</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">intervals</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">extract_behavior_intervals</span><span class="p">(</span><span class="n">read_parsed_event_rows</span><span class="p">(</span><span class="s2">"cleaned_events.csv"</span><span class="p">))</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">compute_observation_transitions</span><span class="p">(</span><span class="n">intervals</span><span class="p">)</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="n">compute_observation_transition_permutations</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">write_transitions_svg</span><span class="p">(</span>
+    <span class="n">edges</span><span class="p">,</span>
+    <span class="s2">"significant_transitions.svg"</span><span class="p">,</span>
+    <span class="n">significance_rows</span><span class="o">=</span><span class="n">sig</span><span class="p">,</span>
+    <span class="n">only_significant</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># set True to display only p &lt; 0.05 pathways</span>
+<span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="step-5-modifier-aware-irr-needlemanwunsch-sequence-alignment">Step 5: Modifier-Aware IRR &amp; Needleman–Wunsch Sequence Alignment<a class="headerlink" href="#step-5-modifier-aware-irr-needlemanwunsch-sequence-alignment" title="Permanent link">&para;</a></h2>
+<p>Standard bin-level IRR compares behavior codes only. Enabling <strong><code>--include-modifiers</code></strong> (matching BORIS v9.6+) evaluates agreement on <code>(behavior, modifier)</code> combinations so raters who agree on <code>attack</code> but disagree on <code>flank</code> vs <code>dorsum</code> are surfaced explicitly.</p>
+<p>Every IRR run also computes <strong>Needleman–Wunsch global sequence alignment similarity</strong> (<code>macro_sequence_similarity</code> in 0–100%, plus aligned token pairs per subject and rater pair) alongside Cohen's $\kappa$ (with 95% block-bootstrap CIs), Fleiss' $\kappa$, Krippendorff's $\alpha$, PABAK, bout onset F1, and exported disagreement windows.</p>
+<h3 id="in-the-gui-analysis-studio-irr-tab">In the GUI (Analysis Studio → IRR Tab)<a class="headerlink" href="#in-the-gui-analysis-studio-irr-tab" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click <strong><code>Add Rater CSVs…</code></strong> to add 2 or more rater event logs (CSV, TSV, or <code>.TextGrid</code>).</li>
+<li>Check <strong><code>Include modifiers</code></strong> if modifier agreement should be audited.</li>
+<li>Click <strong><code>Compute IRR &amp; Disagreements</code></strong> to populate the <strong>Macro Cohen κ</strong>, <strong>Macro Fleiss κ</strong>, <strong>Krippendorff α</strong>, <strong>Bout Onset F1</strong>, and <strong><code>Seq Sim (N-W)</code></strong> KPI cards, plus double-clickable disagreement rows that jump the video canvas to the frame needing adjudication.</li>
+</ol>
+<h3 id="from-the-cli_3">From the CLI<a class="headerlink" href="#from-the-cli_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>behavior-irr<span class="w"> </span>rater1.csv<span class="w"> </span>rater2.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--bin-seconds<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--onset-tolerance-seconds<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-modifiers<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--disagreements-csv<span class="w"> </span>irr_disagreements.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>irr_report.json
+</code></pre></div>
+<hr />
+<h2 id="step-6-boris-ecosystem-exports-multi-sheet-excel-workbooks">Step 6: BORIS Ecosystem Exports &amp; Multi-Sheet Excel Workbooks<a class="headerlink" href="#step-6-boris-ecosystem-exports-multi-sheet-excel-workbooks" title="Permanent link">&para;</a></h2>
+<p>Export any coded observation (or multi-recording study) into formats expected by BORIS, Behatrix, Praat, GSEQ, video players, and GraphPad Prism / R / SPSS / Excel:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Flag (<code>annolid-run boris-export</code>)</th>
+<th>Downstream Tool / Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BORIS Project (<code>.boris</code>)</strong></td>
+<td><code>--format boris -o study.boris</code></td>
+<td>Full bidirectional exchange with BORIS v7/v8/v9/v10</td>
+</tr>
+<tr>
+<td><strong>BORIS Tabular / Aggregated CSV</strong></td>
+<td><code>--tabular-csv</code>, <code>--aggregated-csv</code></td>
+<td>Event logs (<code>START</code>/<code>STOP</code>/<code>POINT</code>) or bout tables (<code>Start</code>/<code>Stop</code>/<code>Duration</code>)</td>
+</tr>
+<tr>
+<td><strong>Behaviors Binary Table CSV/TSV</strong></td>
+<td><code>--binary-table-csv</code>, <code>--binary-bin-size 1.0</code></td>
+<td>Fixed time-bin 0/1 presence–absence matrix for R / Python / GLM modeling</td>
+</tr>
+<tr>
+<td><strong>Behatrix Sequences (<code>.txt</code>/<code>.csv</code>)</strong></td>
+<td><code>--sequences-out sequences.txt</code></td>
+<td><code>\|</code>-delimited behavioral strings per subject (with optional time-interval splitting)</td>
+</tr>
+<tr>
+<td><strong>Praat TextGrid (<code>.TextGrid</code>)</strong></td>
+<td><code>--textgrid-out session.TextGrid</code></td>
+<td>Round-trip bioacoustics &amp; USV alignment in Praat (<code>IntervalTier</code> + <code>TextTier</code>)</td>
+</tr>
+<tr>
+<td><strong>SubRip Subtitles (<code>.srt</code>)</strong></td>
+<td><code>--srt-out captions.srt</code></td>
+<td>Instant visual QA overlay in VLC, mpv, or presentation videos</td>
+</tr>
+<tr>
+<td><strong>SDIS Timed (<code>.sds</code>)</strong></td>
+<td><code>--sdis-out session.sds</code></td>
+<td>Sequential lag / contingency analysis in GSEQ</td>
+</tr>
+<tr>
+<td><strong>Synthetic Time Budget CSV/TSV</strong></td>
+<td><code>--synthetic-budget-csv</code></td>
+<td>Wide per-observation matrix (IVs + per-behavior occurrences, durations, %) ready for Prism/SPSS</td>
+</tr>
+<tr>
+<td><strong>Multi-Sheet Excel (<code>.xlsx</code>)</strong></td>
+<td><code>--xlsx-out</code> (<code>time-budget</code> / <code>behavior-cohort</code>) or <code>--xlsx</code> (<code>report</code>)</td>
+<td>Single workbook with <code>Time Budget</code>, <code>Binned Budget</code>, <code>Cue Latency</code>, <code>Co-occurrence</code>, <code>Transitions</code>, <code>Transition Significance</code>, <code>Synthetic Time Budget</code>, and <code>Events</code> sheets (zero <code>openpyxl</code> dependency)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>boris-export<span class="w"> </span>obs1.csv<span class="w"> </span>obs2.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>study.boris<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--binary-table-csv<span class="w"> </span>binary_1s.csv<span class="w"> </span>--binary-bin-size<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sequences-out<span class="w"> </span>sequences.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--textgrid-out<span class="w"> </span>obs1.TextGrid<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--srt-out<span class="w"> </span>obs1.srt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sdis-out<span class="w"> </span>obs1.sds<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--synthetic-budget-csv<span class="w"> </span>synthetic_time_budget.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-modifiers
+</code></pre></div>
+<hr />
+<h2 id="step-7-self-contained-observation-cohort-html5-markdown-reports">Step 7: Self-Contained Observation &amp; Cohort HTML5 / Markdown Reports<a class="headerlink" href="#step-7-self-contained-observation-cohort-html5-markdown-reports" title="Permanent link">&para;</a></h2>
+<h3 id="a-single-observation-unified-report-works-behavior-only-without-pandas">A. Single-Observation Unified Report (Works Behavior-Only Without <code>pandas</code>)<a class="headerlink" href="#a-single-observation-unified-report-works-behavior-only-without-pandas" title="Permanent link">&para;</a></h3>
+<p><code>annolid-run report</code> auto-detects whether <code>source_path</code> is a video/tracking dataset <strong>or</strong> a standalone behavior events CSV/TSV or Praat <code>.TextGrid</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Behavior-only report (runs cleanly even in lean annolid[gui] without pandas)</span>
+annolid-run<span class="w"> </span>report<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--exclude-behaviors<span class="w"> </span>out_of_sight<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--include-modifiers<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--latency-reference<span class="w"> </span>tone_cue<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transition-permutations<span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--xlsx<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-dir<span class="w"> </span>./session_report
+</code></pre></div>
+<p>Section 5 of <code>analysis_report.html</code> and <code>analysis_report.md</code> automatically embeds:</p>
+<ul>
+<li>Schema-colored <strong>Behavioral Ethogram SVG</strong> (state bars + point-event diamonds + excluded shading).</li>
+<li><strong>BORIS Time Budget Bar Plot SVG</strong> (duration/% and occurrences/rate side by side).</li>
+<li><strong>Behavioral Transition Diagram SVG</strong> with Behatrix permutation significance highlighting.</li>
+<li>Structured tables for Time Budget, Category Summary, Cue-to-Target Latency, Behavioral Co-occurrence, Transitions &amp; Permutation Significance, Ethogram QC alerts, and the <strong>ARRIVE 2.0 Methods &amp; Reproducibility Card</strong>.</li>
+<li>Companion CSVs plus <code>analysis_workbook.xlsx</code> (when <code>--xlsx</code> is passed).</li>
+</ul>
+<h3 id="b-multi-recording-cohort-html5-markdown-excel-report">B. Multi-Recording Cohort HTML5 + Markdown + Excel Report<a class="headerlink" href="#b-multi-recording-cohort-html5-markdown-excel-report" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>behavior-cohort<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--manifest<span class="w"> </span>./cohort_manifest.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--unit<span class="w"> </span>recording<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--session-duration<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transition-permutations<span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--transitions-sig-csv<span class="w"> </span>cohort_transitions_sig.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--synthetic-csv<span class="w"> </span>cohort_synthetic_time_budget.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--group-bars-svg<span class="w"> </span>cohort_group_bars.svg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--html-report<span class="w"> </span>cohort_report.html<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--markdown-report<span class="w"> </span>cohort_report.md<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--xlsx-out<span class="w"> </span>cohort_workbook.xlsx<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>cohort_report.json
+</code></pre></div>
+<p>In the GUI (<strong>Analysis Studio → Cohort &amp; Transitions tab</strong>), clicking <strong><code>Run Cohort Inferential Stats &amp; Transitions</code></strong> automatically runs 200 transition permutations (displaying <code>Perm p</code> and <code>Direction</code> in the transitions table) and enables <strong><code>Export Synthetic Budget CSV…</code></strong>, <strong><code>Export HTML / MD Report…</code></strong>, and <strong><code>Export Excel (.xlsx)…</code></strong>.</p>
+<hr />
+<h2 id="quickstart-5-second-offline-demo-script">Quickstart: 5-Second Offline Demo Script<a class="headerlink" href="#quickstart-5-second-offline-demo-script" title="Permanent link">&para;</a></h2>
+<p>Copy and run the script below inside your Annolid <code>.venv</code> to exercise every feature in this tutorial on synthetic data and inspect the generated HTML reports, SVGs, <code>.TextGrid</code>, <code>.srt</code>, <code>.sds</code>, and <code>.xlsx</code> workbooks:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.engine.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">cli_main</span>
+
+<span class="n">work</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"boris_tutorial_demo"</span><span class="p">)</span>
+<span class="n">work</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_csv</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"Recording time"</span><span class="p">,</span> <span class="s2">"Subject"</span><span class="p">,</span> <span class="s2">"Behavior"</span><span class="p">,</span> <span class="s2">"Event"</span><span class="p">,</span> <span class="s2">"Modifiers"</span><span class="p">,</span> <span class="s2">"Comment"</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span>
+
+
+<span class="c1"># 1. Create a broken log (unpaired start) and repair it via behavior-qc --fix-out</span>
+<span class="n">broken</span> <span class="o">=</span> <span class="n">write_csv</span><span class="p">(</span>
+    <span class="n">work</span> <span class="o">/</span> <span class="s2">"broken.csv"</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"resident"</span><span class="p">,</span> <span class="s2">"tone_cue"</span><span class="p">,</span> <span class="s2">"point"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"trial 1"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="s2">"resident"</span><span class="p">,</span> <span class="s2">"old_attack"</span><span class="p">,</span> <span class="s2">"state start"</span><span class="p">,</span> <span class="s2">"flank|severe"</span><span class="p">,</span> <span class="s2">"fast lunge"</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">cli_main</span><span class="p">([</span>
+    <span class="s2">"behavior-qc"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">broken</span><span class="p">),</span>
+    <span class="s2">"--fix-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"repaired.csv"</span><span class="p">),</span>
+    <span class="s2">"--close-unclosed-at"</span><span class="p">,</span> <span class="s2">"6.0"</span><span class="p">,</span>
+    <span class="s2">"--find-field"</span><span class="p">,</span> <span class="s2">"behavior"</span><span class="p">,</span> <span class="s2">"--find-value"</span><span class="p">,</span> <span class="s2">"old_attack"</span><span class="p">,</span> <span class="s2">"--replace-value"</span><span class="p">,</span> <span class="s2">"attack"</span><span class="p">,</span>
+<span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># 2. Synthesize 4 structured recordings (2 ctrl, 2 drug) for single + cohort reporting</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_session</span><span class="p">(</span><span class="n">attack_dur</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">mod</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"m1"</span><span class="p">,</span> <span class="s2">"tone_cue"</span><span class="p">,</span> <span class="s2">"point"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"cue"</span><span class="p">)]</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="mf">1.5</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">beh</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"approach"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"sniff"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"attack"</span><span class="p">,</span> <span class="n">attack_dur</span><span class="p">,</span> <span class="n">mod</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"retreat"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="p">]:</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">round</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"m1"</span><span class="p">,</span> <span class="n">beh</span><span class="p">,</span> <span class="s2">"state start"</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">round</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">dur</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"m1"</span><span class="p">,</span> <span class="n">beh</span><span class="p">,</span> <span class="s2">"state stop"</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="n">t</span> <span class="o">+=</span> <span class="n">dur</span> <span class="o">+</span> <span class="mf">0.2</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<span class="n">c1</span> <span class="o">=</span> <span class="n">write_csv</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"ctrl_1.csv"</span><span class="p">,</span> <span class="n">make_session</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="s2">"flank"</span><span class="p">))</span>
+<span class="n">c2</span> <span class="o">=</span> <span class="n">write_csv</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"ctrl_2.csv"</span><span class="p">,</span> <span class="n">make_session</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="s2">"dorsum"</span><span class="p">))</span>
+<span class="n">d1</span> <span class="o">=</span> <span class="n">write_csv</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"drug_1.csv"</span><span class="p">,</span> <span class="n">make_session</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="s2">"flank"</span><span class="p">))</span>
+<span class="n">d2</span> <span class="o">=</span> <span class="n">write_csv</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"drug_2.csv"</span><span class="p">,</span> <span class="n">make_session</span><span class="p">(</span><span class="mf">2.2</span><span class="p">,</span> <span class="s2">"flank"</span><span class="p">))</span>
+
+<span class="n">manifest</span> <span class="o">=</span> <span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_manifest.json"</span>
+<span class="n">manifest</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+    <span class="s2">"recordings"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"recording_id"</span><span class="p">:</span> <span class="s2">"ctrl_1"</span><span class="p">,</span> <span class="s2">"events_csv"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span> <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"ctrl"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"recording_id"</span><span class="p">:</span> <span class="s2">"ctrl_2"</span><span class="p">,</span> <span class="s2">"events_csv"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">c2</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span> <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"ctrl"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"recording_id"</span><span class="p">:</span> <span class="s2">"drug_1"</span><span class="p">,</span> <span class="s2">"events_csv"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">d1</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span> <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"drug"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"recording_id"</span><span class="p">:</span> <span class="s2">"drug_2"</span><span class="p">,</span> <span class="s2">"events_csv"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span> <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"drug"</span><span class="p">},</span>
+    <span class="p">]</span>
+<span class="p">},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+<span class="c1"># 3. Single-session behavior-only Unified Report (HTML + MD + JSON + XLSX + inline SVGs)</span>
+<span class="k">assert</span> <span class="n">cli_main</span><span class="p">([</span>
+    <span class="s2">"report"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">d1</span><span class="p">),</span>
+    <span class="s2">"--output-dir"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"single_report"</span><span class="p">),</span>
+    <span class="s2">"--include-modifiers"</span><span class="p">,</span>
+    <span class="s2">"--latency-reference"</span><span class="p">,</span> <span class="s2">"tone_cue"</span><span class="p">,</span>
+    <span class="s2">"--transition-permutations"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">,</span>
+    <span class="s2">"--xlsx"</span><span class="p">,</span>
+<span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># 4. BORIS ecosystem exports (Binary Table, Behatrix Sequences, Praat TextGrid, SRT, SDIS)</span>
+<span class="k">assert</span> <span class="n">cli_main</span><span class="p">([</span>
+    <span class="s2">"boris-export"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">c1</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">d1</span><span class="p">),</span>
+    <span class="s2">"--output"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"study.boris"</span><span class="p">),</span>
+    <span class="s2">"--binary-table-csv"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"binary_1s.csv"</span><span class="p">),</span>
+    <span class="s2">"--sequences-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"sequences.txt"</span><span class="p">),</span>
+    <span class="s2">"--textgrid-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"ctrl_1.TextGrid"</span><span class="p">),</span>
+    <span class="s2">"--srt-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"ctrl_1.srt"</span><span class="p">),</span>
+    <span class="s2">"--sdis-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"ctrl_1.sds"</span><span class="p">),</span>
+    <span class="s2">"--synthetic-budget-csv"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"synthetic_budget.csv"</span><span class="p">),</span>
+    <span class="s2">"--include-modifiers"</span><span class="p">,</span>
+<span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># 5. Modifier-aware IRR with Needleman-Wunsch sequence alignment</span>
+<span class="k">assert</span> <span class="n">cli_main</span><span class="p">([</span>
+    <span class="s2">"behavior-irr"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">c1</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">c2</span><span class="p">),</span>
+    <span class="s2">"--include-modifiers"</span><span class="p">,</span>
+    <span class="s2">"--out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"irr_report.json"</span><span class="p">),</span>
+<span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># 6. Cohort HTML5 + Markdown + Group Bars SVG + Significant Transitions SVG + Excel workbook</span>
+<span class="k">assert</span> <span class="n">cli_main</span><span class="p">([</span>
+    <span class="s2">"behavior-cohort"</span><span class="p">,</span> <span class="s2">"--manifest"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest</span><span class="p">),</span>
+    <span class="s2">"--unit"</span><span class="p">,</span> <span class="s2">"recording"</span><span class="p">,</span>
+    <span class="s2">"--transition-permutations"</span><span class="p">,</span> <span class="s2">"300"</span><span class="p">,</span>
+    <span class="s2">"--transitions-sig-csv"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_trans_sig.csv"</span><span class="p">),</span>
+    <span class="s2">"--group-bars-svg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_group_bars.svg"</span><span class="p">),</span>
+    <span class="s2">"--transitions-svg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_transitions.svg"</span><span class="p">),</span>
+    <span class="s2">"--html-report"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_report.html"</span><span class="p">),</span>
+    <span class="s2">"--markdown-report"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_report.md"</span><span class="p">),</span>
+    <span class="s2">"--xlsx-out"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_workbook.xlsx"</span><span class="p">),</span>
+<span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Demo complete! Open:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  Single report:"</span><span class="p">,</span> <span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"single_report"</span> <span class="o">/</span> <span class="s2">"analysis_report.html"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  Cohort report:"</span><span class="p">,</span> <span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_report.html"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  Excel workbook:"</span><span class="p">,</span> <span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"cohort_workbook.xlsx"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+</code></pre></div>
+<hr />
+<h2 id="quick-mapping-boris-behatrix-annolid">Quick Mapping: BORIS / Behatrix → Annolid<a class="headerlink" href="#quick-mapping-boris-behatrix-annolid" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>BORIS / Behatrix Capability</th>
+<th>Annolid GUI</th>
+<th>Annolid CLI (<code>annolid-run</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project &amp; Ethogram (<code>.boris</code>)</td>
+<td><code>Settings -&gt; Project Schema</code>, <code>Convert -&gt; Import/Export BORIS…</code></td>
+<td><code>boris-import</code>, <code>boris-export</code></td>
+</tr>
+<tr>
+<td>Single / Multi / Numeric / Text Modifiers</td>
+<td><code>Behavior Controls</code> dock + <code>Project Schema</code></td>
+<td>Preserved in all CSV / <code>.boris</code> / <code>.TextGrid</code> / reports</td>
+</tr>
+<tr>
+<td>Fix Unpaired States / Shift Time / Find &amp; Replace</td>
+<td><code>Behavior Log -&gt; Tools ▾</code></td>
+<td><code>behavior-qc --fix-out --close-unclosed-at --shift-seconds --find-field</code></td>
+</tr>
+<tr>
+<td>Time Budget (+ Modifiers &amp; Out-of-Sight)</td>
+<td>Analysis Studio → <strong>Behavior</strong> tab</td>
+<td><code>time-budget --include-modifiers --exclude-behaviors</code></td>
+</tr>
+<tr>
+<td>Cue-to-Target Latency</td>
+<td>Analysis Studio → <strong>Behavior</strong> → <code>Latency</code> subtab</td>
+<td><code>time-budget --latency-reference --latency-csv</code></td>
+</tr>
+<tr>
+<td>Plot Events &amp; Plot Time Budget</td>
+<td><code>Export Ethogram SVG…</code> / <code>Export Time Budget SVG…</code></td>
+<td><code>time-budget --ethogram-svg --time-budget-svg</code></td>
+</tr>
+<tr>
+<td>Behatrix Transition Permutation Test</td>
+<td>Analysis Studio → <strong>Behavior</strong> &amp; <strong>Cohort</strong> tabs</td>
+<td><code>time-budget</code> / <code>behavior-cohort --transition-permutations</code></td>
+</tr>
+<tr>
+<td>Modifier-Aware IRR + Needleman–Wunsch</td>
+<td>Analysis Studio → <strong>IRR</strong> tab (<code>Include modifiers</code>, <code>Seq Sim (N-W)</code>)</td>
+<td><code>behavior-irr --include-modifiers</code></td>
+</tr>
+<tr>
+<td>Binary Table / Sequences / TextGrid / SRT / SDIS</td>
+<td>Behavior Export / Analysis Studio → <code>Export BORIS / SRT / TextGrid…</code></td>
+<td><code>boris-export --binary-table-csv --sequences-out --textgrid-out --srt-out --sdis-out</code></td>
+</tr>
+<tr>
+<td>Synthetic Time Budget &amp; Excel Workbook</td>
+<td>Analysis Studio → <code>Export Synthetic Budget CSV…</code> / <code>Export Excel (.xlsx)…</code></td>
+<td><code>boris-export --synthetic-budget-csv</code>, <code>behavior-cohort --synthetic-csv --xlsx-out</code></td>
+</tr>
+<tr>
+<td>Self-Contained HTML5 / Markdown Reports</td>
+<td>Analysis Studio → <strong>Unified Report</strong> &amp; <strong>Cohort</strong> tabs</td>
+<td><code>report &lt;events.csv|video&gt; --xlsx</code>, <code>behavior-cohort --html-report --markdown-report</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

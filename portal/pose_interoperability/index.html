@@ -754,6 +754,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1410,6 +1416,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#nwb-ndx-pose-round-trip-import-multi-camera-3d-triangulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NWB (ndx-pose) Round-Trip Import &amp; Multi-Camera 3D Triangulation
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1650,6 +1667,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/polygon_tcn_video_collection/" class="md-nav__link">
         
   
@@ -1798,6 +1843,62 @@
     
   
     Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
   
 
     
@@ -3380,6 +3481,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#nwb-ndx-pose-round-trip-import-multi-camera-3d-triangulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NWB (ndx-pose) Round-Trip Import &amp; Multi-Camera 3D Triangulation
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3521,6 +3633,12 @@
 <td>COCO keypoints export with canonical <code>PoseSchema</code> order, 1-indexed <code>skeleton</code> edges, and <code>coco2deeplabcut</code> real DLC CSV export</td>
 <td>Preserves visibility (<code>1=occluded</code>, <code>2=visible</code>) in both directions.</td>
 </tr>
+<tr>
+<td><strong><code>movement</code> / NWB (<code>ndx-pose</code>)</strong></td>
+<td>Standard DLC/SLEAP/LabelMe sources</td>
+<td><code>annolid-run export-movement</code> (<code>.nc</code> via <code>xarray</code> or lean <code>.npz</code> + <code>.json</code>) &amp; <code>annolid-run export-nwb</code> (<code>.nwb</code> via optional <code>pynwb</code> + <code>ndx-pose</code>)</td>
+<td>Preserves physical calibration (<code>cm</code>), hardware <code>--timestamps-csv</code>, skeleton edges, and optional behavior <code>TimeIntervals</code>.</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -3660,6 +3778,16 @@ annolid-run<span class="w"> </span>export-pose<span class="w"> </span>./trial_la
 </code></pre></div></li>
 <li><strong>External HDF5 compression filters</strong>: Standard uncompressed, <code>gzip</code>, and <code>lzf</code> DeepLabCut <code>.h5</code> files (both <code>fixed</code> and PyTables <code>table</code> formats) are read directly via <code>h5py</code> without requiring <code>tables</code>; files compressed with optional third-party filters such as <code>blosc</code> require <code>hdf5plugin</code> or <code>tables</code> (or use the sibling <code>.csv</code>).</li>
 <li><strong>LabelMe flag safety</strong>: Imported point shapes store boolean-only values in <code>shape["flags"]</code> (<code>kp_visible</code>, <code>predicted</code>) and keep string/numeric metadata (<code>instance_label</code>, <code>display_label</code>, <code>kp_visibility</code>, <code>score</code>) as top-level shape fields so LabelMe and Annolid GUI flag widgets never fail.</li>
+</ul>
+<h2 id="nwb-ndx-pose-round-trip-import-multi-camera-3d-triangulation">NWB (<code>ndx-pose</code>) Round-Trip Import &amp; Multi-Camera 3D Triangulation<a class="headerlink" href="#nwb-ndx-pose-round-trip-import-multi-camera-3d-triangulation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>NWB Import</strong>: <code>annolid.annotation.pose_interop.nwb_movement.import_pose_and_intervals_from_nwb</code> reads existing <code>.nwb</code> files containing <code>ndx-pose</code> <code>PoseEstimation</code> and <code>TimeIntervals</code> back into Annolid's canonical <code>PoseDataset</code> and interval records (requiring optional <code>pynwb</code> and <code>ndx-pose</code>).</li>
+<li><strong>Anipose Multi-Camera Calibration, Epipolar Lines &amp; Robust 3D Pose Triangulation</strong> (<code>annolid.postprocessing.multicam_3d</code>):</li>
+<li>Reads and writes Anipose-compatible <code>calibration.toml</code> files (<code>load_anipose_calibration_toml</code>, <code>save_anipose_calibration_toml</code>).</li>
+<li>Projects epipolar lines across synchronized camera views (<code>compute_fundamental_matrix</code>, <code>project_epipolar_line</code>, <code>epipolar_distance_px</code>) to guide multi-view annotation and verify cross-camera identities.</li>
+<li>Performs RANSAC multi-view 3D triangulation with per-view reprojection outlier rejection, gap-aware smoothing, and calibrated 3D kinematics (3D speed, vertical rearing height <em>z</em>, and 3D head pitch/yaw):
+    <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>triangulate-3d<span class="w"> </span>calibration.toml<span class="w"> </span>multiview_2d.json<span class="w"> </span>--fps<span class="w"> </span><span class="m">30</span><span class="w"> </span>--reproj-threshold-px<span class="w"> </span><span class="m">8</span>.0<span class="w"> </span>--output-dir<span class="w"> </span>pose3d_out
+</code></pre></div></li>
 </ul>
 
 

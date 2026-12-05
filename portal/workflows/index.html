@@ -754,6 +754,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1705,6 +1711,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/polygon_tcn_video_collection/" class="md-nav__link">
         
   
@@ -1853,6 +1887,62 @@
     
   
     Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
   
 
     
@@ -3623,6 +3713,10 @@
 <td><a href="../reporting_and_statistics/">Reporting, Statistics &amp; Analysis Studio</a></td>
 </tr>
 <tr>
+<td>Verify multi-animal CUTIE passes &amp; isolate ID swaps</td>
+<td><a href="../bidirectional_cutie/">Bidirectional Cutie Verification</a> and <a href="../tutorials/bidirectional_cutie_tutorial/">Step-by-Step Tutorial</a></td>
+</tr>
+<tr>
 <td>Repair identity switches after tracking</td>
 <td><a href="#identity-repair-workflow">Identity Repair Workflow</a></td>
 </tr>
@@ -3858,6 +3952,10 @@ centroid, perimeter, and <code>&lt;shape_label&gt;_motion_index</code> columns w
 <p>Manual seed frames supersede automatic prediction and become new CUTIE reset
 points. If you know difficult crossing or occlusion frames ahead of time, save
 corrected manual labels at those frames before running the full tracking pass.</p>
+<p>For visually similar multi-animal recordings where you want automated swap
+isolation and a quantitative verified-frame percentage (<code>verified_frame_pct</code>),
+run forward and reverse Cutie passes and triage only disagreement spans via
+<a href="../bidirectional_cutie/">Bidirectional Cutie Verification</a> (<code>Analysis -&gt; Bidirectional VOS Verification…</code>, <code>annolid-run verify-bidirectional</code>, or the <a href="../tutorials/bidirectional_cutie_tutorial/">step-by-step tutorial</a>).</p>
 <p>Use <a href="../identity_governor/">Identity Governor</a> only for advanced post-processing
 cases where the IDs can be inferred from explicit assay logic or where you need a
 batch audit/report. Dry-run the policy or temporal repair first, then review the

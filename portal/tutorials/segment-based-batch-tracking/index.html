@@ -16,7 +16,7 @@
         <link rel="prev" href="../video_ffmpeg_processing/">
       
       
-        <link rel="next" href="../tracking_correction_with_sam3_bot/">
+        <link rel="next" href="../../bidirectional_cutie/">
       
       
         
@@ -655,6 +655,12 @@
   
     
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -1481,6 +1487,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../polygon_tcn_video_collection/" class="md-nav__link">
         
   
@@ -1877,6 +1911,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3848,8 +3938,10 @@ sections are missing.</p>
 <li>If tracking paused at the first bad frame, correct the missing animal on that
   frame, save the annotation, then continue tracking from there.</li>
 <li>If IDs switch after crossing or occlusion, use the manual seed-frame workflow
-  above first. It gives CUTIE a new ground-truth starting point and is usually the
-  most reliable correction.</li>
+  above first, or run forward and reverse Cutie passes between verified boundary
+  seeds to isolate exact swap spans automatically—see the
+  <a href="../bidirectional_cutie_tutorial/">Bidirectional Cutie Step-by-Step Tutorial</a>
+  and <a href="../../bidirectional_cutie/">Bidirectional Cutie Reference</a>.</li>
 <li>If the saved NDJSON has empty frames, use Annolid Bot tracking correction with
   <code>replace_only_empty_shapes=true</code> to fill only frames that currently have no
   shapes.</li>

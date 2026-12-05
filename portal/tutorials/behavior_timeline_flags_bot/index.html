@@ -16,7 +16,7 @@
         <link rel="prev" href="../video_downsample_workflow/">
       
       
-        <link rel="next" href="../polygon_tcn_video_collection/">
+        <link rel="next" href="../boris_ethogram_analysis_reporting/">
       
       
         
@@ -655,6 +655,12 @@
   
     
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -1782,6 +1788,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../polygon_tcn_video_collection/" class="md-nav__link">
         
   
@@ -1930,6 +1964,62 @@
     
   
     Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
   
 
     
@@ -3934,7 +4024,7 @@ Opening another video resets the log's filters and selection.</p>
 <li><strong>Project Schema &amp; BORIS Ethogram (<code>Settings -&gt; Project Schema</code>)</strong>:</li>
 <li>Configure <strong>State</strong> vs. <strong>Point</strong> (instantaneous) behaviors, shortcut keys, colors, and categories.</li>
 <li>Use the <strong>Exclusion Matrix</strong> tab to define symmetric mutual-exclusion rules (e.g., <code>attack</code> excludes <code>groom</code> and <code>out_of_sight</code>).</li>
-<li>Configure <strong>Modifiers</strong> with named groups, <code>single</code> (radio-button) vs. <code>multi</code> (checkbox) selection modes, shortcut keys, or click <strong>Add Subjects as Modifiers</strong> for directed dyadic behaviors (<code>resident</code> attacks <code>intruder</code>).</li>
+<li>Configure <strong>Modifiers</strong> with named groups, <code>single</code> (radio-button), <code>multi</code> (checkbox), <code>numeric</code> (validated value input), and <code>text</code> (free-text input) modes, shortcut keys, or click <strong>Add Subjects as Modifiers</strong> for directed dyadic behaviors (<code>resident</code> attacks <code>intruder</code>).</li>
 <li>Define <strong>Independent Variables</strong> (<code>text</code>, <code>numeric</code>, <code>value_from_list</code>, <code>timestamp</code>) for experimental factors (<code>Treatment</code>, <code>Genotype</code>, <code>Dose</code>).</li>
 <li><strong>Ethogram Coding Pad &amp; Live Keyboard Coding (<code>Behavior Controls</code> dock)</strong>:</li>
 <li>Toggle <strong><code>⌨ Live Coding: ON</code></strong> to log events directly from single-key shortcuts while watching video:<ul>
@@ -3948,9 +4038,11 @@ Opening another video resets the log's filters and selection.</p>
 <li><strong>Synchronized Secondary Cameras &amp; External Physiological/Hardware Data Streams (<code>Video Tools -&gt; Synchronized Cameras &amp; Data Streams…</code>)</strong>:</li>
 <li>Attach 1..N secondary camera videos (side/bottom/thermal views) with per-camera millisecond <code>Offset (s)</code> controls, per-camera Mute/Unmute (<code>🔇</code>/<code>🔊</code>) + Volume (<code>0–200%</code>) synchronized audio mixing, and live dBFS metering so all viewports and audio tracks scrub/play in lockstep with the main canvas.</li>
 <li>Attach 1..N external CSV/TSV time-series streams (e.g., fiber photometry $\Delta F/F$, heart rate, rotary encoder speed, Bpod analog/TTL traces) with 1-based or named column selection, sandboxed BORIS <code>converters</code> (<code>HHMMSS_2_seconds</code>, <code>ISO8601_2_seconds</code>, safe <code>INPUT</code>/<code>OUTPUT</code> calibration formulas), baseline subtraction, live playhead readouts, shaded behavior intervals, click/drag scrubbing, and SVG export.</li>
-<li><strong>Bidirectional <code>.boris</code> &amp; CSV/TSV Import/Export</strong>:</li>
-<li>Import <code>.boris</code> project files (preserving multi-player media, offsets, external <code>plot_data</code> streams, and sub-frame timestamps with automatic FPS re-indexing on video open), BORIS Tabular CSV/TSVs, or BORIS Aggregated CSV/TSVs via <strong><code>Convert -&gt; Import BORIS Project / Events…</code></strong> or <code>annolid-run boris-import</code>.</li>
-<li>Export active schemas, multi-camera/external stream specs, and observations back to <code>.boris</code>, BORIS Tabular CSV, BORIS Aggregated CSV, or Annolid CSV via <strong><code>Convert -&gt; Export to BORIS (.boris / CSV)…</code></strong> or <code>annolid-run boris-export</code>.</li>
+<li><strong>Bidirectional <code>.boris</code>, CSV/TSV, Praat TextGrid &amp; Ecosystem Exports</strong>:</li>
+<li>Import <code>.boris</code> project files (preserving multi-player media, offsets, external <code>plot_data</code> streams, and sub-frame timestamps with automatic FPS re-indexing on video open), BORIS Tabular CSV/TSVs, BORIS Aggregated CSV/TSVs, or Praat <code>.TextGrid</code> files via <strong><code>Convert -&gt; Import BORIS Project / Events…</code></strong> or <code>annolid-run boris-import</code>.</li>
+<li>Export active schemas, multi-camera/external stream specs, and observations back to <code>.boris</code>, BORIS Tabular/Aggregated CSV, <strong>BORIS Binary Table CSV</strong>, <strong>Behatrix Behavioral Sequences (<code>.txt</code>/<code>.csv</code>)</strong>, <strong>Praat <code>.TextGrid</code></strong>, <strong>SubRip <code>.srt</code> subtitles</strong>, <strong>SDIS <code>.sds</code> (GSEQ)</strong>, or wide <strong>Synthetic Time Budget CSV</strong> via <strong><code>Convert -&gt; Export to BORIS (.boris / CSV)…</code></strong>, the Behavior Export dialog, Analysis Studio, or <code>annolid-run boris-export</code>.</li>
+<li><strong>Batch Event-Log Repair, Time Shift &amp; Find/Replace (<code>Behavior Log -&gt; Tools ▾</code>)</strong>:</li>
+<li>Repair unpaired state events (drop orphan stops, close duplicate/unclosed starts), shift event timestamps by ±seconds, or run batch Find &amp; Replace across behaviors, subjects, modifiers, and comments directly from the Behavior Event Log <code>Tools ▾</code> menu or <code>annolid-run behavior-qc --fix-out</code>.</li>
 </ol>
 <h2 id="recommended-operating-loop">Recommended Operating Loop<a class="headerlink" href="#recommended-operating-loop" title="Permanent link">&para;</a></h2>
 <ol>

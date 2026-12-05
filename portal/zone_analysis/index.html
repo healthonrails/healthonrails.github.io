@@ -752,6 +752,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1478,6 +1484,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/polygon_tcn_video_collection/" class="md-nav__link">
         
   
@@ -1626,6 +1660,62 @@
     
   
     Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
   
 
     
@@ -3591,21 +3681,29 @@ membership, and changed zone columns.</p>
 <p>Latency is measured from the first analyzed frame unless you supply an explicit reference frame in the Zone Analysis dialog.</p>
 <h2 id="available-assay-profiles">Available Assay Profiles<a class="headerlink" href="#available-assay-profiles" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Generic</strong></li>
-<li>Analyze every explicit zone without profile-specific access filtering.</li>
-<li><strong>Phase 1</strong></li>
-<li>Intended for partially blocked chamber layouts.</li>
-<li><strong>Phase 2</strong></li>
-<li>Intended for fully open chamber layouts.</li>
+<li><strong>Generic</strong> (<code>generic</code>) — Analyze every explicit zone without profile-specific access filtering.</li>
+<li><strong>Phase 1 / Phase 2</strong> (<code>phase_1</code>, <code>phase_2</code>) — Partially blocked vs. fully open multi-chamber layouts.</li>
+<li><strong>Open Field (OFT)</strong> (<code>open_field</code> / <code>oft</code>) — Computes center vs. periphery time %, Thigmotaxis Index, center entries, and first-center latency.</li>
+<li><strong>Elevated Plus Maze (EPM)</strong> (<code>elevated_plus_maze</code> / <code>epm</code>) — Computes open-arm time %, open-arm entry %, closed-arm metrics, and the composite EPM Anxiety Index (also supports <code>min_body_overlap_fraction</code> to exclude head-poke false entries).</li>
+<li><strong>Three-Chamber Social</strong> (<code>three_chamber_social</code> / <code>3_chamber</code>) — Computes left/right/center chamber occupancy, stimulus cup dwell, and Sociability Preference Index.</li>
+<li><strong>Novel Object Recognition (NOR)</strong> (<code>novel_object_recognition</code> / <code>nor</code>) — Computes novel vs. familiar exploration time, Discrimination Index <code>(T_novel - T_familiar) / (T_novel + T_familiar)</code>, and Preference %.</li>
+<li><strong>Y-Maze</strong> (<code>y_maze</code> / <code>ymaze</code>) — Computes total arm entries, valid triplets, and Spontaneous Alternation % (<code>ABC</code> triplets / <code>(entries - 2)</code>).</li>
+<li><strong>Morris Water Maze</strong> (<code>morris_water_maze</code> / <code>mwm</code>) — Computes target quadrant %, platform annulus crossings, and escape latency.</li>
+<li><strong>Light-Dark Box</strong> (<code>light_dark_box</code> / <code>light_dark</code>) — Computes light vs. dark occupancy %, light entries, and latency to first light entry.</li>
 </ul>
 <p>The same saved zone file can produce different summaries by changing the selected profile.</p>
 <h2 id="arena-presets">Arena Presets<a class="headerlink" href="#arena-presets" title="Permanent link">&para;</a></h2>
-<p>The Zone Dock currently includes two one-click presets:</p>
+<p>The Zone Dock includes one-click editable presets for standard behavioral paradigms:</p>
 <ul>
-<li><strong>3x3 Chamber Layout</strong></li>
-<li><strong>3x3 Social Door Layout</strong></li>
+<li><strong>3x3 Chamber Layout</strong> &amp; <strong>3x3 Social Door Layout</strong></li>
+<li><strong>Open Field (OFT)</strong> (periphery, inner 50%-area center, 4 corners)</li>
+<li><strong>Elevated Plus Maze (EPM)</strong> (2 open arms, 2 closed arms, center platform)</li>
+<li><strong>Three-Chamber Social</strong> (3 chambers, 2 circular cup interaction rings, 2 doorways)</li>
+<li><strong>Novel Object Recognition (NOR)</strong> (arena floor, novel/familiar objects, concentric interaction rings)</li>
+<li><strong>Y-Maze (3 Arms)</strong> (3 radiating arms + center hub)</li>
+<li><strong>Morris Water Maze</strong> (4 quadrants + target platform circle)</li>
+<li><strong>Light-Dark Box</strong> (illuminated chamber, dark chamber, transition doorway)</li>
 </ul>
-<p>The chamber preset creates nine editable chamber zones on the live canvas. The social-door preset creates rover-side approach zones around the mesh doors.</p>
 <p>You can still:</p>
 <ul>
 <li>rename chambers,</li>
