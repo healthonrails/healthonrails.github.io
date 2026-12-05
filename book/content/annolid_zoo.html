@@ -67,7 +67,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Community &amp; Support" href="get_in_touch.html" />
-    <link rel="prev" title="Post-Processing: Digging Bout &amp; ROI Overlap Analysis" href="../tutorials/Digging_Analysis_tutorial.html" />
+    <link rel="prev" title="Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery" href="../tutorials/Keypoint_MoSeq_tutorial.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -256,6 +256,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Keypoint_moseq_syllable_discovery.html">Keypoint-MoSeq Unsupervised Behavioral Syllable Discovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html">Freezing &amp; Dense Motion Assays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
@@ -289,6 +290,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Keypoint_MoSeq_tutorial.html">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="current nav bd-sidenav">
@@ -623,13 +625,13 @@
 <figure class="align-default" id="id1">
 <img alt="Top-down open-field 6-object olfactory holeboard mouse arena from the Annolid COCO sample dataset" src="../_images/novelctrlk6_8_coco_dataset_example.jpg" />
 <figcaption>
-<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Top-down 6-object olfactory holeboard arena (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 71 </span><span class="caption-text">Top-down 6-object olfactory holeboard arena (<code class="docutils literal notranslate"><span class="pre">novelctrlk6_8</span></code>).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="id2">
 <img alt="Mouse investigating an odor port in a holeboard arena with predicted object_investigation mask" src="../_images/holeboard_mouse_tracking.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 69 </span><span class="caption-text">Instance segmentation prediction on mouse object investigation.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 72 </span><span class="caption-text">Instance segmentation prediction on mouse object investigation.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -646,7 +648,7 @@
 <a class="reference internal image-reference" href="../_images/mouse083_tracking_demo.gif"><img alt="Animated resident-intruder home-cage tracking demo with polygons, 14 keypoints, and live social behavior overlay" src="../_images/mouse083_tracking_demo.gif" style="width: 84%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 70 </span><span class="caption-text">Multi-animal home-cage tracking (<code class="docutils literal notranslate"><span class="pre">mouse083_task1_annotator1</span></code>) with whole-body masks, 7-keypoint skeletons per mouse, and social ethogram bouts. See the <a class="reference internal" href="../tutorials/mouse083_resident_intruder_showcase.html"><span class="std std-doc">full mouse083 walkthrough</span></a>.</span><a class="headerlink" href="#zoo-mouse083-demo" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 73 </span><span class="caption-text">Multi-animal home-cage tracking (<code class="docutils literal notranslate"><span class="pre">mouse083_task1_annotator1</span></code>) with whole-body masks, 7-keypoint skeletons per mouse, and social ethogram bouts. See the <a class="reference internal" href="../tutorials/mouse083_resident_intruder_showcase.html"><span class="std std-doc">full mouse083 walkthrough</span></a>.</span><a class="headerlink" href="#zoo-mouse083-demo" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -661,7 +663,7 @@
 <a class="reference internal image-reference" href="../_images/sim_body_part_segmentation.png"><img alt="Comparison of 3D ground truth and Annolid predicted head, torso, and tail masks on two interacting mice" src="../_images/sim_body_part_segmentation.png" style="width: 82%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 71 </span><span class="caption-text">Hierarchical <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">torso</span></code>, and <code class="docutils literal notranslate"><span class="pre">tail</span></code> body-part segmentation powered by Annolid’s compact SAM 3.1 + DINOv3 distilled Cutie checkpoint. See <a class="reference internal" href="../tutorials/Body_part_segmentation.html"><span class="std std-doc">Body-Part Segmentation</span></a>.</span><a class="headerlink" href="#zoo-body-parts" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 74 </span><span class="caption-text">Hierarchical <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">torso</span></code>, and <code class="docutils literal notranslate"><span class="pre">tail</span></code> body-part segmentation powered by Annolid’s compact SAM 3.1 + DINOv3 distilled Cutie checkpoint. See <a class="reference internal" href="../tutorials/Body_part_segmentation.html"><span class="std std-doc">Body-Part Segmentation</span></a>.</span><a class="headerlink" href="#zoo-body-parts" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -774,12 +776,12 @@ annolid-run<span class="w"> </span>train<span class="w"> </span>yolo<span class=
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../tutorials/Digging_Analysis_tutorial.html"
+       href="../tutorials/Keypoint_MoSeq_tutorial.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</p>
+        <p class="prev-next-title">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</p>
       </div>
     </a>
     <a class="right-next"

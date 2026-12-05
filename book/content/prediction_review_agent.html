@@ -256,6 +256,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Keypoint_moseq_syllable_discovery.html">Keypoint-MoSeq Unsupervised Behavioral Syllable Discovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Freezing_and%20motion_assays.html">Freezing &amp; Dense Motion Assays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
@@ -289,6 +290,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/Keypoint_MoSeq_tutorial.html">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="nav bd-sidenav">
@@ -532,7 +534,7 @@
 <a class="reference internal image-reference" href="../_images/annolid_bot_gui_dock.png"><img alt="Annolid Bot chat dock inside the Annolid desktop GUI showing model selector, quick action buttons, prompt bar, and suggested skills" src="../_images/annolid_bot_gui_dock.png" style="width: 88%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 63 </span><span class="caption-text">The <strong>Annolid Bot</strong> dock (<code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">&amp;</span> <span class="pre">Models</span> <span class="pre">→</span> <span class="pre">Annolid</span> <span class="pre">Bot…</span></code>) sits beside your video canvas with quick action buttons, skill suggestions, and typed tool execution.</span><a class="headerlink" href="#bot-gui-dock" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 66 </span><span class="caption-text">The <strong>Annolid Bot</strong> dock (<code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">&amp;</span> <span class="pre">Models</span> <span class="pre">→</span> <span class="pre">Annolid</span> <span class="pre">Bot…</span></code>) sits beside your video canvas with quick action buttons, skill suggestions, and typed tool execution.</span><a class="headerlink" href="#bot-gui-dock" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="opening-setting-up-annolid-bot">
@@ -546,7 +548,7 @@
 <a class="reference internal image-reference" href="../_images/annolid_bot_dock_closeup.png"><img alt="Close-up of the Annolid Bot dock showing quick actions like Label 1s Behaviors and suggested skills" src="../_images/annolid_bot_dock_closeup.png" style="width: 72%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 64 </span><span class="caption-text">Quick-launch buttons inside the Annolid Bot dock let you trigger 1-second behavior labeling or inspect the active workspace directly.</span><a class="headerlink" href="#bot-dock-closeup" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 67 </span><span class="caption-text">Quick-launch buttons inside the Annolid Bot dock let you trigger 1-second behavior labeling or inspect the active workspace directly.</span><a class="headerlink" href="#bot-dock-closeup" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -618,7 +620,7 @@
 <a class="reference internal image-reference" href="../_images/human_in_the_loop_animation.gif"><img alt="Animated 4-step human-in-the-loop tracking and QC review cycle" src="../_images/human_in_the_loop_animation.gif" style="width: 92%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 65 </span><span class="caption-text">Combine automatic propagation with Track QC alerts so you fix only genuine occlusion or swap frames.</span><a class="headerlink" href="#bot-hitl-loop" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 68 </span><span class="caption-text">Combine automatic propagation with Track QC alerts so you fix only genuine occlusion or swap frames.</span><a class="headerlink" href="#bot-hitl-loop" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ol class="arabic simple">
@@ -640,7 +642,7 @@
 <a class="reference internal image-reference" href="../_images/annolid_bot_capabilities.png"><img alt="Annolid Bot Capabilities Inspector showing allowed tools, available skills, and task-matched skill suggestions" src="../_images/annolid_bot_capabilities.png" style="width: 92%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 66 </span><span class="caption-text">Inspect active tool policies, workspace scope, and context-matched research skills in one click.</span><a class="headerlink" href="#bot-capabilities-inspector" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 69 </span><span class="caption-text">Inspect active tool policies, workspace scope, and context-matched research skills in one click.</span><a class="headerlink" href="#bot-capabilities-inspector" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="admonition tip">

@@ -1,0 +1,4381 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/keypoint_moseq/">
+      
+      
+        <link rel="prev" href="../pose_estimation_workflow/">
+      
+      
+        <link rel="next" href="../tutorials/keypoint_moseq_studio_tutorial/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Keypoint-MoSeq Studio - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#keypoint-moseq-studio-unsupervised-behavioral-syllable-discovery" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Keypoint-MoSeq Studio
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-Mouse 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-keypoint-moseq-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What Keypoint-MoSeq Does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dual-engine-architecture-ecosystem-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dual-Engine Architecture &amp; Ecosystem Interoperability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Dual-Engine Architecture &amp; Ecosystem Interoperability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bidirectional-project-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidirectional Project Interoperability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-supported-pose-inputs-multi-recording-manifests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Supported Pose Inputs &amp; Multi-Recording Manifests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Supported Pose Inputs &amp; Multi-Recording Manifests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multi-recording-group-manifest-indexcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-Recording Group Manifest (index.csv)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-scientific-pipeline-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Scientific Pipeline &amp; Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Scientific Pipeline &amp; Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-noise-calibration-outlier-cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Noise Calibration &amp; Outlier Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-egocentric-alignment-2d-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Egocentric Alignment (2D &amp; 3D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-posture-pca-eigenpose-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Posture PCA &amp; Eigenpose Inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-kappa-scan-syllable-timescale-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Kappa (κ) Scan — Syllable Timescale Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-two-stage-model-fitting-apply-to-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Two-Stage Model Fitting &amp; Apply-to-New
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-post-fit-behavioral-analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Post-Fit Behavioral Analytics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gui-workbench-5-tab-keypoint-moseq-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. GUI Workbench (5-Tab Keypoint-MoSeq Studio)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cli-reference-annolid-run-keypoint-moseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CLI Reference (annolid-run keypoint-moseq)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. CLI Reference (annolid-run keypoint-moseq)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-python-api-quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Python API Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-project-layout-output-file-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Project Layout &amp; Output File Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-best-practices-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Best Practices &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-related-guides-tutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Related Guides &amp; Tutorials
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/keypoint_moseq_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio Tutorial (GUI & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-keypoint-moseq-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What Keypoint-MoSeq Does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dual-engine-architecture-ecosystem-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dual-Engine Architecture &amp; Ecosystem Interoperability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Dual-Engine Architecture &amp; Ecosystem Interoperability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bidirectional-project-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bidirectional Project Interoperability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-supported-pose-inputs-multi-recording-manifests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Supported Pose Inputs &amp; Multi-Recording Manifests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Supported Pose Inputs &amp; Multi-Recording Manifests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multi-recording-group-manifest-indexcsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-Recording Group Manifest (index.csv)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-scientific-pipeline-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Scientific Pipeline &amp; Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Scientific Pipeline &amp; Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-noise-calibration-outlier-cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Noise Calibration &amp; Outlier Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-egocentric-alignment-2d-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Egocentric Alignment (2D &amp; 3D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-posture-pca-eigenpose-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Posture PCA &amp; Eigenpose Inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-kappa-scan-syllable-timescale-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Kappa (κ) Scan — Syllable Timescale Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-two-stage-model-fitting-apply-to-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Two-Stage Model Fitting &amp; Apply-to-New
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-post-fit-behavioral-analytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Post-Fit Behavioral Analytics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gui-workbench-5-tab-keypoint-moseq-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. GUI Workbench (5-Tab Keypoint-MoSeq Studio)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cli-reference-annolid-run-keypoint-moseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CLI Reference (annolid-run keypoint-moseq)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. CLI Reference (annolid-run keypoint-moseq)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-python-api-quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Python API Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-project-layout-output-file-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Project Layout &amp; Output File Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-best-practices-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Best Practices &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-related-guides-tutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Related Guides &amp; Tutorials
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/keypoint_moseq.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/keypoint_moseq.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="keypoint-moseq-studio-unsupervised-behavioral-syllable-discovery">Keypoint-MoSeq Studio (Unsupervised Behavioral Syllable Discovery)<a class="headerlink" href="#keypoint-moseq-studio-unsupervised-behavioral-syllable-discovery" title="Permanent link">&para;</a></h1>
+<p>Annolid integrates the complete <strong><a href="https://keypoint-moseq.readthedocs.io/en/stable/">Keypoint-MoSeq</a></strong> workflow (Weinreb et al., <em>Nature Methods</em> 2024) directly into the desktop GUI (<strong>Analysis → Keypoint-MoSeq Studio…</strong> or <strong>Pose Estimation Workbench → Keypoint-MoSeq…</strong>), the headless CLI (<code>annolid-run keypoint-moseq</code>), and a reusable Python service API (<code>annolid.services.keypoint_moseq</code>).</p>
+<p>For a guided, screenshot-by-screenshot walkthrough on a built-in 2-group mouse dataset that takes under 3 minutes with zero external data preparation, start with the <strong><a href="../tutorials/keypoint_moseq_studio_tutorial/">Keypoint-MoSeq Studio Tutorial (Step-by-Step GUI &amp; CLI)</a></strong>.</p>
+<hr />
+<h2 id="1-what-keypoint-moseq-does">1. What Keypoint-MoSeq Does<a class="headerlink" href="#1-what-keypoint-moseq-does" title="Permanent link">&para;</a></h2>
+<p>Markerless pose trackers (Annolid FastPose, DeepLabCut, SLEAP, Lightning Pose, DINOv3, TAPNext, or CoWTracker) produce continuous <code>(x, y)</code> or <code>(x, y, z)</code> keypoint trajectories, often accompanied by frame-level jitter and occasional tracking glitches. Keypoint-MoSeq solves two coupled problems simultaneously:</p>
+<ol>
+<li><strong>Separating real posture dynamics from tracking noise:</strong> A heavy-tailed <strong>Student-<em>t</em> Switching Linear Dynamical System (SLDS)</strong> down-weights low-confidence and outlier keypoint glitches while inferring smooth, physically plausible latent pose trajectories.</li>
+<li><strong>Discovering discrete behavioral syllables:</strong> A <strong>Sticky Hierarchical Dirichlet Process Hidden Markov Model (Sticky HDP-HMM)</strong> with autoregressive (AR) dynamics parses continuous trajectories into recurring, sub-second stereotyped behavioral modules (<strong>syllables</strong>), whose timescale is calibrated by a single interpretable stickiness hyperparameter <strong>κ</strong>.</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    A["Pose Sources&lt;br/&gt;(LabelMe / NDJSON / DLC / SLEAP / COCO / CSV)"] --&gt; B["Noise Calibration &amp;&lt;br/&gt;MAD Outlier Cleaning"]
+    B --&gt; C["Egocentric Alignment&lt;br/&gt;(2D or 3D + Heading)"]
+    C --&gt; D["Posture PCA&lt;br/&gt;(90% Variance + Eigenposes)"]
+    D --&gt; E["Logarithmic κ Scan&lt;br/&gt;(Target Median Duration)"]
+    E --&gt; F["Stage 1: Sticky AR-HMM&lt;br/&gt;(Gap-Segmented EM)"]
+    F --&gt; G["Stage 2: Student-t SLDS&lt;br/&gt;(Kalman/RTS Pose Denoising)"]
+    G --&gt; H["Syllables, Trajectories,&lt;br/&gt;Dendrogram &amp; ΔP Syntax"]
+    G --&gt; I["Checkpoint JSON&lt;br/&gt;(Apply to Held-Out Data)"]
+    H --&gt; J["BORIS/Annolid Events,&lt;br/&gt;Grid MP4s &amp; HTML5 Report"]</code></pre>
+<hr />
+<h2 id="2-dual-engine-architecture-ecosystem-interoperability">2. Dual-Engine Architecture &amp; Ecosystem Interoperability<a class="headerlink" href="#2-dual-engine-architecture-ecosystem-interoperability" title="Permanent link">&para;</a></h2>
+<p>Annolid supports both a zero-extra built-in engine and an optional bridge to the official JAX package:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Built-In Native Engine (<code>--engine native</code>)</th>
+<th>Official <code>keypoint-moseq</code> Bridge (<code>--engine kpms</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Runtime dependencies</strong></td>
+<td>Pure Python + NumPy (works on lean <code>annolid[gui]</code> &amp; frozen bundles)</td>
+<td>Requires <code>pip install keypoint-moseq</code> (JAX + optional GPU/CUDA)</td>
+</tr>
+<tr>
+<td><strong>Model stages</strong></td>
+<td>Stage 1 Sticky AR-HMM + Stage 2 Student-<em>t</em> SLDS with information-form Kalman/RTS smoothing</td>
+<td>Full JAX MCMC/Gibbs sampling via official <code>kpms.fit_model</code> (<code>ar_only=True</code> → <code>ar_only=False</code>)</td>
+</tr>
+<tr>
+<td><strong>Gap awareness</strong></td>
+<td>Splits AR lags, Forward-Backward, Viterbi, Kalman/RTS smoothing, transitions, and onset windows across frame gaps (<code>&gt; 2</code> frames)</td>
+<td>Standard official <code>kpms.format_data</code> masking + Annolid post-fit analysis</td>
+</tr>
+<tr>
+<td><strong>2D &amp; 3D keypoints</strong></td>
+<td>Native <code>(T, K, 2)</code> and <code>(T, K, 3)</code> alignment, PCA, SLDS, and <code>centroid_z</code> export/import</td>
+<td>Standard 2D/3D official <code>config.yml</code> support</td>
+</tr>
+<tr>
+<td><strong>Checkpointing &amp; Apply</strong></td>
+<td>Portable JSON checkpoint (<code>checkpoint.json</code>) + <code>apply_moseq_model</code> with strict bodypart checks</td>
+<td>Official <code>checkpoint.h5</code> reindexed via <code>kpms.reindex_syllables_in_checkpoint</code> + reload</td>
+</tr>
+<tr>
+<td><strong>Best use case</strong></td>
+<td>Desktop interactive exploration, lean laptops, CI/headless pipelines, small-to-medium cohorts</td>
+<td>Large multi-hour cohorts on CUDA GPUs or reproducing existing lab <code>keypoint-moseq</code> runs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bidirectional-project-interoperability">Bidirectional Project Interoperability<a class="headerlink" href="#bidirectional-project-interoperability" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Import External KPMS (<code>Import External KPMS…</code> / <code>--action import-kpms</code>):</strong> Open any existing official <code>keypoint-moseq</code> model folder, <code>results.h5</code>, or <code>results/*.csv</code> directly in Annolid for clickable ethogram inspection, video jump/replay, inline NBO syllable naming, dendrogram cutting/merging, cohort statistics, and BORIS/Annolid Events CSV export.</li>
+<li><strong>Export Official KPMS (<code>Export Official KPMS…</code> / <code>--action export-kpms</code>):</strong> Convert any Annolid pose collection (LabelMe folders, <code>*_annotations.ndjson</code>, SLEAP <code>.slp</code>/<code>.h5</code>, DeepLabCut CSV/H5, COCO Keypoints, Tracking CSV) into a turnkey official project containing <code>dlc_keypoints/*.csv</code>, <code>config.yml</code>, <code>index.csv</code>, and a runnable <code>run_official_keypoint_moseq.py</code> script (complete with 2-stage <code>ar_only=True</code> → <code>ar_only=False</code> fitting, <code>start_iter</code> handoff, checkpoint reindexing, and reload before extraction).</li>
+</ul>
+<hr />
+<h2 id="3-supported-pose-inputs-multi-recording-manifests">3. Supported Pose Inputs &amp; Multi-Recording Manifests<a class="headerlink" href="#3-supported-pose-inputs-multi-recording-manifests" title="Permanent link">&para;</a></h2>
+<p>Keypoint-MoSeq accepts any pose format supported by Annolid's pose interoperability layer:</p>
+<ul>
+<li><strong>Annolid LabelMe directories</strong> (per-frame <code>.json</code> files + optional <code>pose_schema.json</code>)</li>
+<li><strong>Annolid streaming <code>*_annotations.ndjson</code></strong> (AnnotationStore video sidecars)</li>
+<li><strong>DeepLabCut / Lightning Pose</strong> (<code>.csv</code>, <code>.h5</code>)</li>
+<li><strong>SLEAP</strong> (<code>.slp</code>, <code>.pkg.slp</code>, <code>.analysis.h5</code>)</li>
+<li><strong>COCO Keypoints JSON</strong></li>
+<li><strong>Annolid Tracking CSV</strong> (<code>*_tracking.csv</code> with keypoint columns)</li>
+</ul>
+<p>Multi-animal recordings are automatically split per tracked animal (<code>split_instances=True</code>) into separate recording entries (<code>&lt;recording&gt;__&lt;instance&gt;</code>) so each animal's egocentric trajectory is modeled independently.</p>
+<h3 id="multi-recording-group-manifest-indexcsv">Multi-Recording Group Manifest (<code>index.csv</code>)<a class="headerlink" href="#multi-recording-group-manifest-indexcsv" title="Permanent link">&para;</a></h3>
+<p>For cohort studies (e.g. <code>Control</code> vs. <code>Treatment</code> or multiple genotypes), provide an <code>index.csv</code> file mapping recordings, experimental groups, pose sources, optional paired videos, and frame rates:</p>
+<div class="highlight"><pre><span></span><code>name,group,source,video_path,fps
+control_01,Control,./poses/control_01_dlc.csv,./videos/control_01.mp4,30.0
+control_02,Control,./poses/control_02_dlc.csv,./videos/control_02.mp4,30.0
+treatment_01,Treatment,./poses/treatment_01_dlc.csv,./videos/treatment_01.mp4,30.0
+treatment_02,Treatment,./poses/treatment_02_dlc.csv,./videos/treatment_02.mp4,30.0
+</code></pre></div>
+<p>Relative <code>source</code> and <code>video_path</code> entries are resolved relative to the directory containing <code>index.csv</code>.</p>
+<hr />
+<h2 id="4-scientific-pipeline-parameters">4. Scientific Pipeline &amp; Parameters<a class="headerlink" href="#4-scientific-pipeline-parameters" title="Permanent link">&para;</a></h2>
+<h3 id="41-noise-calibration-outlier-cleaning">4.1 Noise Calibration &amp; Outlier Cleaning<a class="headerlink" href="#41-noise-calibration-outlier-cleaning" title="Permanent link">&para;</a></h3>
+<p>Pose estimators emit per-keypoint confidence scores <code>c ∈ [0, 1]</code>. Following Keypoint-MoSeq's error prior, Annolid relates confidence to expected pixel localization error on a log-log scale:</p>
+<div class="highlight"><pre><span></span><code>log10(error_px) ≈ error_slope * log10(confidence) + error_intercept
+</code></pre></div>
+<ul>
+<li>Use <strong>Calibrate Noise (GT vs Pred)…</strong> on Tab 1 (or <code>calibrate_keypoint_moseq_noise(gt_path, pred_path, target_error_px=8.0)</code>) whenever you have matched ground-truth and predicted pose files. Annolid fits <code>(error_slope, error_intercept, R²)</code> and recommends a <code>conf_threshold</code> where expected localization error crosses <code>target_error_px</code>.</li>
+<li>During alignment, per-frame keypoint weights combine the confidence threshold, inverse-variance weighting derived from <code>(error_slope, error_intercept)</code>, and temporal Median Absolute Deviation (<strong>Outlier MAD Factor</strong>, default <code>6.0</code>) glitch detection. Outlier frames are linearly interpolated across bounded short gaps (never bridging across large non-contiguous frame gaps) while retaining low observation precision during Student-<em>t</em> SLDS smoothing.</li>
+</ul>
+<h3 id="42-egocentric-alignment-2d-3d">4.2 Egocentric Alignment (2D &amp; 3D)<a class="headerlink" href="#42-egocentric-alignment-2d-3d" title="Permanent link">&para;</a></h3>
+<p>For each frame, Annolid computes a confidence-weighted body centroid and heading vector pointing from the mean of <code>posterior_bodyparts</code> (e.g., <code>mid_back</code>, <code>left_hip</code>, <code>right_hip</code>, <code>tail_base</code>) to the mean of <code>anterior_bodyparts</code> (e.g., <code>nose</code>, <code>left_ear</code>, <code>right_ear</code>), then rotates every keypoint into the animal's egocentric frame (<code>+x</code> = anterior/forward).</p>
+<ul>
+<li><strong>3D trajectories (<code>(T, K, 3)</code>):</strong> Horizontal <code>(x, y)</code> coordinates are rotated by heading around the vertical axis while preserving relative elevation <code>z - centroid_z</code>, and <code>centroid_z</code> is preserved through <code>moseq_df.csv</code>, <code>results/*.csv</code>, <code>results.h5</code>, and external re-import.</li>
+<li><strong>Orientation auto-detection:</strong> Click <strong>Auto-Detect Anterior/Posterior</strong> (or call <code>infer_anterior_posterior_bodyparts</code>) to infer anchors automatically from standard anatomical names.</li>
+</ul>
+<h3 id="43-posture-pca-eigenpose-inspection">4.3 Posture PCA &amp; Eigenpose Inspection<a class="headerlink" href="#43-posture-pca-eigenpose-inspection" title="Permanent link">&para;</a></h3>
+<p>Egocentric coordinates across all recordings are centered and decomposed via SVD PCA (<code>fit_keypoint_pca</code>). Annolid automatically recommends <code>latent_dim</code> as the smallest number of PCs capturing at least <strong>90% cumulative variance</strong> (<code>variance_threshold=0.90</code>). Inspecting each PC's <strong>Eigenpose</strong> (<code>mean ± 2σ</code>) confirms that leading dimensions capture genuine behavioral axes (body elongation, lateral bending, head pitch/yaw) rather than isolated noisy keypoints.</p>
+<h3 id="44-kappa-scan-syllable-timescale-calibration">4.4 Kappa (κ) Scan — Syllable Timescale Calibration<a class="headerlink" href="#44-kappa-scan-syllable-timescale-calibration" title="Permanent link">&para;</a></h3>
+<p>In the Sticky HDP-HMM, increasing <strong>κ</strong> raises the self-transition bonus, lengthening syllable bouts and reducing rapid flicker. Run a logarithmic <strong>κ scan</strong> (e.g., <code>10¹</code> to <code>10⁶</code> across 6–7 steps) against a target median syllable duration (typically <strong>300–500 ms</strong> for adult mice in open-field assays).</p>
+<h3 id="45-two-stage-model-fitting-apply-to-new">4.5 Two-Stage Model Fitting &amp; Apply-to-New<a class="headerlink" href="#45-two-stage-model-fitting-apply-to-new" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Stage 1 — Sticky AR-HMM (<code>fit_arhmm</code>):</strong> Fits state-specific autoregressive transitions of order <code>nlags</code> (default <code>3</code>) and Sticky HDP-HMM transitions via gap-segmented Forward-Backward and MAP EM on the PCA latent trajectories.</li>
+<li><strong>Stage 2 — Full Student-<em>t</em> SLDS (<code>fit_full_moseq</code>):</strong> Iteratively updates per-keypoint Student-<em>t</em> scale weights (with degrees of freedom <code>student_t_nu</code>, default <code>5.0</code>), runs gap-segmented information-form <strong>Kalman/RTS smoothing</strong> to infer denoised latent pose trajectories and denoised egocentric coordinates, and refits the AR-HMM on the denoised trajectories.</li>
+<li><strong>Frequency Reindexing (<code>reindex=True</code>):</strong> Sorts discovered syllables in descending order of pooled usage frequency (<code>Syllable 0</code> = most frequent).</li>
+<li><strong>Apply to New Recordings (<code>apply_keypoint_moseq_to_new</code>):</strong> Loads a saved <code>checkpoint.json</code> (containing PCA basis, AR dynamics, transition matrices, and observation noise scales), enforces strict bodypart validation (automatically reordering columns if bodypart order differs, and raising a clear <code>ValueError</code> if required bodyparts are missing), runs denoised inference on held-out recordings, and preserves sibling <code>syllable_info.json</code> labels.</li>
+</ol>
+<h3 id="46-post-fit-behavioral-analytics">4.6 Post-Fit Behavioral Analytics<a class="headerlink" href="#46-post-fit-behavioral-analytics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Onset-Aligned Trajectories (<code>compute_syllable_trajectories</code>):</strong> Aligns all bouts of each syllable to bout onset (<code>t = 0</code>), rotating coordinates into the onset heading frame and clamping windows to contiguous frame segments so gaps never corrupt profiles.</li>
+<li><strong>Similarity Dendrogram (<code>compute_syllable_dendrogram</code>):</strong> Pure-NumPy hierarchical clustering (<code>cosine</code>, <code>euclidean</code>, or <code>correlation</code> × <code>average</code>, <code>complete</code>, <code>ward</code>, or <code>single</code>) over onset trajectory profiles. Supports cutting at any distance threshold (<code>cut_clusters</code>) and collapsing redundant syllables (<strong>Merge Below Cut</strong>).</li>
+<li><strong>Markov Transition Syntax (<code>compute_syllable_transitions</code>):</strong> Computes bigram transition counts, transition probabilities, entropy rate (bits), per-group matrices, and pairwise group differences (<code>ΔP = Group B - Group A</code>), strictly skipping transitions across frame gaps (<code>&gt; 2</code> frames).</li>
+<li><strong>Cohort Group Comparisons (<code>compare_syllable_groups</code>):</strong> Compares per-recording usage frequency, median bout duration, or mean speed across groups using exact <strong>Mann-Whitney U</strong> / <strong>Welch's <em>t</em>-test</strong> (2 groups) or <strong>Kruskal-Wallis</strong> / <strong>One-way ANOVA</strong> (3+ groups), paired with <code>log₂FC</code>, Cohen's <em>d</em>, and <strong>Benjamini-Hochberg FDR</strong> <em>q</em>-values.</li>
+<li><strong>NBO Naming &amp; Event Promotion:</strong> <code>auto_suggest_syllable_names</code> proposes kinematic descriptors linked to <strong>Neuro Behavior Ontology (NBO)</strong> terms; <code>promote_syllables_to_events_csv</code> exports bouts as standard <code>START</code>/<code>STOP</code> rows compatible with Annolid's Timeline, Behavior QC, Time Budget, IRR, and BORIS workflows.</li>
+</ul>
+<hr />
+<h2 id="5-gui-workbench-5-tab-keypoint-moseq-studio">5. GUI Workbench (5-Tab Keypoint-MoSeq Studio)<a class="headerlink" href="#5-gui-workbench-5-tab-keypoint-moseq-studio" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Analysis → Keypoint-MoSeq Studio…</strong> (or click <strong>Keypoint-MoSeq…</strong> inside <strong>Pose Estimation Workbench</strong>, <code>Ctrl+Shift+P</code>):</p>
+<ol>
+<li><strong>Tab 1 — Project &amp; Data:</strong> Add pose files/folders, load <code>index.csv</code>, or click <strong>Generate Demo Cohort…</strong>; edit group assignments inline; configure <code>use_bodyparts</code>, anterior/posterior anchors, FPS, confidence threshold, MAD outlier factor, and optional <strong>Calibrate Noise (GT vs Pred)…</strong>; click <strong>Load &amp; Align Recordings</strong>.</li>
+<li><strong>Tab 2 — PCA &amp; Kappa Scan:</strong> Click <strong>Fit PCA</strong> to explore the clickable <strong>PCA Scree</strong> chart and <strong>PC Eigenpose</strong> skeleton visualizer; run <strong>Kappa Scan</strong> and click any point on the curve to transfer <strong>κ</strong> to Tab 3. Changing Tab 1 alignment settings automatically invalidates stale PCA state and re-aligns before re-running PCA, Kappa Scan, or Fit.</li>
+<li><strong>Tab 3 — Model Fit &amp; Apply:</strong> Choose engine (<code>Native Student-t SLDS</code> or installed <code>Official keypoint-moseq</code>), set <code>num_states</code>, <code>kappa</code>, <code>nlags</code>, <code>ar_iters</code>, <code>full_iters</code>, and <code>student_t_nu</code>, watch live convergence curves with cooperative <strong>Cancel</strong>, and apply any saved <code>checkpoint.json</code> to held-out recordings.</li>
+<li><strong>Tab 4 — Syllables &amp; Grid:</strong> Inspect the clickable <strong>Syllable Ethogram Ribbon</strong> (click to jump the main Annolid canvas to that frame) and ranked <strong>Usage Frequency</strong> bars; edit syllable names inline or click <strong>Auto-Suggest NBO Names</strong> (auto-persisted to <code>syllable_info.json</code>); merge selected syllables; inspect onset-aligned <strong>Egocentric Trajectories</strong> and the animated <strong>3×3 Exemplar Grid Preview</strong> (click any tile or double-click any bout to jump &amp; replay on the main canvas); export <strong>Grid Movies</strong> (<code>.mp4</code>) or <strong>Promote to Events CSV…</strong>.</li>
+<li><strong>Tab 5 — Dendrogram, Syntax &amp; Stats:</strong> Interactively switch dendrogram metric/linkage, drag/adjust the <strong>Cut</strong> threshold line, click <strong>Merge Below Cut</strong>, toggle transition views (<code>All Pooled</code>, <code>Group: ...</code>, <code>Diff: ...</code>), switch cohort comparison metrics and parametric/nonparametric tests live, export the full HTML5/SVG + CSV bundle, or click <strong>Open HTML Report</strong>.</li>
+</ol>
+<p><img alt="Keypoint-MoSeq Studio Tab 4 showing syllable table, clickable ethogram ribbon, ranked usage bars, onset trajectory, and 3x3 exemplar grid preview" src="../imgs/keypoint_moseq/04_tab4_syllables_grid.png" /></p>
+<hr />
+<h2 id="6-cli-reference-annolid-run-keypoint-moseq">6. CLI Reference (<code>annolid-run keypoint-moseq</code>)<a class="headerlink" href="#6-cli-reference-annolid-run-keypoint-moseq" title="Permanent link">&para;</a></h2>
+<h3 id="actions">Actions<a class="headerlink" href="#actions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>--action</code></th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo</code></td>
+<td>Generate a synthetic 2-group mouse cohort, align, fit PCA + 2-stage SLDS, and export a full report bundle</td>
+</tr>
+<tr>
+<td><code>pca</code></td>
+<td>Load &amp; align pose sources, fit egocentric PCA, save <code>pca/pca_model.json</code>, and print recommended <code>latent_dim</code></td>
+</tr>
+<tr>
+<td><code>kappa-scan</code></td>
+<td>Run logarithmic <strong>κ</strong> scan targeting <code>--target-duration-ms</code> and save <code>kappa_scan.json</code></td>
+</tr>
+<tr>
+<td><code>fit</code> <em>(default)</em></td>
+<td>Run full 2-stage AR-HMM + Student-<em>t</em> SLDS fit, save checkpoint, CSVs, optional <code>results.h5</code>, SVGs, and HTML5 report</td>
+</tr>
+<tr>
+<td><code>apply</code></td>
+<td>Load <code>--checkpoint</code> JSON and infer matching syllables on held-out pose sources</td>
+</tr>
+<tr>
+<td><code>import-kpms</code></td>
+<td>Import an external official <code>keypoint-moseq</code> directory, <code>results.h5</code>, or <code>results/*.csv</code> and build Annolid reports/events</td>
+</tr>
+<tr>
+<td><code>export-kpms</code></td>
+<td>Export Annolid pose sources into DLC CSVs + <code>config.yml</code> + <code>run_official_keypoint_moseq.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-flags">Key Flags<a class="headerlink" href="#key-flags" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sources</code></td>
+<td><code>()</code></td>
+<td>Positional pose files or LabelMe directories</td>
+</tr>
+<tr>
+<td><code>--index-csv</code></td>
+<td><code>None</code></td>
+<td>Multi-recording manifest CSV (<code>name, group, source, video_path, fps</code>)</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output-dir</code></td>
+<td><code>./kpms_project</code></td>
+<td>Project/output directory</td>
+</tr>
+<tr>
+<td><code>--checkpoint</code></td>
+<td><code>None</code></td>
+<td>Path to saved <code>checkpoint.json</code> (required for <code>--action apply</code>)</td>
+</tr>
+<tr>
+<td><code>--import-path</code></td>
+<td><code>None</code></td>
+<td>External KPMS model folder, <code>results.h5</code>, or <code>results/*.csv</code> (for <code>--action import-kpms</code>)</td>
+</tr>
+<tr>
+<td><code>--pose-schema</code></td>
+<td><code>None</code></td>
+<td>Optional <code>pose_schema.json</code>/<code>.yaml</code> for skeleton edges and bodypart ordering</td>
+</tr>
+<tr>
+<td><code>--model-name</code></td>
+<td><code>model_1</code></td>
+<td>Subfolder name under <code>&lt;output-dir&gt;/models/</code></td>
+</tr>
+<tr>
+<td><code>--engine</code></td>
+<td><code>native</code></td>
+<td><code>native</code> (built-in NumPy SLDS) or <code>kpms</code> (installed official JAX package)</td>
+</tr>
+<tr>
+<td><code>--fps</code></td>
+<td><code>30.0</code></td>
+<td>Default recording frame rate (Hz)</td>
+</tr>
+<tr>
+<td><code>--latent-dim</code></td>
+<td><code>None</code></td>
+<td>PCA latent dimension (<code>None</code> auto-selects 90% cumulative variance)</td>
+</tr>
+<tr>
+<td><code>--num-states</code></td>
+<td><code>20</code></td>
+<td>Maximum Sticky HDP-HMM syllable states</td>
+</tr>
+<tr>
+<td><code>--kappa</code></td>
+<td><code>1e4</code></td>
+<td>Sticky self-transition bonus <strong>κ</strong></td>
+</tr>
+<tr>
+<td><code>--nlags</code></td>
+<td><code>3</code></td>
+<td>Autoregressive lag order</td>
+</tr>
+<tr>
+<td><code>--ar-iters</code></td>
+<td><code>30</code></td>
+<td>Stage-1 AR-HMM iterations</td>
+</tr>
+<tr>
+<td><code>--full-iters</code></td>
+<td><code>40</code></td>
+<td>Stage-2 Full Student-<em>t</em> SLDS iterations</td>
+</tr>
+<tr>
+<td><code>--target-duration-ms</code></td>
+<td><code>400.0</code></td>
+<td>Target median syllable duration (ms) for <code>--action kappa-scan</code></td>
+</tr>
+<tr>
+<td><code>--min-frequency</code></td>
+<td><code>0.005</code></td>
+<td>Minimum pooled usage fraction for reporting/plotting syllables</td>
+</tr>
+<tr>
+<td><code>--grid-movies</code></td>
+<td><code>False</code></td>
+<td>Render per-syllable multi-instance MP4 grid movies when paired videos exist</td>
+</tr>
+<tr>
+<td><code>--events-csv-out</code></td>
+<td><code>None</code></td>
+<td>Export discovered syllables as an Annolid/BORIS <code>START</code>/<code>STOP</code> events CSV</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td><code>False</code></td>
+<td>Print structured JSON summary to stdout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cli-examples">CLI Examples<a class="headerlink" href="#cli-examples" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Instant 2-group demo run (zero external files required)</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>demo<span class="w"> </span>-o<span class="w"> </span>./kpms_demo<span class="w"> </span>--json
+
+<span class="c1"># 2. Fit PCA to inspect recommended latent_dim (90% cumulative variance)</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>pca<span class="w"> </span>--index-csv<span class="w"> </span>./index.csv<span class="w"> </span>-o<span class="w"> </span>./kpms_proj<span class="w"> </span>--json
+
+<span class="c1"># 3. Scan kappa across a log grid to target 400 ms median syllable duration</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>kappa-scan<span class="w"> </span>--index-csv<span class="w"> </span>./index.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target-duration-ms<span class="w"> </span><span class="m">400</span><span class="w"> </span>-o<span class="w"> </span>./kpms_proj<span class="w"> </span>--json
+
+<span class="c1"># 4. Fit full 2-stage model, render grid movies, and promote to BORIS/Annolid events CSV</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>fit<span class="w"> </span>--index-csv<span class="w"> </span>./index.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kappa<span class="w"> </span>1e5<span class="w"> </span>--num-states<span class="w"> </span><span class="m">20</span><span class="w"> </span>--ar-iters<span class="w"> </span><span class="m">30</span><span class="w"> </span>--full-iters<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--grid-movies<span class="w"> </span>--events-csv-out<span class="w"> </span>./syllable_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>./kpms_proj<span class="w"> </span>--json
+
+<span class="c1"># 5. Apply a saved checkpoint to held-out sessions</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--checkpoint<span class="w"> </span>./kpms_proj/models/model_1/checkpoint.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./held_out_trial_dlc.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--events-csv-out<span class="w"> </span>./held_out_events.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>./kpms_applied<span class="w"> </span>--json
+
+<span class="c1"># 6. Import official keypoint-moseq results into Annolid analytics</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>import-kpms<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--import-path<span class="w"> </span>./external_kpms/2026_01_01-12_00_00<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>./imported_report<span class="w"> </span>--json
+
+<span class="c1"># 7. Export Annolid pose recordings into an official keypoint-moseq project</span>
+annolid-run<span class="w"> </span>keypoint-moseq<span class="w"> </span>--action<span class="w"> </span>export-kpms<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--index-csv<span class="w"> </span>./index.csv<span class="w"> </span>-o<span class="w"> </span>./official_kpms_project
+</code></pre></div>
+<hr />
+<h2 id="7-python-api-quickstart">7. Python API Quickstart<a class="headerlink" href="#7-python-api-quickstart" title="Permanent link">&para;</a></h2>
+<p>Use the shared service facade (<code>annolid.services.keypoint_moseq</code>) for reproducible research scripts and notebooks:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.services.keypoint_moseq</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">apply_keypoint_moseq_to_new</span><span class="p">,</span>
+    <span class="n">calibrate_keypoint_moseq_noise</span><span class="p">,</span>
+    <span class="n">generate_keypoint_moseq_demo_dataset</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_analysis</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_fit</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_kappa_scan</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_pca</span><span class="p">,</span>
+    <span class="n">setup_keypoint_moseq_project</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.keypoint_moseq_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">promote_syllables_to_events_csv</span>
+
+<span class="n">work</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./kpms_api_demo"</span><span class="p">)</span>
+
+<span class="c1"># 1. Generate (or point to your own) multi-recording cohort</span>
+<span class="n">demo</span> <span class="o">=</span> <span class="n">generate_keypoint_moseq_demo_dataset</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"demo_data"</span><span class="p">,</span> <span class="n">num_per_group</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">setup_keypoint_moseq_project</span><span class="p">(</span><span class="n">work</span> <span class="o">/</span> <span class="s2">"project"</span><span class="p">,</span> <span class="n">demo</span><span class="o">.</span><span class="n">specs</span><span class="p">,</span> <span class="n">default_fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>
+
+<span class="c1"># 2. Optional: calibrate noise prior if you have matched GT &amp; predicted pose files</span>
+<span class="c1"># cal = calibrate_keypoint_moseq_noise("gt_dlc.csv", "pred_dlc.csv", target_error_px=8.0)</span>
+<span class="c1"># bundle.config.error_slope = cal.slope</span>
+<span class="c1"># bundle.config.error_intercept = cal.intercept</span>
+<span class="c1"># bundle.config.conf_threshold = cal.suggested_conf_threshold</span>
+
+<span class="c1"># 3. Fit PCA and run kappa scan</span>
+<span class="n">pca</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_pca</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">variance_threshold</span><span class="o">=</span><span class="mf">0.90</span><span class="p">)</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">latent_dim</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">recommended_latent_dim</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">num_states</span> <span class="o">=</span> <span class="mi">12</span>
+
+<span class="n">kscan</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_kappa_scan</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">pca</span><span class="p">,</span> <span class="n">target_duration_ms</span><span class="o">=</span><span class="mf">400.0</span><span class="p">)</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">kappa</span> <span class="o">=</span> <span class="n">kscan</span><span class="o">.</span><span class="n">recommended_kappa</span>
+
+<span class="c1"># 4. Fit 2-stage AR-HMM + Student-t SLDS</span>
+<span class="n">outcome</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_fit</span><span class="p">(</span>
+    <span class="n">bundle</span><span class="p">,</span> <span class="n">pca</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"cohort_v1"</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"native"</span><span class="p">,</span> <span class="n">fit_full</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reindex</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># 5. Compute stats, dendrogram, Markov transitions, cohort comparisons &amp; HTML report</span>
+<span class="n">analysis</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_analysis</span><span class="p">(</span>
+    <span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">outcome</span><span class="o">.</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">bundle</span><span class="o">.</span><span class="n">config</span>
+<span class="p">)</span>
+<span class="n">promote_syllables_to_events_csv</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="n">work</span> <span class="o">/</span> <span class="s2">"syllable_events.csv"</span><span class="p">)</span>
+
+<span class="c1"># 6. Apply saved checkpoint to held-out sessions</span>
+<span class="n">held_out</span> <span class="o">=</span> <span class="n">apply_keypoint_moseq_to_new</span><span class="p">(</span>
+    <span class="n">outcome</span><span class="o">.</span><span class="n">checkpoint_path</span><span class="p">,</span> <span class="p">[</span><span class="n">demo</span><span class="o">.</span><span class="n">specs</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">work</span> <span class="o">/</span> <span class="s2">"applied_held_out"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"HTML report:"</span><span class="p">,</span> <span class="n">outcome</span><span class="o">.</span><span class="n">artifacts</span><span class="p">[</span><span class="s2">"html_report"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Transition entropy (bits):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">transitions</span><span class="o">.</span><span class="n">entropy_bits</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</code></pre></div>
+<hr />
+<h2 id="8-project-layout-output-file-schemas">8. Project Layout &amp; Output File Schemas<a class="headerlink" href="#8-project-layout-output-file-schemas" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>kpms_project/
+  config.yml                         # Keypoint-MoSeq config (bodyparts, anchors, skeleton, hyperparameters)
+  index.csv                          # Recording manifest (name, group, fps, source_path, video_path)
+  pca/
+    pca_model.json                   # Mean pose, SVD components, explained variance ratio
+  kappa_scan.json                    # Per-kappa median/mean bout durations, active states, log-likelihood
+  models/
+    model_1/
+      checkpoint.json                # Portable fitted model checkpoint (PCA + AR + Sticky HMM + obs scales)
+      config.yml                     # Snapshot of model config
+      index.csv                      # Snapshot of cohort manifest
+      results/
+        &lt;recording_stem&gt;.csv         # Per-frame syllable, centroid_x/y[/z], heading, latent_state_*
+      results.h5                     # Optional HDF5 bundle (written when h5py is installed)
+      moseq_df.csv                   # Frame-level dataframe (name, group, frame, time_s, syllable, onset, bout_id, kinematics)
+      stats_df.csv                   # Pooled (__all__) &amp; per-recording usage, bout counts, duration &amp; speed stats
+      syllable_info.json             # Editable human names, descriptions, NBO IDs &amp; merge groups
+      group_comparisons.csv          # Per-syllable Control vs. Treatment tests (log2FC, Cohen d, p, BH q)
+      similarity_dendrogram.svg      # Standalone vector similarity dendrogram
+      transition_graph.svg           # Standalone vector circular Markov transition graph
+      keypoint_moseq_report.html     # Self-contained HTML5/SVG analysis report
+      grid_movies/                   # Optional per-syllable multi-instance MP4 grid videos
+        syllable_00.mp4
+</code></pre></div>
+<p>Recording names containing path separators or <code>..</code> are automatically sanitized into collision-free single-segment stems when writing <code>results/*.csv</code> and <code>results.h5</code> group keys while preserving the original recording name in metadata.</p>
+<hr />
+<h2 id="9-best-practices-troubleshooting">9. Best Practices &amp; Troubleshooting<a class="headerlink" href="#9-best-practices-troubleshooting" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Choosing <code>kappa</code>:</strong> Always start with a <strong>Kappa Scan</strong> before committing to a long fit. If syllables look fragmented (median <code>&lt; 150 ms</code>), raise <code>kappa</code> by <code>10×</code>–<code>100×</code>; if distinct behaviors merge into long multi-second states, lower <code>kappa</code> by <code>10×</code>.</li>
+<li><strong>Choosing <code>use_bodyparts</code>:</strong> Exclude chronically occluded or noisy distal points (such as tail tips in cluttered bedding) from <code>use_bodyparts</code> on Tab 1. Removing a noisy keypoint improves both PCA variance concentration and syllable repeatability.</li>
+<li><strong>Missing frames &amp; sparse tracking:</strong> Both the native SLDS engine and post-fit analytics treat frame gaps <code>&gt; 2</code> frames as segment boundaries, preventing spurious AR predictions, Kalman bleed, or phantom transitions across recording interruptions.</li>
+<li><strong>Bodypart mismatch during <code>Apply Model</code>:</strong> Held-out recordings may list keypoints in a different column order (Annolid automatically reorders them to match the checkpoint), but must contain all bodyparts in the model's <code>use_bodyparts</code>. Missing required keypoints raise an actionable <code>ValueError</code> listing the absent bodypart names.</li>
+<li><strong>Scaling up to GPU / official <code>keypoint-moseq</code>:</strong> For multi-hour cohorts with &gt;100k frames where JAX GPU acceleration is preferred, either install <code>keypoint-moseq</code> (<code>pip install keypoint-moseq</code>) and pick <strong>Official keypoint-moseq (JAX)</strong> on Tab 3, or click <strong>Export Official KPMS…</strong> to run <code>run_official_keypoint_moseq.py</code> on a GPU workstation/Colab and re-import the results folder back into Annolid.</li>
+</ul>
+<hr />
+<h2 id="10-related-guides-tutorials">10. Related Guides &amp; Tutorials<a class="headerlink" href="#10-related-guides-tutorials" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../tutorials/keypoint_moseq_studio_tutorial/">Keypoint-MoSeq Studio Tutorial (Step-by-Step GUI &amp; CLI Walkthrough)</a></li>
+<li><a href="../pose_estimation_workflow/">Pose Estimation Workflow (SLEAP &amp; DeepLabCut Parity)</a></li>
+<li><a href="../tutorials/fastpose_studio_tutorial/">FastPose Studio Tutorial (Train, Infer, Process &amp; Reports)</a></li>
+<li><a href="../pose_interoperability/">DeepLabCut, SLEAP &amp; Pose Interoperability</a></li>
+<li><a href="../tutorials/boris_ethogram_analysis_reporting/">BORIS Ethogram, Sequence Analysis &amp; Reporting</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

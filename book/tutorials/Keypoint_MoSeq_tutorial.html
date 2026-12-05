@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery &#8212; The Annolid Book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7ac63165" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/Keypoint_MoSeq_tutorial';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/annolid_logo.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Behavioral Paradigm Model Zoo &amp; Pretrained Models" href="../content/annolid_zoo.html" />
+    <link rel="prev" title="Post-Processing: Digging Bout &amp; ROI Overlap Analysis" href="Digging_Analysis_tutorial.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../content/README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/annolid_logo.png" class="logo__image only-light" alt="The Annolid Book - Home"/>
+    <img src="../_static/annolid_logo.png" class="logo__image only-dark pst-js-only" alt="The Annolid Book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../content/README.html">
+                    The Annolid Book
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start Here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../content/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/high_level_overview.html">How Annolid Works (Technical Overview)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/how_to_install.html">Installation Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/quick_reference_cheatsheet.html">Quick Reference: Shortcuts, Files &amp; Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/example_code_recipes.html">Example Code Recipes &amp; Notebook Migration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/troubleshooting_and_faq.html">Troubleshooting &amp; Frequently Asked Questions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Prepare Videos &amp; Annotate</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../content/video_preparation.html">Preparing &amp; Compressing Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/downsample_and_crop_videos.html">Downsample and crop videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/extract_frames.html">Extracting Frames (Optional Workflow)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/labelling_images.html">Labeling Instances, Keypoints &amp; Zones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/labeling_instances_under_the_hood.html">AI-Assisted Labeling: Point &amp; Text Prompts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GUI_power_tips_and_editing.html">GUI Power Tips: Merging Shapes, Reordering Lists &amp; Class Maps</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tracking, Segmentation &amp; Pose</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="mouse083_resident_intruder_showcase.html">Featured Walkthrough: Resident-Intruder Social Assay (<code class="docutils literal notranslate"><span class="pre">mouse083</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/tracking_with_Cutie.html">Tracking From One Frame with Cutie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAM3_video_tracking.html">Long-Video Tracking &amp; Correction with SAM3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Segment_based_batch_tracking.html">Segment-Based Batch Tracking &amp; Long-Video Scale-Up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Body_part_segmentation.html">Hierarchical Instance Body-Part Segmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DINOv3_keypoint_tracking.html">DINOv3 Keypoint Tracking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Point_tracking_tapnext_cowtracker.html">Point Tracking with TAPNext (ONNX) &amp; CoWTracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="INSID3_video_segmentation.html">INSID3 Video Segmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Pose_estimation_and_interop.html">Pose Estimation &amp; DeepLabCut / SLEAP Interoperability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/video_depth_anything.html">Video Depth Anything (Per-Frame Depth Estimation)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Behavior, Zones &amp; Analysis</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Keypoint_moseq_syllable_discovery.html">Keypoint-MoSeq Unsupervised Behavioral Syllable Discovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Freezing_and%20motion_assays.html">Freezing &amp; Dense Motion Assays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Frame_search_and_identity_repair.html">Semantic Frame Search &amp; Automated Identity Repair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Reporting_and_track_qc.html">Track QC, Statistics &amp; HTML5 Reports</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Train Models &amp; Scale Up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../content/model_training.html">Model Training &amp; Pose Interoperability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/combining_models.html">Combining Models &amp; Multi-Tool Pipelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="COCO_and_data_formats.html">Data Formats &amp; COCO / YOLO / NDJSON Cookbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/Annolid_on_Google_Colab.html">Running Annolid on Google Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Downsample_video_batch_overrides.html">Batch downsampling with sequential video review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realtime_and_multicamera.html">Real-Time Wireless &amp; Multi-Camera Live Detection</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Microscopy &amp; 3D Digital Twins</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Large_images_and_brain_3d.html">Large TIFF, Atlas Overlays &amp; Brain 3D Reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_3d_digital_twins.html">3D Digital Animal Twins &amp; Sim-to-Real Studio</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Automation, CLI &amp; Annolid Bot</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../content/prediction_review_agent.html">Annolid Bot &amp; Guided Track Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Integrations_mcp_cloud_memory.html">Integrations: MCP, Memory, Cloud Storage &amp; Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/Expert_mode_CLI_tools.html">Power-User CLI (<code class="docutils literal notranslate"><span class="pre">annolid</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">annolid-run</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive Jupyter Notebooks</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Extract_frames_from_a_video.html">Extract Frames from a Video</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_distances.html">Post-Processing: Inter-Instance Distances &amp; Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../content/annolid_zoo.html">Behavioral Paradigm Model Zoo &amp; Pretrained Models</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.youtube.com/@annolid/videos">Annolid on YouTube</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://annolid.com/portal/">Annolid Docs Portal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/get_in_touch.html">Community &amp; Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/cite_annolid.html">How to Cite Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/work_based_on_annolid.html">Publications &amp; Posters Using Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/contributing.html">Contributing to Annolid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/licence.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid/edit/main/book/tutorials/Keypoint_MoSeq_tutorial.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/healthonrails/annolid/issues/new?title=Issue%20on%20page%20%2Ftutorials/Keypoint_MoSeq_tutorial.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutorials/Keypoint_MoSeq_tutorial.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-cohort-run-egocentric-alignment">1. Setup Cohort &amp; Run Egocentric Alignment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#egocentric-posture-pca-eigenpose-variance">2. Egocentric Posture PCA &amp; Eigenpose Variance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-kappa-scan-syllable-timescale-calibration">3. Logarithmic Kappa (κ) Scan — Syllable Timescale Calibration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-2-stage-sticky-ar-hmm-full-student-t-slds">4. Fit 2-Stage Sticky AR-HMM + Full Student-<em>t</em> SLDS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syllable-usage-dendrogram-cutting-markov-syntax-p-cohort-stats">5. Syllable Usage, Dendrogram Cutting, Markov Syntax (<code class="docutils literal notranslate"><span class="pre">ΔP</span></code>) &amp; Cohort Stats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-checkpoint-to-held-out-data-promote-to-events-csv-official-kpms-export">6. Apply Checkpoint to Held-Out Data, Promote to Events CSV &amp; Official KPMS Export</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="keypoint-moseq-unsupervised-behavioral-syllable-discovery">
+<h1>Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery<a class="headerlink" href="#keypoint-moseq-unsupervised-behavioral-syllable-discovery" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://colab.research.google.com/github/healthonrails/annolid/blob/main/book/tutorials/Keypoint_MoSeq_tutorial.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p>This self-contained notebook walks through Annolid’s built-in <strong>Keypoint-MoSeq</strong> pipeline (Weinreb et al., <em>Nature Methods</em> 2024) using pure NumPy—no GPU, JAX, or external dataset downloads required.</p>
+<p><strong>What you will learn:</strong></p>
+<ol class="arabic simple">
+<li><p>Generate a 2-group (<code class="docutils literal notranslate"><span class="pre">Control</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Treatment</span></code>) 8-keypoint mouse pose cohort (or point to your own <code class="docutils literal notranslate"><span class="pre">index.csv</span></code> / DLC / SLEAP / LabelMe tracks) and run egocentric alignment.</p></li>
+<li><p>Fit posture PCA to auto-select <code class="docutils literal notranslate"><span class="pre">latent_dim</span></code> (90% cumulative variance) and inspect PC eigenposes.</p></li>
+<li><p>Run a logarithmic <strong>κ</strong> scan to calibrate median syllable duration.</p></li>
+<li><p>Fit a 2-stage <strong>Sticky AR-HMM → Student-<em>t</em> SLDS</strong> model with gap-aware Kalman/RTS pose denoising.</p></li>
+<li><p>Analyze ranked syllable usage, Neuro Behavior Ontology (NBO) auto-names, similarity dendrogram clusters, Markov transition syntax (<code class="docutils literal notranslate"><span class="pre">ΔP</span></code>), and Control vs. Treatment cohort statistics (BH-FDR).</p></li>
+<li><p>Apply the saved JSON checkpoint to a held-out recording, promote bouts to a BORIS/Annolid Events CSV, and export an official <code class="docutils literal notranslate"><span class="pre">keypoint-moseq</span></code> project.</p></li>
+</ol>
+<section id="setup-cohort-run-egocentric-alignment">
+<h2>1. Setup Cohort &amp; Run Egocentric Alignment<a class="headerlink" href="#setup-cohort-run-egocentric-alignment" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.keypoint_moseq</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_pc_pose_modes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.behavior.keypoint_moseq_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">merge_syllables_in_results</span><span class="p">,</span>
+    <span class="n">promote_syllables_to_events_csv</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.services.keypoint_moseq</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">apply_keypoint_moseq_to_new</span><span class="p">,</span>
+    <span class="n">detect_keypoint_moseq_backend</span><span class="p">,</span>
+    <span class="n">export_to_external_kpms_project</span><span class="p">,</span>
+    <span class="n">generate_keypoint_moseq_demo_dataset</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_analysis</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_fit</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_kappa_scan</span><span class="p">,</span>
+    <span class="n">run_keypoint_moseq_pca</span><span class="p">,</span>
+    <span class="n">setup_keypoint_moseq_project</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">WORK_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./annolid_kpms_notebook_demo"</span><span class="p">)</span>
+<span class="n">WORK_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">backend</span> <span class="o">=</span> <span class="n">detect_keypoint_moseq_backend</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Detected backend:"</span><span class="p">,</span> <span class="n">backend</span><span class="o">.</span><span class="n">badge_text</span><span class="p">())</span>
+
+<span class="c1"># Generate a synthetic 2-group mouse cohort (replace demo.specs with your own index.csv or pose files)</span>
+<span class="n">demo</span> <span class="o">=</span> <span class="n">generate_keypoint_moseq_demo_dataset</span><span class="p">(</span>
+    <span class="n">WORK_DIR</span> <span class="o">/</span> <span class="s2">"demo_cohort"</span><span class="p">,</span>
+    <span class="n">num_per_group</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">frames_per_recording</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span>
+    <span class="n">fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
+    <span class="n">render_videos</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">setup_keypoint_moseq_project</span><span class="p">(</span>
+    <span class="n">WORK_DIR</span> <span class="o">/</span> <span class="s2">"kpms_project"</span><span class="p">,</span>
+    <span class="n">demo</span><span class="o">.</span><span class="n">specs</span><span class="p">,</span>
+    <span class="n">default_fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Loaded </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">recordings</span><span class="p">)</span><span class="si">}</span><span class="s2"> recordings "</span>
+    <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">num_frames</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">bundle</span><span class="o">.</span><span class="n">recordings</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> frames, "</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">resolved_use_bodyparts</span><span class="p">())</span><span class="si">}</span><span class="s2"> bodyparts)"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Anterior anchors:"</span><span class="p">,</span> <span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">anterior_bodyparts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Posterior anchors:"</span><span class="p">,</span> <span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">posterior_bodyparts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Groups:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">r</span><span class="o">.</span><span class="n">group</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">bundle</span><span class="o">.</span><span class="n">recordings</span><span class="p">}))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Detected backend: Engine: Native Student-t SLDS (NumPy)  |  HDF5 (.h5) ready
+Loaded 6 recordings (1,440 frames, 8 bodyparts)
+Anterior anchors: ('nose', 'left_ear', 'right_ear')
+Posterior anchors: ('mid_back', 'left_hip', 'right_hip')
+Groups: ['Control', 'Treatment']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="egocentric-posture-pca-eigenpose-variance">
+<h2>2. Egocentric Posture PCA &amp; Eigenpose Variance<a class="headerlink" href="#egocentric-posture-pca-eigenpose-variance" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_pca</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">variance_threshold</span><span class="o">=</span><span class="mf">0.90</span><span class="p">)</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">latent_dim</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">recommended_latent_dim</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">num_states</span> <span class="o">=</span> <span class="mi">12</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recommended latent_dim (90% variance): </span><span class="si">{</span><span class="n">pca</span><span class="o">.</span><span class="n">recommended_latent_dim</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">ev</span><span class="p">,</span> <span class="n">cum</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
+    <span class="nb">zip</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">explained_variance_ratio</span><span class="p">[:</span><span class="mi">6</span><span class="p">],</span> <span class="n">pca</span><span class="o">.</span><span class="n">cumulative_variance_ratio</span><span class="p">[:</span><span class="mi">6</span><span class="p">]),</span>
+    <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  PC</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">ev</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">%  (cumulative: </span><span class="si">{</span><span class="n">cum</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+
+<span class="n">pc1_modes</span> <span class="o">=</span> <span class="n">compute_pc_pose_modes</span><span class="p">(</span><span class="n">pca</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sigma_scale</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">span_px</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">pc1_modes</span><span class="p">[</span><span class="s2">"plus"</span><span class="p">]</span> <span class="o">-</span> <span class="n">pc1_modes</span><span class="p">[</span><span class="s2">"minus"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PC1 max ±2σ keypoint displacement: </span><span class="si">{</span><span class="n">span_px</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> px"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Recommended latent_dim (90% variance): 4
+  PC1:  50.8%  (cumulative:  50.8%)
+  PC2:  31.2%  (cumulative:  82.1%)
+  PC3:   5.8%  (cumulative:  87.9%)
+  PC4:   4.5%  (cumulative:  92.3%)
+  PC5:   2.7%  (cumulative:  95.1%)
+  PC6:   1.3%  (cumulative:  96.3%)
+PC1 max ±2σ keypoint displacement: 23.57 px
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="logarithmic-kappa-scan-syllable-timescale-calibration">
+<h2>3. Logarithmic Kappa (κ) Scan — Syllable Timescale Calibration<a class="headerlink" href="#logarithmic-kappa-scan-syllable-timescale-calibration" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kscan</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_kappa_scan</span><span class="p">(</span>
+    <span class="n">bundle</span><span class="p">,</span>
+    <span class="n">pca</span><span class="p">,</span>
+    <span class="n">min_log10_kappa</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">max_log10_kappa</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">target_duration_ms</span><span class="o">=</span><span class="mf">400.0</span><span class="p">,</span>
+    <span class="n">scan_iters</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recommended kappa for 400 ms target: </span><span class="si">{</span><span class="n">kscan</span><span class="o">.</span><span class="n">recommended_kappa</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">kscan</span><span class="o">.</span><span class="n">points</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"  log10(kappa)=</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">log10_kappa</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"median=</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">median_duration_ms</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> ms  "</span>
+        <span class="sa">f</span><span class="s2">"mean=</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">mean_duration_ms</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> ms  "</span>
+        <span class="sa">f</span><span class="s2">"active_states=</span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">active_states</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">kappa</span> <span class="o">=</span> <span class="n">kscan</span><span class="o">.</span><span class="n">recommended_kappa</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Recommended kappa for 400 ms target: 1e+06
+  log10(kappa)= 1.0  median=  66.7 ms  mean= 214.3 ms  active_states=12
+  log10(kappa)= 2.0  median=  66.7 ms  mean= 241.2 ms  active_states=12
+  log10(kappa)= 3.0  median=  66.7 ms  mean= 279.1 ms  active_states=12
+  log10(kappa)= 4.0  median= 100.0 ms  mean= 301.9 ms  active_states=12
+  log10(kappa)= 5.0  median= 100.0 ms  mean= 320.0 ms  active_states=12
+  log10(kappa)= 6.0  median= 200.0 ms  mean= 410.3 ms  active_states=12
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fit-2-stage-sticky-ar-hmm-full-student-t-slds">
+<h2>4. Fit 2-Stage Sticky AR-HMM + Full Student-<em>t</em> SLDS<a class="headerlink" href="#fit-2-stage-sticky-ar-hmm-full-student-t-slds" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">ar_iters</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">full_iters</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="n">outcome</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_fit</span><span class="p">(</span>
+    <span class="n">bundle</span><span class="p">,</span>
+    <span class="n">pca</span><span class="p">,</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">"notebook_cohort_model"</span><span class="p">,</span>
+    <span class="n">engine</span><span class="o">=</span><span class="s2">"native"</span><span class="p">,</span>
+    <span class="n">fit_full</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">reindex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">auto_name_syllables</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">hist</span> <span class="o">=</span> <span class="n">outcome</span><span class="o">.</span><span class="n">fit_result</span><span class="o">.</span><span class="n">history</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Converged in </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hist</span><span class="p">)</span><span class="si">}</span><span class="s2"> iterations: "</span>
+    <span class="sa">f</span><span class="s2">"LL/frame </span><span class="si">{</span><span class="n">hist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">log_likelihood</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">hist</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">log_likelihood</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Discovered syllables: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">all_syllables</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Saved artifacts:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">artifacts</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Converged in 40 iterations: LL/frame -6.06 -&gt; 5.29
+Discovered syllables: 12
+Saved artifacts: ['config_yml', 'dendrogram_svg', 'group_comparisons_csv', 'html_report', 'index_csv', 'moseq_df_csv', 'results_csv_dir', 'results_h5', 'stats_df_csv', 'syllable_info_json', 'transition_graph_svg']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="syllable-usage-dendrogram-cutting-markov-syntax-p-cohort-stats">
+<h2>5. Syllable Usage, Dendrogram Cutting, Markov Syntax (<code class="docutils literal notranslate"><span class="pre">ΔP</span></code>) &amp; Cohort Stats<a class="headerlink" href="#syllable-usage-dendrogram-cutting-markov-syntax-p-cohort-stats" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span> <span class="o">=</span> <span class="n">run_keypoint_moseq_analysis</span><span class="p">(</span>
+    <span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="n">outcome</span><span class="o">.</span><span class="n">model_dir</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+    <span class="n">min_frequency</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span>
+    <span class="n">dendrogram_metric</span><span class="o">=</span><span class="s2">"cosine"</span><span class="p">,</span>
+    <span class="n">dendrogram_linkage</span><span class="o">=</span><span class="s2">"average"</span><span class="p">,</span>
+    <span class="n">comparison_metric</span><span class="o">=</span><span class="s2">"frequency"</span><span class="p">,</span>
+    <span class="n">nonparametric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Top discovered syllables (reindexed by usage):"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">analysis</span><span class="o">.</span><span class="n">stats_pooled</span><span class="p">[:</span><span class="mi">6</span><span class="p">]:</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">syllable_labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">syllable</span><span class="p">)</span>
+    <span class="n">nbo</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">nbo_id</span> <span class="k">if</span> <span class="n">info</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"  S</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">syllable</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;22s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">nbo</span><span class="si">:</span><span class="s2">&lt;12s</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"usage=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">%  bouts=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">bout_count</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"med=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">median_duration_s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">5.0f</span><span class="si">}</span><span class="s2"> ms  v=</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">mean_velocity</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> px/s"</span>
+    <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Markov transition entropy: </span><span class="si">{</span><span class="n">analysis</span><span class="o">.</span><span class="n">transitions</span><span class="o">.</span><span class="n">entropy_bits</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> bits"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Available group diff matrices:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">transitions</span><span class="o">.</span><span class="n">group_diff_probs</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+
+<span class="c1"># Preview dendrogram cluster cutting (without mutating outcome.results)</span>
+<span class="n">clusters</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">dendrogram</span><span class="o">.</span><span class="n">cut_clusters</span><span class="p">(</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dendrogram clusters at cut=0.15: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">clusters</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span><span class="si">}</span><span class="s2"> clusters over </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">clusters</span><span class="p">)</span><span class="si">}</span><span class="s2"> syllables"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Top Control vs. Treatment frequency comparisons (Mann-Whitney U + BH-FDR):"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">comp</span> <span class="ow">in</span> <span class="n">analysis</span><span class="o">.</span><span class="n">comparisons</span><span class="p">[:</span><span class="mi">4</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"  S</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">syllable</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">): "</span>
+        <span class="sa">f</span><span class="s2">"Ctrl=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">mean_a</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> vs Trt=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">mean_b</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"log2FC=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">log2_fc</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">  d=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">cohens_d</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"p=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">p_value</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  q=</span><span class="si">{</span><span class="n">comp</span><span class="o">.</span><span class="n">q_value_bh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Top discovered syllables (reindexed by usage):
+  S00  sniff_investigate_0    NBO:0000342  usage= 27.0%  bouts=24  med=  467 ms  v= 50.6 px/s
+  S01  sniff_investigate_1    NBO:0000342  usage= 23.5%  bouts=16  med=  600 ms  v= 18.1 px/s
+  S02  fast_locomotion_2      NBO:0000006  usage= 17.8%  bouts=18  med=  417 ms  v=115.0 px/s
+  S03  sniff_investigate_3    NBO:0000342  usage= 17.7%  bouts=13  med=  533 ms  v= 19.1 px/s
+  S04  fast_locomotion_4      NBO:0000006  usage=  5.1%  bouts= 3  med= 1067 ms  v=116.4 px/s
+  S05  sniff_investigate_5    NBO:0000342  usage=  3.4%  bouts=26  med=   33 ms  v= 98.6 px/s
+
+Markov transition entropy: 1.974 bits
+Available group diff matrices: ['Treatment - Control']
+Dendrogram clusters at cut=0.15: 5 clusters over 10 syllables
+
+Top Control vs. Treatment frequency comparisons (Mann-Whitney U + BH-FDR):
+  S01 (sniff_investigate_1): Ctrl=0.092 vs Trt=0.378  log2FC=+2.04  d=+1.88  p=0.1840  q=0.5000
+  S08 (sniff_investigate_8): Ctrl=0.000 vs Trt=0.014  log2FC=+10.44  d=+0.96  p=0.1967  q=0.5000
+  S09 (left_turn_9): Ctrl=0.000 vs Trt=0.011  log2FC=+10.12  d=+1.00  p=0.1967  q=0.5000
+  S00 (sniff_investigate_0): Ctrl=0.378 vs Trt=0.163  log2FC=-1.22  d=-1.74  p=0.2000  q=0.5000
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="apply-checkpoint-to-held-out-data-promote-to-events-csv-official-kpms-export">
+<h2>6. Apply Checkpoint to Held-Out Data, Promote to Events CSV &amp; Official KPMS Export<a class="headerlink" href="#apply-checkpoint-to-held-out-data-promote-to-events-csv-official-kpms-export" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Apply the saved checkpoint to a held-out recording (carrying over syllable names)</span>
+<span class="n">applied</span> <span class="o">=</span> <span class="n">apply_keypoint_moseq_to_new</span><span class="p">(</span>
+    <span class="n">outcome</span><span class="o">.</span><span class="n">checkpoint_path</span><span class="p">,</span>
+    <span class="p">[</span><span class="n">demo</span><span class="o">.</span><span class="n">specs</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+    <span class="n">WORK_DIR</span> <span class="o">/</span> <span class="s2">"applied_held_out"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Applied checkpoint to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">applied</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">recordings</span><span class="p">)</span><span class="si">}</span><span class="s2"> recording(s); "</span>
+    <span class="sa">f</span><span class="s2">"top syllable label: </span><span class="si">{</span><span class="n">applied</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">display_label</span><span class="p">(</span><span class="n">applied</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">all_syllables</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+
+<span class="c1"># 2. Promote discovered bouts to standard Annolid/BORIS START/STOP events CSV</span>
+<span class="n">events_csv</span> <span class="o">=</span> <span class="n">promote_syllables_to_events_csv</span><span class="p">(</span>
+    <span class="n">outcome</span><span class="o">.</span><span class="n">results</span><span class="p">,</span>
+    <span class="n">WORK_DIR</span> <span class="o">/</span> <span class="s2">"keypoint_moseq_events.csv"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">n_event_rows</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">events_csv</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Exported </span><span class="si">{</span><span class="n">n_event_rows</span><span class="si">}</span><span class="s2"> START/STOP event rows -&gt; </span><span class="si">{</span><span class="n">events_csv</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 3. Export a ready-to-run official keypoint-moseq (JAX) project bundle</span>
+<span class="n">exported</span> <span class="o">=</span> <span class="n">export_to_external_kpms_project</span><span class="p">(</span>
+    <span class="n">demo</span><span class="o">.</span><span class="n">specs</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span>
+    <span class="n">WORK_DIR</span> <span class="o">/</span> <span class="s2">"official_kpms_export"</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="n">bundle</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Exported official KPMS project (</span><span class="si">{</span><span class="n">exported</span><span class="p">[</span><span class="s1">'exported_count'</span><span class="p">]</span><span class="si">}</span><span class="s2"> DLC CSVs, "</span>
+    <span class="sa">f</span><span class="s2">"runner: </span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">exported</span><span class="p">[</span><span class="s1">'runner_script'</span><span class="p">])</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">)"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Applied checkpoint to 1 recording(s); top syllable label: sniff_investigate_5
+Exported 194 START/STOP event rows -&gt; keypoint_moseq_events.csv
+Exported official KPMS project (2 DLC CSVs, runner: run_official_keypoint_moseq.py)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./tutorials"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Digging_Analysis_tutorial.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../content/annolid_zoo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Behavioral Paradigm Model Zoo &amp; Pretrained Models</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-cohort-run-egocentric-alignment">1. Setup Cohort &amp; Run Egocentric Alignment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#egocentric-posture-pca-eigenpose-variance">2. Egocentric Posture PCA &amp; Eigenpose Variance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-kappa-scan-syllable-timescale-calibration">3. Logarithmic Kappa (κ) Scan — Syllable Timescale Calibration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-2-stage-sticky-ar-hmm-full-student-t-slds">4. Fit 2-Stage Sticky AR-HMM + Full Student-<em>t</em> SLDS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syllable-usage-dendrogram-cutting-markov-syntax-p-cohort-stats">5. Syllable Usage, Dendrogram Cutting, Markov Syntax (<code class="docutils literal notranslate"><span class="pre">ΔP</span></code>) &amp; Cohort Stats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-checkpoint-to-held-out-data-promote-to-events-csv-official-kpms-export">6. Apply Checkpoint to Held-Out Data, Promote to Events CSV &amp; Official KPMS Export</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chen Yang, Jeremy Forest, Matthew Einhorn, Thomas Cleland
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2020–2026 Computational Physiology Laboratory · Annolid Contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+  Looking for the full reference portal? Visit
+  <a href="https://annolid.com/portal/">Annolid Docs Portal</a> or
+  <a href="https://annolid.com/">annolid.com</a>.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

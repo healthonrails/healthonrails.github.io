@@ -256,6 +256,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Keypoint_moseq_syllable_discovery.html">Keypoint-MoSeq Unsupervised Behavioral Syllable Discovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Freezing_and%20motion_assays.html">Freezing &amp; Dense Motion Assays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
@@ -289,6 +290,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Keypoint_MoSeq_tutorial.html">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="nav bd-sidenav">
@@ -547,7 +549,7 @@
 <a class="reference internal image-reference" href="../_images/sim_two_mice_demo.gif"><img alt="Animated offline Three.js 3D simulation of black C57BL/6 and white BALB/c mice exploring an open field" src="../_images/sim_two_mice_demo.gif" style="width: 92%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 53 </span><span class="caption-text">Live offline Three.js 3D simulation featuring a procedural black C57BL/6 mouse and white BALB/c mouse with layered fur, whiskers, articulated gait cycles, wall-following, and social investigation.</span><a class="headerlink" href="#sim-two-mice-gif" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 56 </span><span class="caption-text">Live offline Three.js 3D simulation featuring a procedural black C57BL/6 mouse and white BALB/c mouse with layered fur, whiskers, articulated gait cycles, wall-following, and social investigation.</span><a class="headerlink" href="#sim-two-mice-gif" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Switch live among <strong>10 classic neuroscience arenas</strong> from <strong>Simulation Controls → Arena</strong> (or via <code class="docutils literal notranslate"><span class="pre">?arena=&lt;id&gt;</span></code>):</p>
@@ -604,14 +606,14 @@
 <a class="reference internal image-reference" href="../_images/sim_arenas_tour.gif"><img alt="Animated tour cycling across 7 offline 3D neuroscience behavioral arenas in Annolid" src="../_images/sim_arenas_tour.gif" style="width: 94%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 54 </span><span class="caption-text">Animated tour of Annolid’s bundled offline 3D behavioral arenas — switch arenas live from <strong>Simulation Controls → Arena</strong> or via <code class="docutils literal notranslate"><span class="pre">?arena=&lt;id&gt;</span></code>.</span><a class="headerlink" href="#sim-arenas-tour-gif" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 57 </span><span class="caption-text">Animated tour of Annolid’s bundled offline 3D behavioral arenas — switch arenas live from <strong>Simulation Controls → Arena</strong> or via <code class="docutils literal notranslate"><span class="pre">?arena=&lt;id&gt;</span></code>.</span><a class="headerlink" href="#sim-arenas-tour-gif" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="sim-arenas-montage-png">
 <a class="reference internal image-reference" href="../_images/sim_arenas_montage.png"><img alt="Six-panel montage of Annolid 3D neuroscience arenas including Open Field, Elevated Plus Maze, Y-Maze, Three-Chamber, Barnes Maze, and Novel Object" src="../_images/sim_arenas_montage.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 55 </span><span class="caption-text">Side-by-side overview of six built-in 3D neuroscience apparatus scenes with exact wall, cliff, and doorway collision physics.</span><a class="headerlink" href="#sim-arenas-montage-png" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 58 </span><span class="caption-text">Side-by-side overview of six built-in 3D neuroscience apparatus scenes with exact wall, cliff, and doorway collision physics.</span><a class="headerlink" href="#sim-arenas-montage-png" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -622,13 +624,13 @@
 <figure class="align-default" id="id1">
 <img alt="Top-down Two-Mouse 3D view with 13-keypoint pose skeleton overlay" src="../_images/sim_two_mice_pose.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 56 </span><span class="caption-text">Exact 3D-projected 13-keypoint mouse skeletons (<code class="docutils literal notranslate"><span class="pre">mouse13</span></code>, <code class="docutils literal notranslate"><span class="pre">calms7</span></code>, <code class="docutils literal notranslate"><span class="pre">topdown6</span></code>).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 59 </span><span class="caption-text">Exact 3D-projected 13-keypoint mouse skeletons (<code class="docutils literal notranslate"><span class="pre">mouse13</span></code>, <code class="docutils literal notranslate"><span class="pre">calms7</span></code>, <code class="docutils literal notranslate"><span class="pre">topdown6</span></code>).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="id2">
 <img alt="Side-by-side 3D ground truth vs Annolid predicted hierarchical body-part segmentation" src="../_images/sim_body_part_segmentation.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 57 </span><span class="caption-text">Hierarchical body-part segmentation ground truth vs. Annolid predictions.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 60 </span><span class="caption-text">Hierarchical body-part segmentation ground truth vs. Annolid predictions.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -641,20 +643,20 @@
 <a class="reference internal image-reference" href="../_images/sim_fly_brain_demo.gif"><img alt="Animated Fly-Brain LIF Connectome mode switching live from Walk (DNp09) to Moonwalk (MDN) optogenetics" src="../_images/sim_fly_brain_demo.gif" style="width: 92%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 58 </span><span class="caption-text">Live LIF spiking connectome animation showing descending neuron bars and Chrimson optogenetic transitions (<code class="docutils literal notranslate"><span class="pre">DNp09</span></code> walk → <code class="docutils literal notranslate"><span class="pre">MDN</span></code> moonwalk) driving the 3D mouse rig.</span><a class="headerlink" href="#sim-fly-brain-gif" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 61 </span><span class="caption-text">Live LIF spiking connectome animation showing descending neuron bars and Chrimson optogenetic transitions (<code class="docutils literal notranslate"><span class="pre">DNp09</span></code> walk → <code class="docutils literal notranslate"><span class="pre">MDN</span></code> moonwalk) driving the 3D mouse rig.</span><a class="headerlink" href="#sim-fly-brain-gif" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="ann-pair docutils container">
 <figure class="align-default" id="id3">
 <img alt="Three.js Two-Mouse simulation in Fly-Brain LIF Connectome mode with live spike raster and optogenetic controls" src="../_images/sim_fly_brain_connectome.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 59 </span><span class="caption-text">High-resolution view of the LIF spike raster, descending neuron readout, and Chrimson optogenetic buttons.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 62 </span><span class="caption-text">High-resolution view of the LIF spike raster, descending neuron readout, and Chrimson optogenetic buttons.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="id4">
 <img alt="Annolid Three.js FlyBody 3D simulation viewer with timeline playback" src="../_images/sim_flybody_3d.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 60 </span><span class="caption-text">Annolid’s offline <strong>FlyBody 3D</strong> viewer with interactive orbit camera and frame playback.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 63 </span><span class="caption-text">Annolid’s offline <strong>FlyBody 3D</strong> viewer with interactive orbit camera and frame playback.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -666,14 +668,14 @@
 <a class="reference internal image-reference" href="../_images/sim_rat_ncap_3d.png"><img alt="Rat NCAP 3D interactive viewer showing the skinned Long-Evans rat, live spinal oscillator panel, and gait controls" src="../_images/sim_rat_ncap_3d.png" style="width: 96%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 61 </span><span class="caption-text">The <strong>Rat NCAP 3D</strong> viewer combines the 41-bone skinned Rat v2 rig with live spinal CPG traces and interactive gait/ablation controls.</span><a class="headerlink" href="#sim-rat-ncap-still" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 64 </span><span class="caption-text">The <strong>Rat NCAP 3D</strong> viewer combines the 41-bone skinned Rat v2 rig with live spinal CPG traces and interactive gait/ablation controls.</span><a class="headerlink" href="#sim-rat-ncap-still" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="sim-rat-ncap-gif">
 <a class="reference internal image-reference" href="../_images/sim_rat_ncap_demo.gif"><img alt="Animated Rat NCAP 3D skinned Long-Evans rat trotting smoothly" src="../_images/sim_rat_ncap_demo.gif" style="width: 90%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 62 </span><span class="caption-text">Deterministic 3D Rat NCAP trotting rollout ready for 16-keypoint Sim-to-Real pose export or real-to-sim 31-DOF inverse kinematics fitting.</span><a class="headerlink" href="#sim-rat-ncap-gif" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 65 </span><span class="caption-text">Deterministic 3D Rat NCAP trotting rollout ready for 16-keypoint Sim-to-Real pose export or real-to-sim 31-DOF inverse kinematics fitting.</span><a class="headerlink" href="#sim-rat-ncap-gif" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>

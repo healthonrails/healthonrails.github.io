@@ -258,6 +258,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="Place_preference.html">Spatial Zones &amp; Place Preference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Behavior_classification.html">Behavior Scoring, Timelines &amp; Ethograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Keypoint_moseq_syllable_discovery.html">Keypoint-MoSeq Unsupervised Behavioral Syllable Discovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="TCN_behavior_classification.html">Polygon-Feature TCN Behavior Classification</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Freezing &amp; Dense Motion Assays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Calculate_distances_between_instances.html">Inter-Instance Distances &amp; Kinematics</a></li>
@@ -291,6 +292,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_fix_left_right_switch.html">Post-Processing: Fix Left/Right Label Switches &amp; Gaps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Annolid_post_processing_masks_ious_and_areas.html">Post-Processing: Mask Areas, Perimeters, IoU Merging &amp; Batch Folders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Digging_Analysis_tutorial.html">Post-Processing: Digging Bout &amp; ROI Overlap Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Keypoint_MoSeq_tutorial.html">Keypoint-MoSeq: Unsupervised Behavioral Syllable Discovery</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources &amp; Community</span></p>
 <ul class="nav bd-sidenav">
@@ -544,7 +546,7 @@
 <a class="reference internal image-reference" href="../_images/fish_motion_estimation.png"><img alt="Annolid Visualizing and Dense Motion Estimation dialog configured with video, tracking CSV, and 0.09 motion threshold" src="../_images/fish_motion_estimation.png" style="width: 82%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 44 </span><span class="caption-text">Configuring the dense optical-flow motion and freezing threshold in Annolid.</span><a class="headerlink" href="#freezing-dialog" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Configuring the dense optical-flow motion and freezing threshold in Annolid.</span><a class="headerlink" href="#freezing-dialog" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Annolid generates <code class="docutils literal notranslate"><span class="pre">&lt;video_stem&gt;_tracking_motion.csv</span></code> (for example <code class="docutils literal notranslate"><span class="pre">fish_640x360_tracking_motion.csv</span></code>) alongside an optional motion-flow visualization video:</p>
@@ -552,7 +554,7 @@
 <a class="reference internal image-reference" href="../_images/motion_csv.png"><img alt="Preview of the generated tracking_motion.csv table showing per-frame motion_index and freezing classification columns" src="../_images/motion_csv.png" style="width: 92%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 45 </span><span class="caption-text">First rows of the generated <code class="docutils literal notranslate"><span class="pre">*_tracking_motion.csv</span></code> showing per-frame <code class="docutils literal notranslate"><span class="pre">motion_index</span></code> and binary <code class="docutils literal notranslate"><span class="pre">freezing</span></code> labels.</span><a class="headerlink" href="#freezing-csv-preview" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 48 </span><span class="caption-text">First rows of the generated <code class="docutils literal notranslate"><span class="pre">*_tracking_motion.csv</span></code> showing per-frame <code class="docutils literal notranslate"><span class="pre">motion_index</span></code> and binary <code class="docutils literal notranslate"><span class="pre">freezing</span></code> labels.</span><a class="headerlink" href="#freezing-csv-preview" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="tuning-the-freezing-threshold">

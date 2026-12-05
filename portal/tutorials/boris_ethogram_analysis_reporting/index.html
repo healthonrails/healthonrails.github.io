@@ -760,6 +760,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1207,6 +1211,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../keypoint_moseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keypoint_moseq_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio Tutorial (GUI & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fastpose_studio_tutorial/" class="md-nav__link">
         
   
@@ -1581,10 +1641,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-boris-import" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run boris-import)
       
     </span>
   </a>
@@ -1670,10 +1730,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_1" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-time-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run time-budget)
       
     </span>
   </a>
@@ -1698,10 +1758,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_2" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-time-budget-transition-permutations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run time-budget --transition-permutations)
       
     </span>
   </a>
@@ -1748,10 +1808,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_3" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-behavior-irr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run behavior-irr)
       
     </span>
   </a>
@@ -3550,10 +3610,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-boris-import" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run boris-import)
       
     </span>
   </a>
@@ -3639,10 +3699,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_1" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-time-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run time-budget)
       
     </span>
   </a>
@@ -3667,10 +3727,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_2" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-time-budget-transition-permutations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run time-budget --transition-permutations)
       
     </span>
   </a>
@@ -3717,10 +3777,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#from-the-cli_3" class="md-nav__link">
+  <a href="#from-the-cli-annolid-run-behavior-irr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From the CLI
+        From the CLI (annolid-run behavior-irr)
       
     </span>
   </a>
@@ -3938,7 +3998,7 @@
 <li>Choose <strong><code>Convert -&gt; Import BORIS Project / Events…</code></strong> and select a <code>.boris</code> project, BORIS Tabular CSV/TSV, BORIS Aggregated CSV/TSV, or <strong>Praat <code>.TextGrid</code></strong> file.</li>
 <li>Praat <code>IntervalTier</code> spans import cleanly as paired state start/stop bouts, and <code>TextTier</code> markers import as point events (preserving modifiers in <code>behavior (mod1|mod2)</code> labels).</li>
 </ol>
-<h3 id="from-the-cli">From the CLI<a class="headerlink" href="#from-the-cli" title="Permanent link">&para;</a></h3>
+<h3 id="from-the-cli-annolid-run-boris-import">From the CLI (<code>annolid-run boris-import</code>)<a class="headerlink" href="#from-the-cli-annolid-run-boris-import" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Convert a .boris project into an Annolid schema + per-observation event CSVs + cohort manifest</span>
 annolid-run<span class="w"> </span>boris-import<span class="w"> </span>study.boris<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output-dir<span class="w"> </span>./annolid_from_boris<span class="w"> </span><span class="se">\</span>
@@ -3984,7 +4044,7 @@ annolid-run<span class="w"> </span>boris-import<span class="w"> </span>study.bor
 <li>Inspect the <strong><code>Latency (N)</code></strong> subtab alongside <code>Time Budget</code>, <code>Binned</code>, and <code>Ethogram QC</code>.</li>
 <li>Click <strong><code>Export Ethogram SVG…</code></strong>, <strong><code>Export Time Budget SVG…</code></strong>, <strong><code>Export Transitions SVG / DOT…</code></strong>, <strong><code>Export BORIS / SRT / TextGrid…</code></strong>, or <strong><code>Export Excel (.xlsx)…</code></strong>.</li>
 </ol>
-<h3 id="from-the-cli_1">From the CLI<a class="headerlink" href="#from-the-cli_1" title="Permanent link">&para;</a></h3>
+<h3 id="from-the-cli-annolid-run-time-budget">From the CLI (<code>annolid-run time-budget</code>)<a class="headerlink" href="#from-the-cli-annolid-run-time-budget" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>time-budget<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--exclude-behaviors<span class="w"> </span>out_of_sight<span class="w"> </span><span class="se">\</span>
@@ -4013,7 +4073,7 @@ annolid-run<span class="w"> </span>boris-import<span class="w"> </span>study.bor
 <li><strong>Dashed amber arrows</strong>: significantly <strong>depleted</strong> transitions.</li>
 <li><strong>Muted gray arrows</strong>: non-significant transitions (or hidden when <code>only_significant=True</code>).</li>
 </ul>
-<h3 id="from-the-cli_2">From the CLI<a class="headerlink" href="#from-the-cli_2" title="Permanent link">&para;</a></h3>
+<h3 id="from-the-cli-annolid-run-time-budget-transition-permutations">From the CLI (<code>annolid-run time-budget --transition-permutations</code>)<a class="headerlink" href="#from-the-cli-annolid-run-time-budget-transition-permutations" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>time-budget<span class="w"> </span>cleaned_events.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--transition-permutations<span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--transitions-sig-csv<span class="w"> </span>transitions_sig.csv<span class="w"> </span><span class="se">\</span>
@@ -4050,7 +4110,7 @@ annolid-run<span class="w"> </span>boris-import<span class="w"> </span>study.bor
 <li>Check <strong><code>Include modifiers</code></strong> if modifier agreement should be audited.</li>
 <li>Click <strong><code>Compute IRR &amp; Disagreements</code></strong> to populate the <strong>Macro Cohen κ</strong>, <strong>Macro Fleiss κ</strong>, <strong>Krippendorff α</strong>, <strong>Bout Onset F1</strong>, and <strong><code>Seq Sim (N-W)</code></strong> KPI cards, plus double-clickable disagreement rows that jump the video canvas to the frame needing adjudication.</li>
 </ol>
-<h3 id="from-the-cli_3">From the CLI<a class="headerlink" href="#from-the-cli_3" title="Permanent link">&para;</a></h3>
+<h3 id="from-the-cli-annolid-run-behavior-irr">From the CLI (<code>annolid-run behavior-irr</code>)<a class="headerlink" href="#from-the-cli-annolid-run-behavior-irr" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>behavior-irr<span class="w"> </span>rater1.csv<span class="w"> </span>rater2.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--bin-seconds<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--onset-tolerance-seconds<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span><span class="se">\</span>
@@ -4345,7 +4405,7 @@ annolid-run<span class="w"> </span>report<span class="w"> </span>cleaned_events.
 <tr>
 <td>Self-Contained HTML5 / Markdown Reports</td>
 <td>Analysis Studio → <strong>Unified Report</strong> &amp; <strong>Cohort</strong> tabs</td>
-<td><code>report &lt;events.csv|video&gt; --xlsx</code>, <code>behavior-cohort --html-report --markdown-report</code></td>
+<td><code>report &lt;events.csv or video&gt; --xlsx</code>, <code>behavior-cohort --html-report --markdown-report</code></td>
 </tr>
 </tbody>
 </table>
