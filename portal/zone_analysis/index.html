@@ -3677,7 +3677,7 @@
 <li><code>occupant_role</code></li>
 <li><code>access_state</code></li>
 </ul>
-<p>Polygon, rectangle, and 2-point LabelMe <code>circle</code> (<code>[center, circumference_point]</code>) zone shapes are all supported seamlessly across geometric occupancy, visit dwell (<code>mean_visit_seconds__&lt;zone&gt;</code>, <code>max_visit_seconds__&lt;zone&gt;</code>), and signed boundary-distance calculations. You can also run headless zone exports via <code>annolid-run zone-analysis &lt;video_or_csv&gt; --zone-file &lt;zones.json&gt; [--events-csv zone_visits.csv]</code>.</p>
+<p>Polygon, rectangle, and 2-point LabelMe <code>circle</code> (<code>[center, circumference_point]</code>) zone shapes are all supported seamlessly across geometric occupancy, visit dwell (<code>mean_visit_seconds__&lt;zone&gt;</code>, <code>max_visit_seconds__&lt;zone&gt;</code>), and signed boundary-distance calculations. You can also run headless zone exports via <code>annolid-run zone-analysis &lt;video_or_csv&gt; --zone-file &lt;zones.json&gt; [--anchor-part nose] [--min-body-overlap 0.5] [--events-csv zone_visits.csv]</code>.</p>
 <p>For three-chamber social setups, mark connecting tubes as neutral transit with either:</p>
 <ul>
 <li><code>zone_kind=connector_tube</code>, or</li>
@@ -3787,18 +3787,17 @@ membership, and changed zone columns.</p>
 </ul>
 <h2 id="gui-entry-points">GUI Entry Points<a class="headerlink" href="#gui-entry-points" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Video Tools → Zones</strong></li>
-<li>optionally open the zone dock to manage/edit zones on the current frame</li>
-<li>zone shapes can also be created directly on canvas and marked in the label popup via <strong>Zone type</strong></li>
-<li>use the <strong>Define Zones</strong> tab to review frame context and the current zone inventory</li>
-<li>use the <strong>Zone Details</strong> tab to edit the selected zone label, kind, group, phase, access state, and barrier-adjacent behavior</li>
-<li>use the <strong>Zone Policies</strong> tab to build and save known-prior occupancy rules for tracked instances</li>
-<li>use the <strong>Metrics</strong> tab to preview zone area plus the occupancy, dwell, entry, transition, and barrier metrics that the selected zone will influence</li>
-<li><strong>Video Tools → Zone Analysis</strong></li>
-<li>select session inputs (video, zone JSON, FPS, optional latency reference)</li>
-<li>optionally select a zone occupancy policy JSON for corrected zone scoring</li>
-<li>choose an assay profile and output mode from one dialog</li>
-<li>run one-click export for legacy CSV, generic metrics, corrected tracked CSV, assay summary, or social summary reports</li>
+<li><strong>Video Tools → Zones…</strong> (Zone Studio dock)</li>
+<li>open the Zone Studio dock to manage, validate, and edit zones on the live frame</li>
+<li>zone shapes can also be created directly on canvas; while Zone Studio is open, newly drawn zones inherit <strong>Defaults for New Zones</strong> (kind, phase, role, access, group, tags, barrier flag)</li>
+<li>use the <strong>Define Zones</strong> tab to review frame context, run live zone health checks (duplicate labels, zero-area shapes, keyword-only zones, unknown policy targets), promote keyword zones in one click, or toggle zone visibility</li>
+<li>use the <strong>Zone Details</strong> tab to edit the selected zone label, description, kind (including <code>connector_tube</code> and <code>tether</code>), group, phase, occupant role, access state, tags, barrier-adjacent / neutral-transit / include-in-social flags, persistent custom color (<strong>Recolor</strong> / <strong>Reset Color</strong>), or <strong>Unmark Zone</strong></li>
+<li>use the <strong>Zone Policies</strong> tab to build, pick canvas zones for, edit in place, and save known-prior occupancy rules for tracked instances</li>
+<li>use the <strong>Metrics</strong> tab to preview zone area, perimeter, centroid (with calibrated <code>cm</code>/<code>cm²</code> when spatial calibration is active), assay profile compatibility, and downstream metric impact before launching Zone Analysis Studio</li>
+<li><strong>Analysis → Zone Analysis</strong> (Zone Analysis Studio)</li>
+<li>select session inputs (video, zone JSON with live zone summary, policy JSON with <strong>Auto</strong> detection, FPS, optional latency reference)</li>
+<li>optionally configure <strong>Anchor body part</strong>, <strong>Min body overlap</strong> (e.g. <code>0.50</code> for EPM head-poke exclusion), and <strong>Also export Behavior Events CSV</strong></li>
+<li>choose an assay profile and output mode from one dialog, preview both the tabular CSV and rendered Markdown summary report, or click <strong>Edit Zones…</strong> to jump back to Zone Studio</li>
 </ul>
 <h2 id="zone-occupancy-policies">Zone Occupancy Policies<a class="headerlink" href="#zone-occupancy-policies" title="Permanent link">&para;</a></h2>
 <p>A zone occupancy policy changes only zone membership columns for analysis. It

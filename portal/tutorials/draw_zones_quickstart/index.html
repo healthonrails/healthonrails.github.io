@@ -3699,14 +3699,16 @@ tether occupancy when that is the intended analysis.</p>
 <p>Useful actions for the selected zone:</p>
 <ul>
 <li><strong>Use as Zone</strong>: convert an existing non-zone annotation into a zone.</li>
-<li><strong>Apply Zone Details</strong>: save label/metadata edits on an already classified zone.</li>
+<li><strong>Apply Zone Details</strong>: save label/metadata edits (including <code>neutral_zone</code> and <code>include_in_social</code> flags) on an already classified zone.</li>
+<li><strong>Unmark Zone</strong>: revert an accidentally classified or keyword-matched shape back to a regular annotation without deleting it.</li>
 <li><strong>Use Selected as Defaults</strong>: copy current zone semantics for future drawings.</li>
 <li><strong>Duplicate</strong>: clone zone + semantics (offset slightly for immediate editing).</li>
-<li><strong>Recolor</strong>: visual differentiation only.</li>
+<li><strong>Recolor</strong> / <strong>Reset Color</strong>: assign a persistent custom color (saved in <code>flags.zone_color</code>) or restore the default zone-kind palette.</li>
 <li><strong>Delete Selected</strong>: remove zone from current canvas.</li>
 </ul>
+<p>In <strong>Define Zones</strong>, you can also use <strong>Promote Keyword Zones</strong> to upgrade all legacy keyword-detected shapes to explicit zone metadata in one click, and <strong>Toggle Zones Visibility</strong> to temporarily hide or show all zone overlays on the current canvas.</p>
 <h2 id="save-zone-json">Save Zone JSON<a class="headerlink" href="#save-zone-json" title="Permanent link">&para;</a></h2>
-<p>Use <strong>Save Zone JSON</strong> (top row in the panel).</p>
+<p>Use <strong>Save</strong> (or <code>Ctrl+S</code> inside Zone Studio) to save directly to the active target path, or <strong>Save Zone JSON…</strong> to choose a new file name.</p>
 <p>Recommended naming:</p>
 <ul>
 <li><code>video_stem_zones.json</code></li>
@@ -3727,8 +3729,8 @@ walls make its centroid overlap another chamber boundary.</p>
 <li><code>prefer</code>: if multiple group zones are active, keep the first listed active zone.</li>
 <li><code>force_all</code>: set listed zones active.</li>
 <li><code>deny</code>: set listed zones inactive.</li>
-<li>Enter one or more zone labels.</li>
-<li>Click <strong>Add Rule</strong>, then <strong>Save Policy JSON</strong>.</li>
+<li>Enter one or more zone labels (or use the <strong>Pick zone → + Add</strong> selector to insert canvas zone labels without typos).</li>
+<li>Click <strong>Add Rule</strong> (or select an existing table row to edit and click <strong>Update Selected</strong>), then click <strong>Save Policy</strong> or <strong>Save Policy As…</strong>.</li>
 </ol>
 <p>The saved policy JSON can be selected in <strong>Video Tools → Zone Analysis</strong> for
 <strong>Zone-Corrected Tracked CSV</strong> or other policy-aware zone exports. The correction
