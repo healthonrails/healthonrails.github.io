@@ -16,7 +16,7 @@
         <link rel="prev" href="../dinov3_keypoint_tracking/">
       
       
-        <link rel="next" href="../tapnext/">
+        <link rel="next" href="../tutorials/mouse_body_part_registration_tutorial/">
       
       
         
@@ -655,6 +655,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2047,10 +2051,116 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3d-mouse-atlas-ants-inspired-syn-registration-compact-mousepartmorphnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3D Mouse Atlas ANTs-Inspired SyN Registration &amp; Compact MousePartMorphNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3D Mouse Atlas ANTs-Inspired SyN Registration &amp; Compact MousePartMorphNet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gui-cli-entrypoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI &amp; CLI Entrypoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithmic-upgrades-ants-syn-mousepartmorphnet-v3-morphatlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithmic Upgrades (ANTs SyN+ &amp; MousePartMorphNet v3 / MorphAtlas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empirical-benchmark-vs-supervised-body-part-segmentation-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empirical Benchmark vs. Supervised Body-Part Segmentation Training
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/mouse_body_part_registration_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/mouse_body_part_segmentation_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Body-Part Segmentation, Pose & Ethograms Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3552,6 +3662,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3d-mouse-atlas-ants-inspired-syn-registration-compact-mousepartmorphnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3D Mouse Atlas ANTs-Inspired SyN Registration &amp; Compact MousePartMorphNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3D Mouse Atlas ANTs-Inspired SyN Registration &amp; Compact MousePartMorphNet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gui-cli-entrypoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUI &amp; CLI Entrypoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithmic-upgrades-ants-syn-mousepartmorphnet-v3-morphatlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithmic Upgrades (ANTs SyN+ &amp; MousePartMorphNet v3 / MorphAtlas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empirical-benchmark-vs-supervised-body-part-segmentation-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empirical Benchmark vs. Supervised Body-Part Segmentation Training
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3643,6 +3803,13 @@
 <li><strong>360° circular &amp; coiled posture invariance</strong>: every instance crop is projected into a pose-normalized canonical body frame <code>(u, v, thickness)</code> combining continuous 2D directional dipoles (keypoints, prototype activations, temporal pose, and intrinsic appearance contrast for <code>aspect_ratio &lt; 1.15</code> circular postures) with an <strong>intrinsic masked geodesic spine</strong> (<code>tortuosity &gt; 1.18</code>) for C-shaped, U-shaped, and coiled animals.</li>
 </ul>
 <p><img alt="Side-by-side comparison of 3D ground truth vs Annolid predicted head, torso, and tail body-part segmentation on two interacting mice" src="../imgs/showcase/sim_body_part_segmentation.png" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Step-by-Step Tutorials</p>
+<ul>
+<li><strong>Zero-shot 3D Mouse Atlas Registration &amp; Small Network Training:</strong> Follow the <a href="../tutorials/mouse_body_part_registration_tutorial/">3D Mouse Body-Part Registration (ANTs SyN) &amp; Compact <code>MousePartMorphNet</code> Tutorial</a> for GUI Studio screenshots, Jacobian QC diagnostics, bidirectional polarity anchoring, ONNX Runtime deployment, and offline scripts.</li>
+<li><strong>Hierarchical Segmentation, Cutie VOS, Pose Decoding &amp; Ethograms:</strong> Follow the <a href="../tutorials/mouse_body_part_segmentation_tutorial/">Mouse Instance Body-Part Segmentation, Part-to-Pose Decoding &amp; Ethograms Tutorial</a> for <code>seeded</code> / <code>keypoint_guided</code> / <code>unsupervised</code> runs, merged-parent huddle splitting, <code>Cutie (SAM3 Body Parts)</code>, CalMS21 7-keypoint decoding, <code>body-part-ethogram</code>, and Track QC.</li>
+</ul>
+</div>
 <hr />
 <h2 id="modes-and-feature-backends">Modes and Feature Backends<a class="headerlink" href="#modes-and-feature-backends" title="Permanent link">&para;</a></h2>
 <h3 id="segmentation-modes-mode">Segmentation Modes (<code>--mode</code>)<a class="headerlink" href="#segmentation-modes-mode" title="Permanent link">&para;</a></h3>
@@ -3674,6 +3841,21 @@
 <td><code>unsupervised</code></td>
 <td>Tracked whole-instance polygons only</td>
 <td>Fast axial/morphological decomposition (<code>anterior</code>/<code>posterior</code> for 2 parts; <code>head</code>/<code>torso</code>/<code>tail</code> for 3 parts) across elongated, circular, and curled postures with zero part or keypoint supervision.</td>
+</tr>
+<tr>
+<td><code>atlas_3d_syn</code></td>
+<td>Tracked mouse instance polygons only (e.g. from Cutie, SAM, YOLO)</td>
+<td>Zero-shot ANTs-inspired <strong>3D Mouse Atlas Rigid → Articulated → Symmetric Diffeomorphic (SyN)</strong> registration estimating <code>head</code>, <code>snout</code>, <code>ear</code>, <code>torso</code>, <code>limbs</code>, <code>tail</code>, and optional 2D anatomical keypoints with Jacobian fold diagnostics.</td>
+</tr>
+<tr>
+<td><code>morph_net</code></td>
+<td>Tracked mouse instance polygons + trained <code>MousePartMorphNet</code> <code>.pt</code> checkpoint</td>
+<td>Real-time (~5–10 ms/crop) compact neural estimation (~87K–334K params) combining VoxelMorph differentiable SVF atlas warping with dense part segmentation.</td>
+</tr>
+<tr>
+<td><code>atlas_hybrid</code></td>
+<td>Tracked mouse instance polygons + <code>MousePartMorphNet</code> checkpoint</td>
+<td>Combines fast neural probabilities from <code>MousePartMorphNet</code> with ANTs 3D Atlas SyN diffeomorphic refinement.</td>
 </tr>
 </tbody>
 </table>
@@ -3742,15 +3924,16 @@ annolid-run<span class="w"> </span>segment-body-parts<span class="w"> </span>/pa
 </code></pre></div>
 <p>Key CLI flags:</p>
 <ul>
-<li><code>--mode {auto,seeded,keypoint_guided,unsupervised}</code>: Segmentation strategy (default: <code>auto</code>).</li>
+<li><code>--mode {auto,seeded,keypoint_guided,unsupervised,atlas_3d_syn,morph_net,atlas_hybrid}</code>: Segmentation or registration strategy (default: <code>auto</code>).</li>
 <li><code>--backbone {fast,dino,hybrid}</code>: Per-crop feature extractor (default: <code>fast</code>).</li>
 <li><code>--crop-size INT</code>: Working resolution of the longest ROI side per instance (default: <code>224</code>).</li>
 <li><code>--num-parts INT</code> / <code>--parts a,b,c</code>: Part count and names for <code>unsupervised</code> mode (default: <code>3</code> -&gt; <code>head,torso,tail</code>).</li>
 <li><code>--keypoint-granularity {coarse,fine,per_keypoint}</code>: Automatic lexical grouping of keypoint names when no explicit <code>--keypoint-part-map</code> is supplied (default: <code>coarse</code>).</li>
+<li><code>--atlas-granularity {coarse,coarse_limbs,semantic,fine}</code> / <code>--atlas-tail-mode {auto,include,exclude}</code> / <code>--morph-checkpoint PATH</code> / <code>--emit-keypoints</code>: 3D Mouse Atlas SyN &amp; <code>MousePartMorphNet</code> controls when using <code>atlas_3d_syn</code>, <code>morph_net</code>, or <code>atlas_hybrid</code>.</li>
 <li><code>--partition-full-instance</code> / <code>--partial-parts</code>: Force full-instance partitioning or preserve unseeded body regions.</li>
 <li><code>--no-split-merged-parents</code> / <code>--no-recover-merged-instances</code>: Opt out of automatic geodesic splitting or missing-partner recovery when huddling animals merge into one bloated parent mask.</li>
 <li><code>--qualify-labels</code>: Write shape <code>label</code> as <code>&lt;instance&gt;:&lt;part&gt;</code> (e.g. <code>mouse_1:head</code>) instead of bare <code>&lt;part&gt;</code> with <code>group_id</code> + <code>parent_instance</code> metadata.</li>
-<li><code>--export-csv</code>: Export <code>&lt;results_dir&gt;_tracking.csv</code> after segmentation completes.</li>
+<li><code>--export-csv</code> / <code>--export-ethogram</code> / <code>--camera-view {auto,top,oblique,side,bottom}</code>: Export <code>&lt;results_dir&gt;_tracking.csv</code> and/or anatomical posture &amp; directed social-contact ethogram CSV/JSON outputs after segmentation completes.</li>
 </ul>
 <hr />
 <h2 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h2>
@@ -3882,6 +4065,207 @@ annolid-run<span class="w"> </span>segment-body-parts<span class="w"> </span>/pa
 <li><strong>Compact Temporal VOS Decoders (<code>annolid.segmentation.cutie_vos.model</code>)</strong>:</li>
 <li><code>CutieBodyPartSegHead</code> (<code>cutie_body_part_seg.py</code>, ~284K params / 580 KB fp16) decodes dense per-object 6-class semantic body-part masks from frozen compressed Cutie decoder features (<code>CutieDecoderFeatureTap</code>) with warped previous-frame priors and weighted CE + Soft Dice loss.</li>
 <li><code>CutiePoseHead</code> (<code>cutie_pose.py</code>, ~285K params / 582 KB fp16) provides a matched-capacity temporal DSNT keypoint head on the same frozen Cutie backbone.</li>
+</ul>
+<hr />
+<h2 id="3d-mouse-atlas-ants-inspired-syn-registration-compact-mousepartmorphnet">3D Mouse Atlas ANTs-Inspired SyN Registration &amp; Compact <code>MousePartMorphNet</code><a class="headerlink" href="#3d-mouse-atlas-ants-inspired-syn-registration-compact-mousepartmorphnet" title="Permanent link">&para;</a></h2>
+<p>When users already have tracked per-instance Cutie (or SAM/YOLO) mouse masks and want zero-shot anatomical body-part estimation—or want to train a tiny, video-adapted neural estimator locally—Annolid provides two complementary engines and an interactive studio. For an illustrated end-to-end walkthrough of Tabs 1–3, CLI commands, ONNX Runtime inference, and few-shot fine-tuning, see the <a href="../tutorials/mouse_body_part_registration_tutorial/">3D Mouse Body-Part Registration Tutorial</a>.</p>
+<ol>
+<li><strong>ANTs-Inspired 3D Mouse Atlas Registration (<code>annolid.segmentation.mouse_3d_atlas</code> + <code>ants_registration</code>)</strong>:</li>
+<li>Projects an articulated 3D murine anatomical atlas (matching <code>two_mice_model.js</code> proportions across <code>top</code>, <code>oblique</code>, <code>side</code>, and <code>bottom</code> camera views) via fast analytical 3D ellipsoid covariance projection (pure NumPy + OpenCV, zero PyTorch/Playwright required).</li>
+<li>Performs <strong>Stage 1</strong> global rigid + articulated 3D pose optimization (<code>yaw</code>, <code>elevation</code>, <code>spine_bend</code>, <code>spine_arch</code>, <code>head_yaw</code>, <code>body_elongation</code>, <code>tail_length_ratio</code>, <code>tail_curl</code>), including dedicated foreshortened rearing/huddled pose hypotheses and multi-cue polarity disambiguation (trunk-radius-scaled tail detection, locomotion velocity heading, snout-taper geometry, and anterior RGB dermal/feature contrast) with explicit <code>polarity_margin</code> / <code>polarity_ambiguous</code> diagnostics.</li>
+<li>Performs <strong>Stage 2</strong> multi-resolution <strong>Symmetric Normalization (SyN-2D)</strong> using symmetric LNCC + Active Demons forces on <code>(mask, SDF)</code> channels with scaling-and-squaring diffeomorphic composition and Jacobian determinant (<code>det J</code>) folding diagnostics, and <strong>Stage 3</strong> diffeomorphic label &amp; 2D keypoint pullback strictly inside each Cutie mask.</li>
+<li>In batch video runs, automatically pre-scans trajectories to select an unambiguous <strong>bidirectional polarity anchor frame</strong> (visible tail, keypoints, or brisk forward locomotion) and propagates outward forward and backward so initially huddled/tailless frames inherit accurate head/tail polarity.</li>
+<li><strong>Compact Trainable <code>MousePartMorphNet</code> (<code>annolid.segmentation.mouse_part_network</code>)</strong>:</li>
+<li>Lightweight depthwise-separable U-Net (<code>micro</code> ~87K params / <code>balanced</code> ~190K params / <code>high_detail</code> ~334K params) with dual heads: a VoxelMorph-style differentiable Stationary Velocity Field (SVF) atlas warp head fused via a spatial gate with a direct dense part segmentation head.</li>
+<li>Trains directly from synthetic 3D Mouse Atlas projections (including rearing/huddled postures) plus optional <strong>ANTs SyN self-supervised distillation</strong> on real Cutie masks extracted from the user's own video, saves compact FP16 <code>.pt</code> checkpoints (<code>safe_torch_load</code>), and supports verified <code>.onnx</code> export + native <strong>ONNX Runtime</strong> inference (<code>MousePartMorphNetPredictor.from_checkpoint("...onnx")</code> with zero PyTorch dependency at inference time).</li>
+<li>Supports <strong>on-demand auto-bootstrapping</strong> (<code>auto_bootstrap_morph_net=True</code>): choosing <code>morph_net</code> or <code>atlas_hybrid</code> without a pre-existing checkpoint automatically trains and caches a compact default checkpoint under <code>~/.annolid/models/mouse_part_morph/</code> so first-time runs work out of the box without bundling binary weights in git.</li>
+</ol>
+<h3 id="gui-cli-entrypoints">GUI &amp; CLI Entrypoints<a class="headerlink" href="#gui-cli-entrypoints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Interactive Studio</strong>: Open <strong>AI &amp; Models → 3D Mouse Body-Part Studio (ANTs SyN / MorphNet)…</strong> (or <strong>Analysis → 3D Mouse Body-Part Studio…</strong>, or right-click any Cutie polygon on the canvas → <strong>Estimate Mouse Body Parts (3D Atlas / MorphNet)…</strong>) for live 4-panel registration diagnostics (part overlay, rigid→SyN 3D atlas, warp grid &amp; Jacobian heatmap, QC metrics), 1-click 180° polarity flip, Undo-safe canvas apply, batch video propagation, and in-app small-network training.</li>
+<li><strong>Toolbar Model</strong>: Select <strong><code>3D Mouse Atlas Body Parts (ANTs SyN)</code></strong> in the top AI model dropdown and click <strong>Predict</strong> to run zero-shot 3D atlas registration across tracked video frames.</li>
+<li><strong>CLI</strong>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># Zero-shot ANTs-inspired 3D Mouse Atlas SyN across Cutie-tracked frames + keypoints + CSV</span>
+annolid-run<span class="w"> </span>register-mouse-parts<span class="w"> </span>/path/to/session.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>atlas_3d_syn<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--emit-keypoints<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-csv
+
+<span class="c1"># Train/optimize a compact MousePartMorphNet (optionally distilled on real Cutie masks)</span>
+annolid-run<span class="w"> </span>train-mouse-part-net<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>balanced<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--adapt-video<span class="w"> </span>/path/to/session.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.pt
+
+<span class="c1"># Run fast neural or hybrid inference across a tracked video</span>
+annolid-run<span class="w"> </span>register-mouse-parts<span class="w"> </span>/path/to/session.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>atlas_hybrid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--morph-checkpoint<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-csv
+
+<span class="c1"># Reproduce the 5-experiment paper benchmark (ANTs SyN+ &amp; MorphNet v2 vs. Supervised U-Nets)</span>
+annolid-run<span class="w"> </span>benchmark-body-parts<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--threejs-dir<span class="w"> </span>output/two_mice_body_part_eval<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--train-dataset-dir<span class="w"> </span>output/sim2real_mouse083_pose/dataset_v3_bodyparts<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device<span class="w"> </span>cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>output/mouse_3d_body_part_paper_benchmark
+</code></pre></div>
+<h3 id="algorithmic-upgrades-ants-syn-mousepartmorphnet-v3-morphatlas">Algorithmic Upgrades (<code>ANTs SyN+</code> &amp; <code>MousePartMorphNet v3</code> / <code>MorphAtlas</code>)<a class="headerlink" href="#algorithmic-upgrades-ants-syn-mousepartmorphnet-v3-morphatlas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Calibrated 3D Mouse Atlas (<code>mouse_3d_atlas.py</code>)</strong>: Calibrated murine proportions (tapered tail, compact anterior snout, bilateral ears), upright bipedal rearing articulation (<code>body_pitch_deg</code>), and 3D turntable azimuth projection for left-facing oblique/side cameras so dorsal anatomy never inverts.</li>
+<li><strong><code>ANTs SyN+</code> (<code>ants_registration.py</code>)</strong>: Multi-island occlusion bridging for wire-bar/cage-bar gaps (strictly clamped inside the parent Cutie mask for zero containment leakage), zero-bloat thin-appendage mask projection with Voronoi foreground completion, true 3D upright bipedal rearing hypotheses without 2D camera roll (<code>nose - spine_mid</code> heading alignment), 3-channel appearance-guided SyN (Mask + SDF + RGB dermal saliency), and geodesic posterior-tail / anterior-snout topology refinement (<code>0.000%</code> folding, <code>100.0%</code> polarity, 0 parameters).</li>
+<li><strong><code>DiffeoMorphNet-v3</code> (<code>mouse_part_network.py</code>, 234K params)</strong>: Combines a depthwise U-Net + <code>_MicroASPP</code> bottleneck with <strong>separable 7×7 Gaussian fluid velocity smoothing</strong>, an explicit <strong>differentiable Jacobian Positivity Barrier loss</strong> (<code>ReLU(0.20 - det J)^2</code>, reducing neural warp folding to <strong><code>0.000%</code></strong>), an <strong>anti-symmetric Canonical Orientation Verification (COV) head</strong> (<code>[f_ant - f_post, f_ant + f_post]</code> trained on 180° hard negatives with COV-gated temporal self-correction and 4-way degenerate-PCA orientation search), 3×3 boundary-weighted CE + recall-weighted Focal Tversky loss, FP32-buffer-preserving FP16 checkpoints, pure ONNX Runtime CPU execution (<code>11.1 ms/inst</code>, ~90 FPS, <code>6.58e-05</code> FP32 parity), and <strong>proportional multi-view 3D-atlas replay + elastic weight-anchor fine-tuning</strong> (<code>fine_tune_mouse_part_morph_net</code>).</li>
+<li><strong>Zero-Veto Entropy-Gated Bayesian MoE Fusion &amp; Active-QC Uncertainty (<code>body_part_benchmark.py</code>)</strong>: Pixel-wise Shannon-entropy Bayesian Mixture-of-Experts pooling (<code>fuse_body_part_posteriors_bayesian</code>) fusing <code>ANTs SyN+</code> topology with <code>MorphNet-v3</code> fine facial boundaries without geometric zero-veto, paired with exact MoE predictive entropy ($H(P_{\text{fuse}}) = \mathbb{E}_w[H] + \operatorname{JSD}_w$, <strong><code>0.860</code></strong> failure-detection AUROC for routing hard frames to human QC).</li>
+</ul>
+<h3 id="empirical-benchmark-vs-supervised-body-part-segmentation-training">Empirical Benchmark vs. Supervised Body-Part Segmentation Training<a class="headerlink" href="#empirical-benchmark-vs-supervised-body-part-segmentation-training" title="Permanent link">&para;</a></h3>
+<p>Evaluated on an <strong>independent Three.js 3D skeletal mesh benchmark</strong> (9 scenarios, 200 instances across top-down daylight, IR night, ventral glass, curled grooming, rearing oblique, wire-bar occlusion, and social huddles; zero synthetic-atlas overlap) against standard supervised ROI U-Nets trained from scratch on a clip-disjoint top-down dataset (<code>dataset_v3_bodyparts</code>, with identical thin-appendage downsampling and Voronoi foreground completion):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Labeled $N$</th>
+<th style="text-align: right;">9-Scenario Sem-5 mIoU</th>
+<th style="text-align: right;">Coarse-3 mIoU</th>
+<th style="text-align: right;">OOD Macro Sem-5</th>
+<th style="text-align: right;">Polarity</th>
+<th style="text-align: right;">Folding %</th>
+<th style="text-align: right;">Pose p50</th>
+<th style="text-align: right;">CPU ms/inst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsupervised PCA/Geodesic (0-shot)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.191</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">21.3%</td>
+<td style="text-align: right;">0.000%</td>
+<td style="text-align: right;">0.640L</td>
+<td style="text-align: right;">31.2</td>
+</tr>
+<tr>
+<td><strong>ANTs 3D-Atlas SyN+ (Ours, 0-shot)</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0.523</strong></td>
+<td style="text-align: right;"><strong>0.741</strong></td>
+<td style="text-align: right;"><strong>0.498</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.045L</strong></td>
+<td style="text-align: right;">98.4</td>
+</tr>
+<tr>
+<td><strong>MorphNet-v3 (0-shot, ONNX)</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0.642</strong></td>
+<td style="text-align: right;"><strong>0.791</strong></td>
+<td style="text-align: right;"><strong>0.634</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.030L</strong></td>
+<td style="text-align: right;"><strong>11.1</strong></td>
+</tr>
+<tr>
+<td><strong>MorphNet-v3 (0-shot + Unlabeled SyN+ Distill)</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0.664</strong></td>
+<td style="text-align: right;"><strong>0.812</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.027L</strong></td>
+<td style="text-align: right;"><strong>20.6</strong></td>
+</tr>
+<tr>
+<td><strong>MorphAtlas Hybrid Bayesian (0-shot, Ours)</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0.674</strong></td>
+<td style="text-align: right;"><strong>0.821</strong></td>
+<td style="text-align: right;"><strong>0.669</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.030L</strong></td>
+<td style="text-align: right;">116.7</td>
+</tr>
+<tr>
+<td>Annolid 1-Frame Seeded Prop.</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.570</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.000%</td>
+<td style="text-align: right;">0.031L</td>
+<td style="text-align: right;">35.7</td>
+</tr>
+<tr>
+<td>Supervised ROI U-Net (~200K, Scratch)</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.538</td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.524</td>
+<td style="text-align: right;">95.7%</td>
+<td style="text-align: right;">0.000%</td>
+<td style="text-align: right;">0.047L</td>
+<td style="text-align: right;">8.7</td>
+</tr>
+<tr>
+<td><strong>MorphNet-v3 (Atlas+Replay, N=25)</strong></td>
+<td style="text-align: right;"><strong>25</strong></td>
+<td style="text-align: right;"><strong>0.684</strong></td>
+<td style="text-align: right;"><strong>0.842</strong></td>
+<td style="text-align: right;"><strong>0.665</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.023L</strong></td>
+<td style="text-align: right;">27.9</td>
+</tr>
+<tr>
+<td>Supervised ROI U-Net (1.2M + Domain Aug)</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.627</td>
+<td style="text-align: right;">0.814</td>
+<td style="text-align: right;">0.603</td>
+<td style="text-align: right;">98.4%</td>
+<td style="text-align: right;">0.000%</td>
+<td style="text-align: right;">0.029L</td>
+<td style="text-align: right;">13.3</td>
+</tr>
+<tr>
+<td>Supervised ROI U-Net (~200K, Scratch)</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.638</td>
+<td style="text-align: right;">0.790</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">96.3%</td>
+<td style="text-align: right;">0.000%</td>
+<td style="text-align: right;">0.030L</td>
+<td style="text-align: right;">8.1</td>
+</tr>
+<tr>
+<td><strong>MorphNet-v3 (Atlas+Replay, N=200)</strong></td>
+<td style="text-align: right;"><strong>200</strong></td>
+<td style="text-align: right;"><strong>0.687</strong></td>
+<td style="text-align: right;"><strong>0.851</strong></td>
+<td style="text-align: right;"><strong>0.662</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>0.000%</strong></td>
+<td style="text-align: right;"><strong>0.019L</strong></td>
+<td style="text-align: right;">20.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Zero-shot &amp; OOD advantage</strong>: With zero manual labels, <code>MorphAtlas Hybrid Bayesian</code> (<code>0.674</code> Sem-5 / <code>0.821</code> Coarse-3 / <code>0.030L</code> pose p50 / <code>100.0%</code> polarity / <code>0.000%</code> folding / <strong><code>0.860</code></strong> Active-QC AUROC), SyN-distilled <code>MorphNet-v3</code> (<code>0.664</code>), and even standalone zero-shot ONNX <code>MorphNet-v3</code> (<code>0.642</code> at <code>11.1 ms/inst</code>, ~90 FPS CPU) all outperform standard supervised U-Nets trained on 200 labeled instances (<code>0.621–0.638</code>, Hybrid Wilcoxon Holm $p \le 7.14 \times 10^{-5}$). Across unseen shifts, zero-shot <code>MorphAtlas Hybrid Bayesian</code> leads overall (<code>0.669</code> OOD Macro Sem-5) and reaches <code>0.381</code> on <code>Rearing Oblique</code> (<code>2.6×</code> higher than <code>Sup 1.2M</code> at <code>0.145</code>).</li>
+<li><strong>Monotonic label efficiency &amp; zero catastrophic forgetting</strong>: Proportional 3D-atlas replay + weight-anchor regularization climbs monotonically from $N=0$ to $N=200$ (<code>0.642 → 0.676 → 0.668 → 0.684 → 0.685 → 0.687</code>, <code>0.019L</code> pose p50) while staying strictly above scratch supervised U-Nets at every budget with <code>0.000%</code> Jacobian folding.</li>
+<li><strong>In-domain validation leadership</strong>: On the held-out same-camera/same-lighting validation split (<code>dataset_v3_bodyparts/val</code>, 96 instances, $N=200$), <code>MorphNet-v3 (Atlas+Replay, N=200)</code> ranks #1 overall at <strong><code>0.777</code></strong> Sem-5 (<code>100.0%</code> polarity, #1 on <code>head</code> <code>0.697</code>, <code>ear</code> <code>0.562</code>, and <code>torso</code> <code>0.970</code>) ahead of all three scratch supervised U-Nets (<code>0.749–0.775</code>), while both zero-shot models achieve <code>100.0%</code> single-frame polarity.</li>
 </ul>
 
 

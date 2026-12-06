@@ -1,0 +1,4609 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/tutorials/mouse_body_part_registration_tutorial/">
+      
+      
+        <link rel="prev" href="../../body_part_segmentation/">
+      
+      
+        <link rel="next" href="../mouse_body_part_segmentation_tutorial/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet) - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#step-by-step-tutorial-3d-mouse-body-part-registration-ants-syn-compact-mousepartmorphnet" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-Mouse 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keypoint_moseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keypoint_moseq_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio Tutorial (GUI & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-3-stage-registration-pipeline-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the 3-Stage Registration Pipeline Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-your-method-granularity-and-camera-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose Your Method, Granularity, and Camera View
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose Your Method, Granularity, and Camera View">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registration-methods-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registration Methods (--method)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anatomical-granularities-granularity-camera-views-camera-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomical Granularities (--granularity) &amp; Camera Views (--camera-view)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-optional-10-second-offline-demo-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Optional 10-Second Offline Demo Clip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Optional 10-Second Offline Demo Clip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-a-self-contained-demo-video-cutie-masks-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate a Self-Contained Demo Video &amp; Cutie Masks (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-open-3d-mouse-body-part-studio-run-single-frame-diagnostics-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Open 3D Mouse Body-Part Studio &amp; Run Single-Frame Diagnostics (GUI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Open 3D Mouse Body-Part Studio &amp; Run Single-Frame Diagnostics (GUI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-4-panel-registration-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the 4-Panel Registration Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-propagate-across-an-entire-tracked-video-gui-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Propagate Across an Entire Tracked Video (GUI &amp; CLI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Propagate Across an Entire Tracked Video (GUI &amp; CLI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-studio-tab-2-recommended-for-interactive-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Studio Tab 2 (Recommended for Interactive QC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-top-toolbar-quick-run-predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Top Toolbar Quick Run (Predict)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-headless-cli-annolid-run-register-mouse-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — Headless CLI (annolid-run register-mouse-parts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-design-train-distill-a-compact-mousepartmorphnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Design, Train &amp; Distill a Compact MousePartMorphNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Design, Train &amp; Distill a Compact MousePartMorphNet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#architecture-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-in-studio-tab-3-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training in Studio Tab 3 (GUI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-running-via-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training &amp; Running via CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-python-scripting-pure-onnx-runtime-few-shot-fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Python Scripting, Pure ONNX Runtime &amp; Few-Shot Fine-Tuning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Python Scripting, Pure ONNX Runtime &amp; Few-Shot Fine-Tuning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-frame-registration-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-Frame Registration &amp; Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pure-onnx-runtime-inference-zero-pytorch-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pure ONNX Runtime Inference (Zero PyTorch Import)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#few-shot-fine-tuning-with-synthetic-3d-atlas-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Few-Shot Fine-Tuning with Synthetic 3D Atlas Replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse_body_part_segmentation_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Body-Part Segmentation, Pose & Ethograms Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-3-stage-registration-pipeline-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the 3-Stage Registration Pipeline Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-your-method-granularity-and-camera-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose Your Method, Granularity, and Camera View
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose Your Method, Granularity, and Camera View">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registration-methods-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registration Methods (--method)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anatomical-granularities-granularity-camera-views-camera-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomical Granularities (--granularity) &amp; Camera Views (--camera-view)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-optional-10-second-offline-demo-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Optional 10-Second Offline Demo Clip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Optional 10-Second Offline Demo Clip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-a-self-contained-demo-video-cutie-masks-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate a Self-Contained Demo Video &amp; Cutie Masks (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-open-3d-mouse-body-part-studio-run-single-frame-diagnostics-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Open 3D Mouse Body-Part Studio &amp; Run Single-Frame Diagnostics (GUI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Open 3D Mouse Body-Part Studio &amp; Run Single-Frame Diagnostics (GUI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-4-panel-registration-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the 4-Panel Registration Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-propagate-across-an-entire-tracked-video-gui-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Propagate Across an Entire Tracked Video (GUI &amp; CLI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Propagate Across an Entire Tracked Video (GUI &amp; CLI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-studio-tab-2-recommended-for-interactive-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Studio Tab 2 (Recommended for Interactive QC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-top-toolbar-quick-run-predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Top Toolbar Quick Run (Predict)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-headless-cli-annolid-run-register-mouse-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — Headless CLI (annolid-run register-mouse-parts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-design-train-distill-a-compact-mousepartmorphnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Design, Train &amp; Distill a Compact MousePartMorphNet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Design, Train &amp; Distill a Compact MousePartMorphNet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#architecture-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-in-studio-tab-3-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training in Studio Tab 3 (GUI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training-running-via-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training &amp; Running via CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-python-scripting-pure-onnx-runtime-few-shot-fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Python Scripting, Pure ONNX Runtime &amp; Few-Shot Fine-Tuning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Python Scripting, Pure ONNX Runtime &amp; Few-Shot Fine-Tuning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-frame-registration-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-Frame Registration &amp; Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pure-onnx-runtime-inference-zero-pytorch-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pure ONNX Runtime Inference (Zero PyTorch Import)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#few-shot-fine-tuning-with-synthetic-3d-atlas-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Few-Shot Fine-Tuning with Synthetic 3D Atlas Replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/tutorials/mouse_body_part_registration_tutorial.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/tutorials/mouse_body_part_registration_tutorial.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="step-by-step-tutorial-3d-mouse-body-part-registration-ants-syn-compact-mousepartmorphnet">Step-by-Step Tutorial: 3D Mouse Body-Part Registration (ANTs SyN) &amp; Compact <code>MousePartMorphNet</code><a class="headerlink" href="#step-by-step-tutorial-3d-mouse-body-part-registration-ants-syn-compact-mousepartmorphnet" title="Permanent link">&para;</a></h1>
+<p>This tutorial walks step by step through Annolid's <strong>mouse instance mask body-part registration</strong> workflows—turning already-tracked whole-mouse masks (from Cutie, SAM2/SAM3, YOLO, or manual polygons) into anatomically registered body-part polygons (<code>head</code>, <code>snout</code>, <code>ear</code>, <code>torso</code>, <code>limbs</code>, <code>tail</code>, or fine 11-part anatomy) and optional 2D anatomical keypoints.</p>
+<p>You will learn how to run all three registration engines across the <strong>3D Mouse Body-Part Studio (GUI)</strong>, the <strong><code>annolid-run</code> CLI</strong>, and the <strong>Python API</strong>:</p>
+<ol>
+<li><strong>Zero-shot 3D Mouse Atlas ANTs SyN (<code>atlas_3d_syn</code>)</strong> — pure NumPy + OpenCV rigid → articulated 3D pose → multi-resolution Symmetric Diffeomorphic (<code>SyN-2D</code>) registration with Jacobian folding checks and <strong>zero PyTorch or manual part seeds required</strong>.</li>
+<li><strong>Compact Trainable <code>MousePartMorphNet</code> (<code>morph_net</code>)</strong> — lightweight depthwise-separable U-Net (<code>~105K–403K</code> params, <code>&lt; 750 KB</code> FP16) combining VoxelMorph-style differentiable Stationary Velocity Field (<code>SVF</code>) atlas warping with dense segmentation, optional self-supervised ANTs SyN distillation on your video's real Cutie masks, and <strong>zero-PyTorch ONNX Runtime</strong> deployment.</li>
+<li><strong>Hybrid (<code>atlas_hybrid</code>)</strong> — fast neural initialization from <code>MousePartMorphNet</code> followed by diffeomorphic ANTs SyN refinement.</li>
+</ol>
+<div class="ann-metrics-strip">
+  <div class="ann-stat">
+    <strong>Zero-Shot ANTs SyN</strong>
+    <span>Pure NumPy + OpenCV · 4 views · 4 schemas</span>
+  </div>
+  <div class="ann-stat">
+    <strong>0.950 Dice · 0.00% Folds</strong>
+    <span>Rigid (0.864) → SyN (0.950) with det(J) QC</span>
+  </div>
+  <div class="ann-stat">
+    <strong>105K–403K MorphNet</strong>
+    <span>VoxelMorph SVF + Seg · FP16 .pt &amp; .onnx</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Bidirectional Anchor</strong>
+    <span>Automatic polarity consensus across huddles</span>
+  </div>
+</div>
+
+<p>For the broader body-part segmentation architecture, <code>seeded</code> / <code>keypoint_guided</code> / <code>unsupervised</code> modes, <code>Cutie (SAM3 Body Parts)</code> weights, and downstream ethograms, pair this guide with:</p>
+<ul>
+<li><a href="../mouse_body_part_segmentation_tutorial/">Mouse Instance Body-Part Segmentation, Part-to-Pose &amp; Ethograms Tutorial</a></li>
+<li><a href="../../body_part_segmentation/">Instance Body Part Segmentation Reference</a></li>
+</ul>
+<hr />
+<h2 id="how-the-3-stage-registration-pipeline-works">How the 3-Stage Registration Pipeline Works<a class="headerlink" href="#how-the-3-stage-registration-pipeline-works" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A["Tracked Mouse Mask\n(Cutie / SAM / YOLO / Polygon)"] --&gt; B["Stage 1: Rigid + Articulated 3D Pose\n(Mouse3DAtlas: yaw, elev, spine, head, tail)"]
+    B --&gt; C["Stage 2: Multi-Res ANTs SyN-2D\n(Symmetric LNCC + Active Demons on Mask/SDF/RGB)"]
+    C --&gt; D["Stage 3: Diffeomorphic Pullback\n(Part Probs + 2D Keypoints + det(J) QC)"]
+    D --&gt; E["Disjoint Body-Part Polygons\n(AnnotationStore / JSON / CSV / Ethogram)"]
+    D -. "Optional SyN Distillation" .-&gt; F["Compact MousePartMorphNet\n(SVF Warp + Dense Seg -&gt; .pt / .onnx)"]
+    F -. "Fast Inference / Hybrid" .-&gt; E</code></pre>
+<p>Every animal instance is cropped around its own padded bounding box and hard-masked to its parent silhouette, guaranteeing <strong>zero cross-animal bleed</strong> and <strong>disjoint sibling body parts</strong> even during tight social contact.</p>
+<hr />
+<h2 id="choose-your-method-granularity-and-camera-view">Choose Your Method, Granularity, and Camera View<a class="headerlink" href="#choose-your-method-granularity-and-camera-view" title="Permanent link">&para;</a></h2>
+<h3 id="registration-methods-method">Registration Methods (<code>--method</code>)<a class="headerlink" href="#registration-methods-method" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Requirements</th>
+<th>Runtime &amp; Footprint</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>atlas_3d_syn</code></strong> <em>(default)</em></td>
+<td>Pure NumPy + OpenCV (works in lean <code>annolid[gui]</code>)</td>
+<td>~80–180 ms/instance on CPU; zero weights needed</td>
+<td>Immediate zero-shot estimation on any tracked mouse video, interactive QC, and generating pseudo-labels for distillation.</td>
+</tr>
+<tr>
+<td><strong><code>morph_net</code></strong></td>
+<td>Trained <code>.pt</code> (PyTorch) or <code>.onnx</code> (ONNX Runtime, <strong>zero PyTorch</strong>)</td>
+<td>~5–10 ms/instance; ~280–750 KB FP16</td>
+<td>High-throughput long videos, real-time CPU passes, or lab-adapted assays after synthetic + Cutie-mask distillation.</td>
+</tr>
+<tr>
+<td><strong><code>atlas_hybrid</code></strong></td>
+<td><code>MousePartMorphNet</code> checkpoint (<code>.pt</code>/<code>.onnx</code>) + OpenCV</td>
+<td>~40–90 ms/instance</td>
+<td>Combining fast neural appearance/posture recognition with strict diffeomorphic silhouette alignment.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anatomical-granularities-granularity-camera-views-camera-view">Anatomical Granularities (<code>--granularity</code>) &amp; Camera Views (<code>--camera-view</code>)<a class="headerlink" href="#anatomical-granularities-granularity-camera-views-camera-view" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Granularity</th>
+<th>Predicted Part Labels</th>
+<th>Typical Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coarse</code></td>
+<td><code>head</code>, <code>torso</code>, <code>tail</code></td>
+<td>Fast axial orientation, head-body deflection, and basic social-contact ethograms.</td>
+</tr>
+<tr>
+<td><code>coarse_limbs</code></td>
+<td><code>head</code>, <code>torso</code>, <code>limbs</code>, <code>tail</code></td>
+<td>Oblique/side/bottom assays where limb area aids rearing or gait detection.</td>
+</tr>
+<tr>
+<td><code>semantic</code> <em>(default)</em></td>
+<td><code>head</code>, <code>snout</code>, <code>ear</code>, <code>torso</code>, <code>tail</code></td>
+<td>Chirality-free murine anatomy matching <code>annolid.data.body_part_dataset</code> and 7-keypoint CalMS21 pose decoding.</td>
+</tr>
+<tr>
+<td><code>fine</code></td>
+<td><code>head</code>, <code>snout</code>, <code>left_ear</code>, <code>right_ear</code>, <code>neck</code>, <code>torso</code>, <code>left_forelimb</code>, <code>right_forelimb</code>, <code>left_hindlimb</code>, <code>right_hindlimb</code>, <code>tail</code></td>
+<td>Full 11-part 3D mouse decomposition mirroring Annolid's <code>two_mice_model.js</code> digital twin.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Camera View</th>
+<th>Elevation</th>
+<th>When to Select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto</code> <em>(default)</em></td>
+<td>Searches top / oblique / side hypotheses</td>
+<td>Mixed or unknown camera elevation.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td><code>90°</code> (dorsal)</td>
+<td>Standard overhead open-field and home-cage rigs (fastest and sharpest prior).</td>
+</tr>
+<tr>
+<td><code>oblique</code></td>
+<td><code>45°</code></td>
+<td>Angled home-cage or behavioral box cameras.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td><code>0°</code> (lateral)</td>
+<td>Side-view gait, rearing, or cylinder tests.</td>
+</tr>
+<tr>
+<td><code>bottom</code></td>
+<td><code>-90°</code> (ventral)</td>
+<td>Transparent-floor / glass-bottom gait rigs.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Four anatomical mouse body-part granularities registered by ANTs SyN on a curved mouse alongside four 3D camera viewpoint projections with projected 2D keypoints" src="../../imgs/mouse_body_parts/04_multiview_granularity_showcase.png" />
+<em>Figure 1: Top row — zero-shot ANTs SyN registration across all four anatomical schemas (<code>coarse</code>, <code>coarse_limbs</code>, <code>semantic</code>, <code>fine</code>) on a curved top-down mouse mask (<code>Dice 0.94</code>). Bottom row — <code>Mouse3DAtlas</code> multi-view projections (<code>top</code>, <code>oblique</code>, <code>side</code>, <code>bottom</code>) with their 10 projected 3D→2D landmarks (<code>nose</code>, <code>left_ear</code>, <code>right_ear</code>, <code>neck</code>, <code>spine_mid</code>, <code>left_hip</code>, <code>right_hip</code>, <code>tail_base</code>, <code>tail_mid</code>, <code>tail_tip</code>).</em></p>
+<hr />
+<h2 id="prerequisites-optional-10-second-offline-demo-clip">Prerequisites &amp; Optional 10-Second Offline Demo Clip<a class="headerlink" href="#prerequisites-optional-10-second-offline-demo-clip" title="Permanent link">&para;</a></h2>
+<h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>For <code>atlas_3d_syn</code> (GUI Studio &amp; CLI):</strong> Standard lean <code>annolid[gui]</code> (OpenCV + NumPy). No PyTorch or GPU required.</li>
+<li><strong>For <code>MousePartMorphNet</code> training / <code>.pt</code> inference:</strong> PyTorch (<code>cpu</code>, Apple Silicon <code>mps</code>, or <code>cuda</code>).</li>
+<li><strong>For lightweight <code>.onnx</code> inference without PyTorch:</strong> <code>onnxruntime</code> (plus <code>onnx</code> at export time).</li>
+<li><strong>Input data:</strong> A mouse video (<code>.mp4</code>/<code>.avi</code>) with whole-mouse polygons already tracked into <code>&lt;video_stem&gt;/</code> (per-frame LabelMe <code>.json</code> files and/or <code>&lt;video_stem&gt;_annotations.ndjson</code> from Cutie, SAM3, YOLO, or manual labeling).</li>
+</ul>
+<h3 id="generate-a-self-contained-demo-video-cutie-masks-optional">Generate a Self-Contained Demo Video &amp; Cutie Masks (Optional)<a class="headerlink" href="#generate-a-self-contained-demo-video-cutie-masks-optional" title="Permanent link">&para;</a></h3>
+<p>If you want to practice every GUI and CLI step immediately without a lab recording, run this snippet from your activated <code>.venv</code>. It creates <code>./mouse_reg_demo/social_mice_demo.mp4</code> and a tracked <code>AnnotationStore</code> containing 10 frames of two interacting mice (<code>resident</code> and <code>intruder</code>) whose masks match Cutie's exact on-disk contract:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.segmentation.mouse_3d_atlas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mouse3DAtlas</span><span class="p">,</span> <span class="n">Mouse3DPose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.utils.annotation_store</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnnotationStore</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"mouse_reg_demo"</span><span class="p">)</span>
+<span class="n">video_path</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"social_mice_demo.mp4"</span>
+<span class="n">ann_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"social_mice_demo"</span>
+<span class="n">ann_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">420</span>
+<span class="n">atlas</span> <span class="o">=</span> <span class="n">Mouse3DAtlas</span><span class="p">()</span>
+<span class="n">writer</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">VideoWriter</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">video_path</span><span class="p">),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">VideoWriter_fourcc</span><span class="p">(</span><span class="o">*</span><span class="s2">"mp4v"</span><span class="p">),</span> <span class="mf">15.0</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">H</span><span class="p">))</span>
+<span class="n">store</span> <span class="o">=</span> <span class="n">AnnotationStore</span><span class="p">(</span><span class="n">ann_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ann_dir</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_annotations.ndjson"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">fidx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">fidx</span> <span class="o">/</span> <span class="mf">9.0</span>
+    <span class="n">rgb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">H</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">218</span><span class="p">,</span> <span class="mi">206</span><span class="p">,</span> <span class="mi">186</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">shapes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"resident"</span><span class="p">,</span> <span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">52</span><span class="p">),</span> <span class="n">Mouse3DPose</span><span class="p">(</span>
+            <span class="n">yaw_deg</span><span class="o">=</span><span class="mf">22.0</span> <span class="o">+</span> <span class="mf">18.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="n">elevation_deg</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span>
+            <span class="n">spine_bend</span><span class="o">=</span><span class="mf">0.45</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="n">head_yaw</span><span class="o">=</span><span class="mf">0.22</span><span class="p">,</span>
+            <span class="n">tail_curl</span><span class="o">=-</span><span class="mf">0.65</span><span class="p">,</span> <span class="n">tail_length_ratio</span><span class="o">=</span><span class="mf">0.92</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.68</span><span class="p">,</span>
+            <span class="n">tx</span><span class="o">=-</span><span class="mf">0.36</span> <span class="o">+</span> <span class="mf">0.14</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">ty</span><span class="o">=-</span><span class="mf">0.06</span><span class="p">,</span>
+        <span class="p">)),</span>
+        <span class="p">(</span><span class="s2">"intruder"</span><span class="p">,</span> <span class="p">(</span><span class="mi">232</span><span class="p">,</span> <span class="mi">226</span><span class="p">,</span> <span class="mi">218</span><span class="p">),</span> <span class="n">Mouse3DPose</span><span class="p">(</span>
+            <span class="n">yaw_deg</span><span class="o">=-</span><span class="mf">155.0</span> <span class="o">-</span> <span class="mf">14.0</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">elevation_deg</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span>
+            <span class="n">spine_bend</span><span class="o">=-</span><span class="mf">0.38</span><span class="p">,</span> <span class="n">head_yaw</span><span class="o">=-</span><span class="mf">0.18</span><span class="p">,</span>
+            <span class="n">tail_curl</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span> <span class="n">tail_length_ratio</span><span class="o">=</span><span class="mf">0.88</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.64</span><span class="p">,</span>
+            <span class="n">tx</span><span class="o">=</span><span class="mf">0.34</span> <span class="o">-</span> <span class="mf">0.16</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">ty</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span>
+        <span class="p">)),</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">coat_rgb</span><span class="p">,</span> <span class="n">pose</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">:</span>
+        <span class="n">rendered</span> <span class="o">=</span> <span class="n">atlas</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">pose</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">W</span><span class="p">),</span> <span class="n">granularity</span><span class="o">=</span><span class="s2">"semantic"</span><span class="p">)</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">rendered</span><span class="o">.</span><span class="n">binary_mask</span>
+        <span class="n">shade</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mf">0.55</span> <span class="o">+</span> <span class="mf">0.65</span> <span class="o">*</span> <span class="n">rendered</span><span class="o">.</span><span class="n">shading_map</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">1.20</span><span class="p">)</span>
+        <span class="n">coat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coat_rgb</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">*</span> <span class="n">shade</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">rgb</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">coat</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+        <span class="n">pink</span> <span class="o">=</span> <span class="p">(</span><span class="n">rendered</span><span class="o">.</span><span class="n">fine_part_map</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">rendered</span><span class="o">.</span><span class="n">fine_part_map</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">rendered</span><span class="o">.</span><span class="n">fine_part_map</span> <span class="o">==</span> <span class="mi">4</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">rendered</span><span class="o">.</span><span class="n">fine_part_map</span> <span class="o">==</span> <span class="mi">11</span><span class="p">)</span>
+        <span class="n">rgb</span><span class="p">[</span><span class="n">pink</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">176</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">136</span><span class="p">)</span>
+        <span class="n">cnts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">findContours</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">RETR_EXTERNAL</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CHAIN_APPROX_SIMPLE</span><span class="p">)</span>
+        <span class="n">poly</span> <span class="o">=</span> <span class="p">[[</span><span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">max</span><span class="p">(</span><span class="n">cnts</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">cv2</span><span class="o">.</span><span class="n">contourArea</span><span class="p">)]</span>
+        <span class="n">shapes</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span> <span class="s2">"points"</span><span class="p">:</span> <span class="n">poly</span><span class="p">,</span> <span class="s2">"group_id"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"shape_type"</span><span class="p">:</span> <span class="s2">"polygon"</span><span class="p">,</span> <span class="s2">"flags"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"visible"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"CutieMask"</span><span class="p">,</span>
+        <span class="p">})</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="n">rgb</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_RGB2BGR</span><span class="p">))</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">put_frame</span><span class="p">(</span><span class="n">fidx</span><span class="p">,</span> <span class="p">{</span>
+        <span class="s2">"frame"</span><span class="p">:</span> <span class="n">fidx</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"5.1.0"</span><span class="p">,</span> <span class="s2">"flags"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"imagePath"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ann_dir</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">fidx</span><span class="si">:</span><span class="s2">09d</span><span class="si">}</span><span class="s2">.png"</span><span class="p">,</span> <span class="s2">"imageData"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"imageHeight"</span><span class="p">:</span> <span class="n">H</span><span class="p">,</span> <span class="s2">"imageWidth"</span><span class="p">:</span> <span class="n">W</span><span class="p">,</span> <span class="s2">"shapes"</span><span class="p">:</span> <span class="n">shapes</span><span class="p">,</span>
+    <span class="p">})</span>
+
+<span class="n">writer</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Created demo clip: </span><span class="si">{</span><span class="n">video_path</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">store</span><span class="o">.</span><span class="n">store_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="step-1-open-3d-mouse-body-part-studio-run-single-frame-diagnostics-gui">Step 1: Open 3D Mouse Body-Part Studio &amp; Run Single-Frame Diagnostics (GUI)<a class="headerlink" href="#step-1-open-3d-mouse-body-part-studio-run-single-frame-diagnostics-gui" title="Permanent link">&para;</a></h2>
+<p>Launch Annolid (<code>annolid</code>), open your tracked video (<strong>File → Open Video</strong>), and navigate to any frame that contains tracked mouse polygons (or <code>mask</code> / <code>rectangle</code> shapes).</p>
+<p>Open <strong>3D Mouse Body-Part Studio</strong> from any of three entry points:</p>
+<ul>
+<li><strong>AI &amp; Models → 3D Mouse Body-Part Studio (ANTs SyN / MorphNet)…</strong></li>
+<li><strong>Analysis → 3D Mouse Body-Part Studio (ANTs SyN / MorphNet)…</strong></li>
+<li><strong>Right-click any tracked mouse polygon on the canvas → Estimate Mouse Body Parts (3D Atlas / MorphNet)…</strong> <em>(automatically selects that instance and launches a live preview).</em></li>
+</ul>
+<p>On <strong>Tab 1: 1. Register &amp; Preview (Current Frame)</strong>:</p>
+<ol>
+<li><strong>Select Target Instance(s):</strong> Keep <code>All instances on current frame</code> (or choose one specific mouse, such as <code>resident</code>). Click <strong>Refresh</strong> after scrubbing to a different frame on the main canvas.</li>
+<li><strong>Choose Method &amp; Anatomy:</strong></li>
+<li><strong>Method:</strong> <code>3D Mouse Atlas (ANTs SyN — zero-shot)</code></li>
+<li><strong>Camera View:</strong> <code>Top-Down (Dorsal)</code> (or <code>Auto (Top / Oblique / Side)</code> if unsure)</li>
+<li><strong>Body-Part Schema:</strong> <code>Semantic 5-part (head, snout, ear, torso, tail)</code></li>
+<li><strong>Tail Handling:</strong> <code>Auto-detect tail in mask</code> (switch to <code>Body only (exclude tail)</code> if your tracker regularly drops the tail)</li>
+<li><strong>Head/Tail Polarity:</strong> <code>Auto</code></li>
+<li><strong>Configure ANTs SyN &amp; Output Options:</strong></li>
+<li><strong>Registration Grid:</strong> <code>96 px (Balanced)</code> (<code>64 px</code> for rapid checks, <code>128 px</code> for fine ears/limbs)</li>
+<li><strong>SyN Iterations:</strong> <code>Coarse: 18</code>, <code>Fine: 12</code>, <strong>Fluid Smoothness σ:</strong> <code>2.60</code></li>
+<li>Keep <strong>Edge-preserving Guided Filter + Potts refinement</strong> checked for crisp boundaries inside the Cutie mask.</li>
+<li>Optionally check <strong>Also emit estimated 2D anatomical mouse keypoints</strong> to project the 10 atlas landmarks (<code>nose</code>, <code>left_ear</code>, <code>right_ear</code>, <code>neck</code>, <code>spine_mid</code>, <code>left_hip</code>, <code>right_hip</code>, <code>tail_base</code>, <code>tail_mid</code>, <code>tail_tip</code>) onto the frame.</li>
+<li>Optionally check <strong>Qualify labels as <code>&lt;instance&gt;:&lt;part&gt;</code></strong> if you prefer explicit qualified polygon labels (<code>resident:head</code>) over bare part names (<code>head</code> + <code>parent_instance="resident"</code> metadata).</li>
+<li>Click <strong>Run Registration Preview on Frame</strong>.</li>
+</ol>
+<p><img alt="3D Mouse Body-Part Studio Tab 1 showing ANTs 3D Atlas SyN registration on resident and intruder mice with four diagnostic panels: body-part overlay with keypoints, rigid versus SyN warped 3D atlas, diffeomorphic warp grid with Jacobian heatmap, and quantitative QC metrics" src="../../imgs/mouse_body_parts/01_studio_tab1_ants_syn_preview.png" />
+<em>Figure 2: Tab 1 (<strong>Register &amp; Preview</strong>) after zero-shot ANTs 3D Atlas SyN registration across two mice (<code>11</code> body-part polygons, mean Dice <code>0.957</code>, <code>352.5 ms</code> total on CPU). Inspecting <code>resident</code> confirms Rigid <code>0.864</code> → SyN <code>0.950</code> Dice, <code>0.00%</code> folded pixels (<code>min_jacobian = 0.549</code>), and high-confidence tail polarity (<code>0.362 [OK]</code>).</em></p>
+<h3 id="reading-the-4-panel-registration-diagnostics">Reading the 4-Panel Registration Diagnostics<a class="headerlink" href="#reading-the-4-panel-registration-diagnostics" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>What to Inspect</th>
+<th>Healthy Range / Warning Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Cutie Mask → Estimated Body Parts</strong></td>
+<td>Color-coded part overlay strictly clipped to the parent mask, plus diamond markers when keypoints are enabled.</td>
+<td>Snout (magenta) sits at the anterior tip, ears (amber) flank the skull, and tail (coral) tracks the thin caudal extension.</td>
+</tr>
+<tr>
+<td><strong>2. 3D Mouse Atlas (Rigid Fit | SyN Warped)</strong></td>
+<td>Left: Stage 1 rigid+articulated 3D template fit. Right: Stage 2 diffeomorphically warped atlas inside the target mask.</td>
+<td>Warped silhouette should snugly match curled backs, tucked postures, and curved tails.</td>
+</tr>
+<tr>
+<td><strong>3. ANTs SyN Warp Grid &amp; Jacobian <code>det(J)</code></strong></td>
+<td>Regular lattice deformed by the SyN pullback field, shaded by local Jacobian determinant (<code>det(J) &gt; 0</code> preserves topology).</td>
+<td>Smooth grid lines without self-crossings; <code>folded=0.00%</code> (<code>min_jacobian &gt; 0.25</code>). If folds appear, increase <strong>Fluid Smoothness σ</strong> (e.g., <code>2.6 → 3.4</code>).</td>
+</tr>
+<tr>
+<td><strong>4. Registration QC Metrics &amp; Fitted 3D Pose</strong></td>
+<td>Before/after <code>Mask Dice</code>, <code>SDF NCC</code>, <code>Jacobian det(J)</code>, displacement, runtime, <code>Polarity Margin / Cue</code>, fitted 3D angles (<code>yaw</code>, <code>elev</code>, <code>spine_bend</code>, <code>head_yaw</code>, <code>tail_curl</code>), and per-part areas.</td>
+<td>If polarity reads <code>[AMBIGUOUS — check Flip 180°]</code> (for example on a perfectly symmetric tailless huddled blob), click <strong>Flip 180° &amp; Re-run</strong>.</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>When the preview looks right, click <strong>Apply Body Parts to Canvas</strong> to write the predicted body-part polygons (and optional keypoints) onto the current frame in an <strong>Undo-safe</strong> (<code>Ctrl+Z</code>) edit.</li>
+</ol>
+<hr />
+<h2 id="step-2-propagate-across-an-entire-tracked-video-gui-cli">Step 2: Propagate Across an Entire Tracked Video (GUI &amp; CLI)<a class="headerlink" href="#step-2-propagate-across-an-entire-tracked-video-gui-cli" title="Permanent link">&para;</a></h2>
+<p>Once you confirm your settings on one or two representative frames, propagate across the entire video. Annolid supports <strong>three equivalent ways</strong> to run batch registration:</p>
+<h3 id="option-a-studio-tab-2-recommended-for-interactive-qc">Option A — Studio Tab 2 (Recommended for Interactive QC)<a class="headerlink" href="#option-a-studio-tab-2-recommended-for-interactive-qc" title="Permanent link">&para;</a></h3>
+<p>Switch to <strong>Tab 2: 2. Batch Video (Cutie Masks)</strong>:</p>
+<ol>
+<li>Confirm <strong>Source Video</strong> and <strong>Tracked Results Folder</strong> (auto-filled from the open session; works seamlessly with per-frame LabelMe <code>.json</code> files, <code>AnnotationStore</code> <code>*_annotations.ndjson</code>, or both).</li>
+<li>Set <strong>Frame Range</strong> (<code>Start</code>, <code>End</code>, <code>Step</code> — test on a 50-frame slice first for long recordings).</li>
+<li>Select your output contracts (Tab 2 automatically reuses your Tab 1 method, camera view, granularity, SyN parameters, and keypoint/label toggles):</li>
+<li><strong>Write per-frame LabelMe <code>.json</code> files alongside AnnotationStore</strong> <em>(optional — by default Annolid writes compactly to <code>*_annotations.ndjson</code> so long videos stay fast).</em></li>
+<li><strong>Export hierarchical <code>*_tracking.csv</code> (<code>&lt;instance&gt;:&lt;part&gt;</code>)</strong> <em>(checked by default — adds child part rows such as <code>resident:head</code> without colliding with whole-animal <code>resident</code> rows).</em></li>
+<li><strong>Export body-part posture &amp; social-contact ethogram CSV/JSON</strong> <em>(computes <code>locomotion</code> / <code>stationary_crouch</code> / <code>curled_grooming</code> / <code>rearing</code> postures plus directed <code>nose_to_nose</code>, <code>anogenital_sniff</code>, and <code>side_by_side_huddle</code> bouts).</em></li>
+<li>Click <strong>Run Batch Registration Across Video</strong>.</li>
+<li>After completion, review the log summary (<code>mean_dice</code>, <code>Bidirectional Polarity Anchor Frame</code>, <code>Ambiguous Polarity Frames Flagged</code>, and <code>Top uncertain frames</code>) and click <strong>Jump to Most Uncertain Frame</strong> to inspect any flagged frame directly on the main canvas!</li>
+</ol>
+<p><img alt="3D Mouse Body-Part Studio Tab 2 showing completed batch video registration across 10 frames and 20 mouse observations with tracking CSV, ethogram JSON, and active Jump to Most Uncertain Frame button" src="../../imgs/mouse_body_parts/02_studio_tab2_batch_video.png" />
+<em>Figure 3: Tab 2 (<strong>Batch Video</strong>) after batch ANTs SyN propagation (<code>10 frames</code>, <code>20</code> mouse instances, <code>99</code> body-part polygons, <code>mean_dice = 0.9334</code>), exporting both hierarchical <code>*_tracking.csv</code> and <code>*_body_part_ethogram.json</code>.</em></p>
+<h3 id="option-b-top-toolbar-quick-run-predict">Option B — Top Toolbar Quick Run (<code>Predict</code>)<a class="headerlink" href="#option-b-top-toolbar-quick-run-predict" title="Permanent link">&para;</a></h3>
+<p>For one-click zero-shot registration without opening the studio dialog:</p>
+<ol>
+<li>Select <strong><code>3D Mouse Atlas Body Parts (ANTs SyN)</code></strong> in Annolid's top toolbar <strong>AI Model</strong> selector (also searchable under <strong>More models…</strong>).</li>
+<li>Click <strong>Predict</strong> to register all tracked mouse instances across the active video range.</li>
+</ol>
+<h3 id="option-c-headless-cli-annolid-run-register-mouse-parts">Option C — Headless CLI (<code>annolid-run register-mouse-parts</code>)<a class="headerlink" href="#option-c-headless-cli-annolid-run-register-mouse-parts" title="Permanent link">&para;</a></h3>
+<p>Run reproducible, scriptable batch registration from the terminal:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Zero-shot ANTs 3D Mouse Atlas SyN with semantic 5-part output, keypoints, CSV, and ethogram</span>
+annolid-run<span class="w"> </span>register-mouse-parts<span class="w"> </span>mouse_reg_demo/social_mice_demo.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--annotations<span class="w"> </span>mouse_reg_demo/social_mice_demo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>atlas_3d_syn<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tail-mode<span class="w"> </span>auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--work-size<span class="w"> </span><span class="m">96</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--syn-iters-coarse<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--syn-iters-fine<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--syn-sigma<span class="w"> </span><span class="m">2</span>.6<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--emit-keypoints<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-ethogram<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>mouse_reg_demo/registration_report.json
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Automatic Bidirectional Polarity Anchoring in Batch Mode</p>
+<p>When a recording starts with a huddled or tailless mouse (where frame <code>0</code> alone has weak anterior/posterior cues), <code>InstanceBodyPartVideoProcessor</code> pre-scans tracked trajectories via <code>prescan_atlas_polarity_anchor_and_velocities(...)</code> to locate the strongest unambiguous <strong>polarity anchor frame</strong> (visible thin tail, external keypoints, or brisk forward locomotion) and propagates temporal heading outward <strong>both forward and backward</strong> so early huddled frames inherit accurate head/tail orientation.</p>
+</div>
+<hr />
+<h2 id="step-3-design-train-distill-a-compact-mousepartmorphnet">Step 3: Design, Train &amp; Distill a Compact <code>MousePartMorphNet</code><a class="headerlink" href="#step-3-design-train-distill-a-compact-mousepartmorphnet" title="Permanent link">&para;</a></h2>
+<p>Zero-shot <code>atlas_3d_syn</code> requires no training, but if you process hours of video on CPU—or want a fast model adapted to your specific arena, coat strain, and Cutie mask artifacts—train a compact <strong><code>MousePartMorphNet</code></strong>.</p>
+<h3 id="architecture-presets">Architecture Presets<a class="headerlink" href="#architecture-presets" title="Permanent link">&para;</a></h3>
+<p>Every preset uses a depthwise-separable residual U-Net with Squeeze-and-Excitation, multi-dilation ASPP context, a VoxelMorph-style differentiable <strong>Stationary Velocity Field (SVF)</strong> atlas-warping head (5 scaling-and-squaring steps), and a spatial gate fusing the warped 3D atlas prior with direct dense part logits:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Input Size</th>
+<th>Channels</th>
+<th>Parameters (Semantic 5-part, with ASPP)</th>
+<th>FP16 <code>.pt</code> Size</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>micro</code></strong></td>
+<td><code>64 × 64</code></td>
+<td><code>16, 32, 48, 64</code></td>
+<td><code>104,625</code></td>
+<td>~290 KB</td>
+<td>Fastest real-time CPU videos &amp; automatic on-demand bootstrapping.</td>
+</tr>
+<tr>
+<td><strong><code>balanced</code></strong> <em>(default for training)</em></td>
+<td><code>64 × 64</code></td>
+<td><code>24, 48, 72, 96</code></td>
+<td><code>229,413</code></td>
+<td>~636 KB</td>
+<td>Best accuracy-speed balance for general top-down / multi-view sessions.</td>
+</tr>
+<tr>
+<td><strong><code>high_detail</code></strong></td>
+<td><code>96 × 96</code></td>
+<td><code>32, 64, 96, 128</code></td>
+<td><code>402,521</code></td>
+<td>~1.0 MB</td>
+<td>Sharpest snout, pinnae (ears), and fine 11-part limb segmentation.</td>
+</tr>
+</tbody>
+</table>
+<p>Inputs are canonicalized per instance into either <strong>8 channels</strong> (<code>mask</code>, normalized <code>SDF</code>, local <code>thickness</code>, canonical <code>(x, y)</code> coordinates, and normalized <code>RGB</code>) or <strong>5 geometry-only channels</strong> (<code>--no-rgb</code> / unticking RGB) for strict coat- and lighting-invariance (such as IR night vs. daylight).</p>
+<h3 id="training-in-studio-tab-3-gui">Training in Studio Tab 3 (GUI)<a class="headerlink" href="#training-in-studio-tab-3-gui" title="Permanent link">&para;</a></h3>
+<p>Switch to <strong>Tab 3: 3. Design &amp; Train Small Network</strong>:</p>
+<ol>
+<li>Pick <strong>Architecture Preset</strong> (<code>Balanced</code>), <strong>Target Part Schema</strong> (<code>Semantic 5-part</code>), and <strong>Camera Distribution</strong> (<code>Top-Down (Dorsal)</code> or <code>Auto (Multi-View)</code>).</li>
+<li>Leave <strong>Use Mask + SDF + Appearance RGB (8ch)</strong> checked (during training, 40% RGB dropout automatically keeps the network resilient to unseen coat colors and lighting).</li>
+<li>Configure <strong>3D Atlas Synthetic Data &amp; Cutie-Mask Adaptation</strong>:</li>
+<li><strong>3D Atlas Samples:</strong> <code>Train: 320</code>, <code>Val: 64</code> (or <code>192 / 32</code> for a quick 2-minute CPU pilot).</li>
+<li><strong>Schedule:</strong> <code>Epochs: 18</code>, <code>Batch: 16</code>, <strong>Learning Rate:</strong> <code>0.00250</code> (use <code>Device: Apple MPS</code> or <code>CUDA GPU</code> when available).</li>
+<li><strong>Distill ANTs SyN on current video's Cutie masks:</strong> Check this box (e.g., <code>12–40</code> crops) to harvest real Cutie instance masks from your video, pseudo-label high-Dice crops (<code>Dice &gt;= 0.72</code>) with ANTs SyN, and mix them into training for domain adaptation with zero manual labeling!</li>
+<li><strong>Also export companion <code>.onnx</code> model for lightweight deployment:</strong> Check this box (with a save path set) to export a verified <code>.onnx</code> + <code>.onnx.meta.json</code> pair alongside the <code>.pt</code> checkpoint.</li>
+<li>Click <strong>Train / Optimize Small Network</strong> and monitor the live pure-Qt chart (<code>Train Loss</code>, <code>Val Loss</code>, <code>Val Part Dice</code>, <code>Warp Sil Dice</code>).</li>
+<li>Click <strong>Use Trained Model</strong> to automatically switch Tab 1 to <code>Small Network (MousePartMorphNet — fast)</code> with your new checkpoint loaded!</li>
+</ol>
+<p><img alt="3D Mouse Body-Part Studio Tab 3 showing live converging loss and Dice curves for a balanced 229,413-parameter MousePartMorphNet distilled on 12 Cutie crops and exported to FP16 PyTorch and ONNX" src="../../imgs/mouse_body_parts/03_studio_tab3_train_morphnet.png" />
+<em>Figure 4: Tab 3 (<strong>Design &amp; Train Small Network</strong>) after 16 CPU epochs on 192 synthetic 3D atlas crops + 12 ANTs SyN-distilled Cutie masks (<code>229,413</code> params, <code>636.0 KB</code> FP16 <code>.pt</code> + companion <code>.onnx</code>, best Val Part Dice <code>0.740</code>, Warp Silhouette Dice <code>0.893</code>).</em></p>
+<h3 id="training-running-via-cli">Training &amp; Running via CLI<a class="headerlink" href="#training-running-via-cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Train &amp; distill a balanced MousePartMorphNet + export companion ONNX model</span>
+annolid-run<span class="w"> </span>train-mouse-part-net<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>balanced<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--train-samples<span class="w"> </span><span class="m">320</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--val-samples<span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--epochs<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--adapt-video<span class="w"> </span>mouse_reg_demo/social_mice_demo.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--adapt-annotations<span class="w"> </span>mouse_reg_demo/social_mice_demo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-adapt-crops<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-onnx<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.onnx
+
+<span class="c1"># 2. Run fast pure-ONNX inference (zero PyTorch required at runtime!)</span>
+annolid-run<span class="w"> </span>register-mouse-parts<span class="w"> </span>mouse_reg_demo/social_mice_demo.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>morph_net<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--morph-checkpoint<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-csv
+
+<span class="c1"># 3. Or run Hybrid (MorphNet + diffeomorphic ANTs SyN refinement)</span>
+annolid-run<span class="w"> </span>register-mouse-parts<span class="w"> </span>mouse_reg_demo/social_mice_demo.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>atlas_hybrid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera-view<span class="w"> </span>top<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--granularity<span class="w"> </span>semantic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--morph-checkpoint<span class="w"> </span>~/.annolid/models/mouse_part_morph/mouse_balanced_top.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-csv
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Zero-Friction Auto-Bootstrapping</p>
+<p>If you choose <code>--method morph_net</code> or <code>--method atlas_hybrid</code> <strong>without</strong> passing <code>--morph-checkpoint</code> (and without <code>--no-auto-bootstrap</code>), Annolid automatically trains and caches a compact default <code>micro</code> checkpoint under <code>~/.annolid/models/mouse_part_morph/</code> (configurable via <code>ANNOLID_MORPH_CACHE_DIR</code>) on first use and reuses it instantaneously on subsequent runs.</p>
+</div>
+<hr />
+<h2 id="step-4-python-scripting-pure-onnx-runtime-few-shot-fine-tuning">Step 4: Python Scripting, Pure ONNX Runtime &amp; Few-Shot Fine-Tuning<a class="headerlink" href="#step-4-python-scripting-pure-onnx-runtime-few-shot-fine-tuning" title="Permanent link">&para;</a></h2>
+<h3 id="single-frame-registration-diagnostics">Single-Frame Registration &amp; Diagnostics<a class="headerlink" href="#single-frame-registration-diagnostics" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.segmentation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ANTsMouseAtlasRegistrar</span><span class="p">,</span>
+    <span class="n">ANTsRegistrationConfig</span><span class="p">,</span>
+    <span class="n">Mouse3DAtlas</span><span class="p">,</span>
+    <span class="n">Mouse3DPose</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 1. Create or load a frame RGB image and boolean mouse mask</span>
+<span class="n">atlas</span> <span class="o">=</span> <span class="n">Mouse3DAtlas</span><span class="p">()</span>
+<span class="n">rendered</span> <span class="o">=</span> <span class="n">atlas</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+    <span class="n">Mouse3DPose</span><span class="p">(</span><span class="n">yaw_deg</span><span class="o">=</span><span class="mf">35.0</span><span class="p">,</span> <span class="n">elevation_deg</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span> <span class="n">spine_bend</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">tail_length_ratio</span><span class="o">=</span><span class="mf">0.9</span><span class="p">),</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">160</span><span class="p">),</span>
+    <span class="n">granularity</span><span class="o">=</span><span class="s2">"semantic"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">frame_rgb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">160</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">220</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="n">frame_rgb</span><span class="p">[</span><span class="n">rendered</span><span class="o">.</span><span class="n">binary_mask</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+
+<span class="c1"># 2. Register zero-shot with ANTs 3D Mouse Atlas SyN</span>
+<span class="n">registrar</span> <span class="o">=</span> <span class="n">ANTsMouseAtlasRegistrar</span><span class="p">(</span>
+    <span class="n">ANTsRegistrationConfig</span><span class="p">(</span>
+        <span class="n">camera_view</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+        <span class="n">granularity</span><span class="o">=</span><span class="s2">"semantic"</span><span class="p">,</span>
+        <span class="n">work_size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span>
+        <span class="n">syn_iterations</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">crop</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">registrar</span><span class="o">.</span><span class="n">register_instance</span><span class="p">(</span>
+    <span class="n">frame_rgb</span><span class="p">,</span>
+    <span class="n">rendered</span><span class="o">.</span><span class="n">binary_mask</span><span class="p">,</span>
+    <span class="n">instance_label</span><span class="o">=</span><span class="s2">"mouse_1"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Dice: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">dice_rigid</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">dice_final</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> | "</span>
+    <span class="sa">f</span><span class="s2">"min_J=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">min_jacobian</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> | folded=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">folded_pixel_ratio</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Parts:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">part_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Estimated 2D keypoints (crop work coords):"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">keypoints_work</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+</code></pre></div>
+<h3 id="pure-onnx-runtime-inference-zero-pytorch-import">Pure ONNX Runtime Inference (Zero PyTorch Import)<a class="headerlink" href="#pure-onnx-runtime-inference-zero-pytorch-import" title="Permanent link">&para;</a></h3>
+<p>Exported <code>.onnx</code> models ship with a sidecar <code>&lt;model&gt;.onnx.meta.json</code> and run directly through <code>MousePartMorphNetPredictor.from_checkpoint(...)</code> without importing <code>torch</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.segmentation.mouse_part_network</span><span class="w"> </span><span class="kn">import</span> <span class="n">MousePartMorphNetPredictor</span>
+
+<span class="n">predictor</span> <span class="o">=</span> <span class="n">MousePartMorphNetPredictor</span><span class="o">.</span><span class="n">from_checkpoint</span><span class="p">(</span>
+    <span class="s2">"~/.annolid/models/mouse_part_morph/mouse_balanced_top.onnx"</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">predictor</span><span class="o">.</span><span class="n">backend</span> <span class="o">==</span> <span class="s2">"onnxruntime"</span>
+
+<span class="n">crop</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">predictor</span><span class="o">.</span><span class="n">predict_instance</span><span class="p">(</span>
+    <span class="n">frame_rgb</span><span class="p">,</span>
+    <span class="n">rendered</span><span class="o">.</span><span class="n">binary_mask</span><span class="p">,</span>
+    <span class="n">instance_label</span><span class="o">=</span><span class="s2">"mouse_1"</span><span class="p">,</span>
+    <span class="n">velocity_xy</span><span class="o">=</span><span class="p">(</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>  <span class="c1"># optional locomotion velocity cue for polarity</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ONNX Dice:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">dice_final</span><span class="p">,</span> <span class="s2">"Cue:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">polarity_cue_used</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="few-shot-fine-tuning-with-synthetic-3d-atlas-replay">Few-Shot Fine-Tuning with Synthetic 3D Atlas Replay<a class="headerlink" href="#few-shot-fine-tuning-with-synthetic-3d-atlas-replay" title="Permanent link">&para;</a></h3>
+<p>If you have even <code>5–25</code> manually corrected mouse body-part masks <code>(rgb_crop, inst_mask, part_map)</code> from a specialized rig (e.g., headstage, IR illumination, or unusual camera angle), fine-tune a pretrained <code>MousePartMorphNet</code> while mixing synthetic <code>atlas_replay_samples</code> to preserve out-of-distribution generalization:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.segmentation.mouse_part_network</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">export_morph_net_onnx</span><span class="p">,</span>
+    <span class="n">fine_tune_mouse_part_morph_net</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">model</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">fine_tune_mouse_part_morph_net</span><span class="p">(</span>
+    <span class="n">labeled_samples</span><span class="p">,</span>            <span class="c1"># list of (rgb_crop, inst_mask, uint8 part_map 0..K)</span>
+    <span class="n">val_samples</span><span class="o">=</span><span class="n">val_samples</span><span class="p">,</span>
+    <span class="n">base_checkpoint</span><span class="o">=</span><span class="s2">"~/.annolid/models/mouse_part_morph/mouse_balanced_top.pt"</span><span class="p">,</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">atlas_replay_samples</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>    <span class="c1"># prevents catastrophic forgetting on unseen postures</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="s2">"~/.annolid/models/mouse_part_morph/mouse_lab_finetuned.pt"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">export_morph_net_onnx</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="s2">"~/.annolid/models/mouse_part_morph/mouse_lab_finetuned.onnx"</span><span class="p">,</span>
+    <span class="n">verify_parity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best val Dice: </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">best_val_dice</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Head and tail swapped 180° on a single frame</strong></td>
+<td>Mouse is huddled into a near-circular blob or tail is cropped/occluded.</td>
+<td>In Studio Tab 1, click <strong>Flip 180° &amp; Re-run</strong> (or pass <code>--polarity flip</code> on single-frame scripts). For full videos, run batch mode so <strong>bidirectional polarity anchoring</strong> transfers heading from moving/tail-visible frames.</td>
+</tr>
+<tr>
+<td><strong>Non-zero <code>folded</code> pixels or jagged warp grid</strong></td>
+<td>High deformation iterations with too little fluid smoothing on a noisy mask.</td>
+<td>Increase <strong>Fluid Smoothness σ</strong> (<code>--syn-sigma 3.2</code>–<code>4.0</code>) or slightly reduce fine iterations (<code>--syn-iters-fine 8</code>).</td>
+</tr>
+<tr>
+<td><strong>Tail region bleeds onto the rump when the tracker excludes tails</strong></td>
+<td><code>tail_mode="include"</code> forced on tailless masks.</td>
+<td>Set <strong>Tail Handling</strong> to <code>Body only (exclude tail)</code> (<code>--tail-mode exclude</code>) or keep <code>auto</code>.</td>
+</tr>
+<tr>
+<td><strong>Slow batch registration on a long 30 FPS video</strong></td>
+<td>Running <code>work_size=128</code> SyN on every frame of a long clip.</td>
+<td>Downsample the analysis copy to 5–10 FPS first (<a href="../video_downsample_workflow/">Video Downsample Workflow</a>), use <code>--work-size 64</code>, or distill a <code>micro</code> / <code>balanced</code> <code>MousePartMorphNet</code> and run <code>--method morph_net</code> with <code>.onnx</code>.</td>
+</tr>
+<tr>
+<td><strong><code>MorphNet Checkpoint Required</code> dialog or <code>PyTorch is required</code> error</strong></td>
+<td>Running <code>morph_net</code> without PyTorch or with auto-bootstrap disabled.</td>
+<td>Either use zero-shot <code>atlas_3d_syn</code> (zero PyTorch needed), pass an already-exported <code>.onnx</code> checkpoint (<code>onnxruntime</code> only), or enable <strong>Auto-bootstrap default MorphNet</strong> in an environment with PyTorch installed.</td>
+</tr>
+<tr>
+<td><strong>Two closely huddling mice merge into one parent mask</strong></td>
+<td>Upstream whole-animal tracker merged both silhouettes on an occlusion frame.</td>
+<td>Run <code>annolid-run segment-body-parts</code> with merged-parent splitting enabled (default), or repair the parent mask first — see <a href="../mouse_body_part_segmentation_tutorial/#step-2-handling-merged-parent-huddles-and-partial-part-seeds">Mouse Instance Body-Part Segmentation Tutorial</a>.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

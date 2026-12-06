@@ -514,6 +514,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-hierarchical-body-part-segmentation">Why Hierarchical Body-Part Segmentation?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-your-mode-feature-backbone">Choose Your Mode &amp; Feature Backbone</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-gui-cli-or-python">Run in GUI, CLI, or Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-mouse-atlas-ants-syn-registration-compact-mousepartmorphnet-ethograms">3D Mouse Atlas ANTs SyN Registration, Compact <code class="docutils literal notranslate"><span class="pre">MousePartMorphNet</span></code> &amp; Ethograms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bonus-compact-cutie-sam3-body-parts-distilled-tracker">Bonus: Compact <code class="docutils literal notranslate"><span class="pre">Cutie</span> <span class="pre">(SAM3</span> <span class="pre">Body</span> <span class="pre">Parts)</span></code> Distilled Tracker</a></li>
 </ul>
             </nav>
@@ -672,6 +673,15 @@ Python API</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content
 </div>
 </div>
 </section>
+<section id="d-mouse-atlas-ants-syn-registration-compact-mousepartmorphnet-ethograms">
+<h2>3D Mouse Atlas ANTs SyN Registration, Compact <code class="docutils literal notranslate"><span class="pre">MousePartMorphNet</span></code> &amp; Ethograms<a class="headerlink" href="#d-mouse-atlas-ants-syn-registration-compact-mousepartmorphnet-ethograms" title="Link to this heading">#</a></h2>
+<p>For tracked mouse silhouettes (<code class="docutils literal notranslate"><span class="pre">Cutie</span></code>, <code class="docutils literal notranslate"><span class="pre">SAM3</span></code>, or <code class="docutils literal notranslate"><span class="pre">YOLO</span></code>), Annolid also includes a dedicated <strong>3D Mouse Body-Part Studio</strong> (<strong>AI &amp; Models → 3D Mouse Body-Part Studio (ANTs SyN / MorphNet)…</strong> or right-click any canvas mouse polygon → <strong>Estimate Mouse Body Parts (3D Atlas / MorphNet)…</strong>):</p>
+<ul class="simple">
+<li><p><strong>Zero-shot <code class="docutils literal notranslate"><span class="pre">atlas_3d_syn</span></code> (<code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">register-mouse-parts</span></code>)</strong>: pure NumPy + OpenCV rigid → articulated 3D mouse pose → multi-resolution Symmetric Diffeomorphic (<code class="docutils literal notranslate"><span class="pre">SyN-2D</span></code>) registration across 4 camera views (<code class="docutils literal notranslate"><span class="pre">top</span></code>, <code class="docutils literal notranslate"><span class="pre">oblique</span></code>, <code class="docutils literal notranslate"><span class="pre">side</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span></code>) and 4 granularities (<code class="docutils literal notranslate"><span class="pre">coarse</span></code>, <code class="docutils literal notranslate"><span class="pre">coarse_limbs</span></code>, <code class="docutils literal notranslate"><span class="pre">semantic</span></code>, <code class="docutils literal notranslate"><span class="pre">fine</span></code>) with Jacobian <code class="docutils literal notranslate"><span class="pre">det(J)</span></code> QC, bidirectional polarity anchoring, and optional 2D anatomical keypoints.</p></li>
+<li><p><strong>Compact <code class="docutils literal notranslate"><span class="pre">MousePartMorphNet</span></code> (<code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">train-mouse-part-net</span></code>)</strong>: locally trainable VoxelMorph SVF + dense segmentation U-Net (<code class="docutils literal notranslate"><span class="pre">micro</span></code> / <code class="docutils literal notranslate"><span class="pre">balanced</span></code> / <code class="docutils literal notranslate"><span class="pre">high_detail</span></code>) with optional ANTs SyN distillation on real Cutie masks and zero-PyTorch <code class="docutils literal notranslate"><span class="pre">.onnx</span></code> Runtime deployment.</p></li>
+<li><p><strong>Downstream Pose &amp; Ethograms (<code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">body-part-ethogram</span></code>)</strong>: decodes chirality-free semantic masks into CalMS21 7-keypoint skeletons and computes posture states (<code class="docutils literal notranslate"><span class="pre">locomotion</span></code>, <code class="docutils literal notranslate"><span class="pre">stationary_crouch</span></code>, <code class="docutils literal notranslate"><span class="pre">curled_grooming</span></code>, <code class="docutils literal notranslate"><span class="pre">rearing</span></code>), directed social-contact bouts (<code class="docutils literal notranslate"><span class="pre">nose_to_nose</span></code>, <code class="docutils literal notranslate"><span class="pre">anogenital_sniff</span></code>, <code class="docutils literal notranslate"><span class="pre">side_by_side_huddle</span></code>), BORIS/Annolid event CSVs, and active-learning uncertain frames.</p></li>
+</ul>
+</section>
 <section id="bonus-compact-cutie-sam3-body-parts-distilled-tracker">
 <h2>Bonus: Compact <code class="docutils literal notranslate"><span class="pre">Cutie</span> <span class="pre">(SAM3</span> <span class="pre">Body</span> <span class="pre">Parts)</span></code> Distilled Tracker<a class="headerlink" href="#bonus-compact-cutie-sam3-body-parts-distilled-tracker" title="Link to this heading">#</a></h2>
 <p>Prefer direct VOS propagation of both whole animals and body parts in a single Cutie pass? Select <strong><code class="docutils literal notranslate"><span class="pre">Cutie</span> <span class="pre">(SAM3</span> <span class="pre">Body</span> <span class="pre">Parts)</span></code></strong> in the model dropdown:</p>
@@ -682,7 +692,12 @@ Python API</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Want deeper parameter tuning (<code class="docutils literal notranslate"><span class="pre">--partial-parts</span></code>, <code class="docutils literal notranslate"><span class="pre">--num-parts</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-split-merged-parents</span></code>)? See the full <a class="reference external" href="https://annolid.com/portal/body_part_segmentation/">Instance Body Part Segmentation Guide</a> on the Docs Portal.</p>
+<p>Follow the full illustrated walkthroughs on the Docs Portal:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://annolid.com/portal/tutorials/mouse_body_part_registration_tutorial/">3D Mouse Body-Part Registration Tutorial (ANTs SyN &amp; MorphNet)</a></p></li>
+<li><p><a class="reference external" href="https://annolid.com/portal/tutorials/mouse_body_part_segmentation_tutorial/">Mouse Body-Part Segmentation, Part-to-Pose &amp; Ethograms Tutorial</a></p></li>
+<li><p><a class="reference external" href="https://annolid.com/portal/body_part_segmentation/">Instance Body Part Segmentation Reference</a></p></li>
+</ul>
 </div>
 </section>
 </section>
@@ -756,6 +771,7 @@ Python API</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-hierarchical-body-part-segmentation">Why Hierarchical Body-Part Segmentation?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-your-mode-feature-backbone">Choose Your Mode &amp; Feature Backbone</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-gui-cli-or-python">Run in GUI, CLI, or Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-mouse-atlas-ants-syn-registration-compact-mousepartmorphnet-ethograms">3D Mouse Atlas ANTs SyN Registration, Compact <code class="docutils literal notranslate"><span class="pre">MousePartMorphNet</span></code> &amp; Ethograms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bonus-compact-cutie-sam3-body-parts-distilled-tracker">Bonus: Compact <code class="docutils literal notranslate"><span class="pre">Cutie</span> <span class="pre">(SAM3</span> <span class="pre">Body</span> <span class="pre">Parts)</span></code> Distilled Tracker</a></li>
 </ul>
   </nav></div>
