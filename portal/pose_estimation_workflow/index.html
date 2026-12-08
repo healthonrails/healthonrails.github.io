@@ -768,6 +768,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1329,6 +1335,28 @@
     <span class="md-ellipsis">
       
         Multi-Animal Pose Identity Swap Repair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mask-free-appearance-re-id-appearance-reid-fastpose-int8-qat-quantize-pose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mask-Free Appearance Re-ID (--appearance-reid) &amp; FastPose INT8 QAT (quantize-pose)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit-correct-pose-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit (correct-pose-ids)
       
     </span>
   </a>
@@ -2422,6 +2450,90 @@
     
   
     Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cutie_pose_id_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/cutie_pose_id_audit_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/calms21_fastpose_cutie_pose_cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
   
 
     
@@ -3551,6 +3663,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#mask-free-appearance-re-id-appearance-reid-fastpose-int8-qat-quantize-pose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mask-Free Appearance Re-ID (--appearance-reid) &amp; FastPose INT8 QAT (quantize-pose)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit-correct-pose-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit (correct-pose-ids)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3662,7 +3796,7 @@
 <h1 id="pose-estimation-workflow-sleap-deeplabcut-parity">Pose Estimation Workflow (SLEAP &amp; DeepLabCut Parity)<a class="headerlink" href="#pose-estimation-workflow-sleap-deeplabcut-parity" title="Permanent link">&para;</a></h1>
 <p>Annolid provides an end-to-end pose estimation workflow spanning visual-diversity frame extraction, rapid multi-animal keypoint labeling, model training, DeepLabCut/SLEAP-grade evaluation, offline trajectory filtering and gap interpolation, active-learning outlier refinement, calibrated pose kinematics, and labeled skeleton video export.</p>
 <p>For bidirectional format conversion with DeepLabCut, Lightning Pose, SLEAP (<code>.slp</code>, <code>.pkg.slp</code>, <code>.analysis.h5</code>), SimBA, <code>movement</code>, and COCO Keypoints, see <a href="../pose_interoperability/">DeepLabCut, SLEAP &amp; Pose Interoperability</a>. For unsupervised behavioral syllable discovery from tracked keypoints (PCA, kappa scan, Student-<em>t</em> SLDS, trajectories, dendrograms, transitions, and cohort statistics), see <a href="../keypoint_moseq/">Keypoint-MoSeq Studio</a> and the <a href="../tutorials/keypoint_moseq_studio_tutorial/">Keypoint-MoSeq Studio Tutorial (GUI &amp; CLI)</a>.</p>
-<p>For the Annolid FastPose v2.1 architecture, controlled ablations, and Apple Silicon hardware benchmarks, see <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>. For a guided walkthrough with screenshots on a generated dataset, see the <a href="../tutorials/fastpose_studio_tutorial/">FastPose Studio Tutorial (Train, Infer, Process &amp; Reports)</a>. In the GUI, open <strong>AI &amp; Models → FastPose Studio (Train, Infer &amp; Reports)…</strong> (or click <strong>FastPose Studio…</strong> inside the Pose Estimation Workbench) for end-to-end training with live curves, ONNX/INT8 export, video inference &amp; temporal tracking, head-to-head benchmarking, and HTML/Markdown/CSV results reports.</p>
+<p>For the Annolid FastPose v2.4 architecture, controlled ablations, Apple Silicon hardware benchmarks, and Cutie mask-guided multi-animal pose ID correction evaluation, see <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>. For a guided walkthrough with screenshots on a generated dataset, see the <a href="../tutorials/fastpose_studio_tutorial/">FastPose Studio Tutorial (Train, Infer, Process &amp; Reports)</a>. In the GUI, open <strong>AI &amp; Models → FastPose Studio (Train, Infer &amp; Reports)…</strong> (or click <strong>FastPose Studio…</strong> inside the Pose Estimation Workbench) for end-to-end training with live curves, ONNX/INT8 export, video inference &amp; temporal tracking, head-to-head benchmarking, and HTML/Markdown/CSV results reports.</p>
 <hr />
 <h2 id="1-define-a-skeleton-poseschema">1. Define a Skeleton (<code>PoseSchema</code>)<a class="headerlink" href="#1-define-a-skeleton-poseschema" title="Permanent link">&para;</a></h2>
 <p>Choose a built-in species preset in <strong>Project Wizard → Pose Schema</strong> or <strong>Settings → Pose &amp; Keypoint Manager</strong>:</p>
@@ -3753,6 +3887,10 @@ annolid-run<span class="w"> </span>swap-pose<span class="w"> </span>./pred_label
 <span class="w">  </span>--start-frame<span class="w"> </span><span class="m">420</span><span class="w"> </span>--instance-a<span class="w"> </span>mouse_1<span class="w"> </span>--instance-b<span class="w"> </span>mouse_2
 </code></pre></div>
 <p>Automatic repair via <code>annolid-run repair-tracks</code> (temporal continuity or Identity Governor) also keeps child pose keypoints synchronized when parent animal identities are corrected, and <code>annolid-run track-qc</code> (and <strong>Analysis &amp; Reporting Studio → Track QC &amp; Gaps</strong>) checks stretched bones, collapsed bones, and per-keypoint velocity spikes.</p>
+<h3 id="mask-free-appearance-re-id-appearance-reid-fastpose-int8-qat-quantize-pose">Mask-Free Appearance Re-ID (<code>--appearance-reid</code>) &amp; FastPose INT8 QAT (<code>quantize-pose</code>)<a class="headerlink" href="#mask-free-appearance-re-id-appearance-reid-fastpose-int8-qat-quantize-pose" title="Permanent link">&para;</a></h3>
+<p>For multi-animal videos with visually distinct coats or markings where no Cutie masks are available, pass <code>--temporal-smooth --appearance-reid</code> (and optionally <code>--max-animals N</code>) to <code>annolid-run predict fast_pose</code> to attach Voronoi pose-corridor appearance descriptors (<code>&lt;0.9 ms/frame</code> CPU) with automatic Fisher between-vs-within SNR gating (lifting 4,881-frame CalMS21 <code>mouse083</code> IDF1 from <code>47.55% → 97.44%</code> with zero masks while safely falling back to pure kinematics on visually identical C57BL/6 mice and 5-zebrafish tanks). To compress and accelerate trained FastPose models for pure-CPU deployment—including Analytical Cross-Layer Equalization + STE QAT <code>A8W8</code> rescue for <code>MobileNetV3-Small</code> (<code>0.79 MB</code>, <code>90.5 FPS</code> CPU)—use <code>annolid-run quantize-pose &lt;best.pt|best.onnx&gt;</code>.</p>
+<h3 id="cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit-correct-pose-ids">Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit (<code>correct-pose-ids</code>)<a class="headerlink" href="#cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit-correct-pose-ids" title="Permanent link">&para;</a></h3>
+<p>When Cutie tracked whole-animal masks are available alongside multi-animal pose predictions (co-located in the same LabelMe/<code>AnnotationStore</code> folder or in a separate pose source such as FastPose, SLEAP, DeepLabCut, COCO, or <code>*_tracking.csv</code> with COCO RLE masks), use <code>annolid-run correct-pose-ids</code> or <strong>Pose Estimation Workbench → 7. Cutie Mask -&gt; Pose ID</strong> to lock semantic identities, safely rescue chimera keypoints, and audit only ambiguous spans—<strong>before</strong> running <code>annolid-run filter-pose</code>. See <a href="../cutie_pose_id_audit/">Cutie Mask-Guided Pose ID Audit</a>, the <a href="../tutorials/calms21_fastpose_cutie_pose_cleaning/">Real CalMS21 FastPose + Cutie Cleaning Walkthrough (<code>mouse083</code>)</a>, and the <a href="../tutorials/cutie_pose_id_audit_tutorial/">Offline Step-by-Step Tutorial</a>.</p>
 <hr />
 <h2 id="7-calibrated-pose-kinematics-pose-kinematics">7. Calibrated Pose Kinematics (<code>pose-kinematics</code>)<a class="headerlink" href="#7-calibrated-pose-kinematics-pose-kinematics" title="Permanent link">&para;</a></h2>
 <p>Compute skeleton-level kinematics with optional orthographic (<code>--px-per-cm</code>) or planar homography (<code>--calibration</code>) calibration:</p>

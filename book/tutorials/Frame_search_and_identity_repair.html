@@ -521,6 +521,10 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scripted-python-api-dry-run-apply">Scripted Python API (Dry-Run → Apply)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit">Part 3: Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-the-gui-or-cli">Run in the GUI or CLI</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -651,9 +655,32 @@ annolid-run<span class="w"> </span>behavior-search<span class="w"> </span>/path/
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Proposed frame repairs:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"total_repairs"</span><span class="p">))</span>
 </pre></div>
 </div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="part-3-cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit">
+<h2>Part 3: Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit<a class="headerlink" href="#part-3-cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit" title="Link to this heading">#</a></h2>
+<p>Multi-animal pose estimators (FastPose, SLEAP, DeepLabCut, YOLO-Pose) frequently swap skeleton IDs or produce <strong>chimera skeletons</strong> (keypoints straddling two animals) during close contact, whereas <strong>Cutie VOS</strong> retains stable long-term instance masks. Annolid’s <strong>Cutie Mask-Guided Pose ID Audit</strong> anchors pose IDs directly to Cutie masks (polygons, LabelMe raster masks, or <code class="docutils literal notranslate"><span class="pre">*_tracking.csv</span></code> COCO RLE masks) and compresses only risky frames (overlaps, chimeras, flickers, or Cutie mask glitches) into ranked <strong>Audit Spans</strong>:</p>
+<section id="run-in-the-gui-or-cli">
+<h3>Run in the GUI or CLI<a class="headerlink" href="#run-in-the-gui-or-cli" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>GUI:</strong> Open <strong><code class="docutils literal notranslate"><span class="pre">Analysis</span> <span class="pre">→</span> <span class="pre">Cutie</span> <span class="pre">Mask</span> <span class="pre">→</span> <span class="pre">Pose</span> <span class="pre">ID</span> <span class="pre">Audit…</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">Video</span> <span class="pre">Tools</span> <span class="pre">→</span> <span class="pre">Cutie</span> <span class="pre">Mask</span> <span class="pre">→</span> <span class="pre">Pose</span> <span class="pre">ID</span> <span class="pre">Audit…</span></code></strong>, or <strong>Pose Estimation Workbench (<code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+P</span></code>) → <code class="docutils literal notranslate"><span class="pre">7.</span> <span class="pre">Cutie</span> <span class="pre">Mask</span> <span class="pre">-&gt;</span> <span class="pre">Pose</span> <span class="pre">ID</span></code></strong>. Inspect side-by-side <strong>Before vs. After</strong> overlays and triage spans with single-key shortcuts (<code class="docutils literal notranslate"><span class="pre">A</span></code> Approve, <code class="docutils literal notranslate"><span class="pre">S</span></code> Swap / Swap forward, <code class="docutils literal notranslate"><span class="pre">R</span></code> Revert, <code class="docutils literal notranslate"><span class="pre">O</span></code> Override, <code class="docutils literal notranslate"><span class="pre">C</span></code> Rescue Chimera, <code class="docutils literal notranslate"><span class="pre">K</span></code> Defer).</p></li>
+<li><p><strong>CLI (<code class="docutils literal notranslate"><span class="pre">annolid-run</span> <span class="pre">correct-pose-ids</span></code>):</strong></p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Dry-run audit (never mutates files without --apply)</span>
+annolid-run<span class="w"> </span>correct-pose-ids<span class="w"> </span>./trial_video<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--report-out<span class="w"> </span>./trial_video/cutie_pose_id_audit_report.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--review-csv<span class="w"> </span>./trial_video/cutie_pose_id_review_spans.csv
+
+<span class="c1"># 2. Apply auto-corrections + saved human audit decisions (or export external DLC/SLEAP)</span>
+annolid-run<span class="w"> </span>correct-pose-ids<span class="w"> </span>./trial_video<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decisions<span class="w"> </span>./trial_video/cutie_pose_id_audit_state.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--apply
+</pre></div>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Want to embed audio vocalizations (<code class="docutils literal notranslate"><span class="pre">.wav</span></code>) alongside video frames in EmbeddingGemma 2, or configure advanced backtracking spans in Identity Governor? See the <a class="reference external" href="https://annolid.com/portal/behavior_embedding_search/">Behavior Embedding Search</a> and <a class="reference external" href="https://annolid.com/portal/identity_governor/">Identity Governor</a> guides on the Docs Portal.</p>
+<p>Want to embed audio vocalizations (<code class="docutils literal notranslate"><span class="pre">.wav</span></code>) alongside video frames in EmbeddingGemma 2, configure advanced backtracking spans in Identity Governor, follow the 60-frame offline sandbox, or explore the full <strong>4,881-frame real CalMS21 (<code class="docutils literal notranslate"><span class="pre">mouse083</span></code>) FastPose + Cutie RLE + <code class="docutils literal notranslate"><span class="pre">filter-pose</span></code> walkthrough</strong> (<code class="docutils literal notranslate"><span class="pre">99.86%</span></code> GT ID accuracy, <code class="docutils literal notranslate"><span class="pre">65.1×</span></code> audit compression, <code class="docutils literal notranslate"><span class="pre">−88.7%</span></code> RMSE)? See the <a class="reference external" href="https://annolid.com/portal/behavior_embedding_search/">Behavior Embedding Search</a>, <a class="reference external" href="https://annolid.com/portal/identity_governor/">Identity Governor</a>, <a class="reference external" href="https://annolid.com/portal/cutie_pose_id_audit/">Cutie Mask-Guided Pose ID Audit</a>, <a class="reference external" href="https://annolid.com/portal/tutorials/calms21_fastpose_cutie_pose_cleaning/">Real CalMS21 FastPose + Cutie Cleaning Tutorial</a>, and <a class="reference external" href="https://annolid.com/portal/tutorials/cutie_pose_id_audit_tutorial/">Step-by-Step Pose ID Audit Tutorial</a> guides on the Docs Portal.</p>
 </div>
 </section>
 </section>
@@ -733,6 +760,10 @@ annolid-run<span class="w"> </span>behavior-search<span class="w"> </span>/path/
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-automated-identity-repair-identity-governor">Part 2: Automated Identity Repair (Identity Governor)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-identity-governor-in-the-gui">Run Identity Governor in the GUI</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scripted-python-api-dry-run-apply">Scripted Python API (Dry-Run → Apply)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-cutie-mask-guided-pose-id-auto-correction-minimal-effort-audit">Part 3: Cutie Mask-Guided Pose ID Auto-Correction &amp; Minimal-Effort Audit</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-in-the-gui-or-cli">Run in the GUI or CLI</a></li>
 </ul>
 </li>
 </ul>

@@ -1,0 +1,4182 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/tutorials/calms21_fastpose_cutie_pose_cleaning/">
+      
+      
+        <link rel="prev" href="../cutie_pose_id_audit_tutorial/">
+      
+      
+        <link rel="next" href="../Labelme_to_YOLO_class_map/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083) - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#real-calms21-walkthrough-fastpose-inference-cutie-mask-pose-id-correction-pose-cleaning-mouse083" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-Mouse 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keypoint_moseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keypoint_moseq_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio Tutorial (GUI & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse_body_part_registration_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse_body_part_segmentation_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Body-Part Segmentation, Pose & Ethograms Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cutie_pose_id_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cutie_pose_id_audit_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-order-of-operations-matters-in-multi-animal-pose-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Order of Operations Matters in Multi-Animal Pose Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-run-fastpose-onnx-inference-on-real-calms21-footage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Run FastPose ONNX Inference on Real CalMS21 Footage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Run FastPose ONNX Inference on Real CalMS21 Footage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-pose-only-tracking-still-fails-on-long-social-assays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Pose-Only Tracking Still Fails on Long Social Assays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-anchor-pose-ids-to-cutie-coco-rle-masks-correct-pose-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Anchor Pose IDs to Cutie COCO RLE Masks (correct-pose-ids)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-interactive-minimal-effort-audit-over-the-real-video-backdrop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Interactive Minimal-Effort Audit Over the Real Video Backdrop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-collision-safe-chimera-keypoint-rescue-opt-in-or-1-click-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Collision-Safe Chimera Keypoint Rescue (Opt-In or 1-Click C)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-prune-unmatched-ghosts-clean-trajectories-filter-pose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Prune Unmatched Ghosts &amp; Clean Trajectories (filter-pose)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Prune Unmatched Ghosts &amp; Clean Trajectories (filter-pose)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verified-full-session-mot-pose-benchmark-against-calms21-human-ground-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verified Full-Session MOT &amp; Pose Benchmark Against CalMS21 Human Ground Truth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-python-api-equivalent-end-to-end-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Python API Equivalent (End-to-End Script)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides-next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Guides &amp; Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-order-of-operations-matters-in-multi-animal-pose-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Order of Operations Matters in Multi-Animal Pose Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-run-fastpose-onnx-inference-on-real-calms21-footage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Run FastPose ONNX Inference on Real CalMS21 Footage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Run FastPose ONNX Inference on Real CalMS21 Footage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-pose-only-tracking-still-fails-on-long-social-assays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Pose-Only Tracking Still Fails on Long Social Assays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-anchor-pose-ids-to-cutie-coco-rle-masks-correct-pose-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Anchor Pose IDs to Cutie COCO RLE Masks (correct-pose-ids)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-interactive-minimal-effort-audit-over-the-real-video-backdrop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Interactive Minimal-Effort Audit Over the Real Video Backdrop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-collision-safe-chimera-keypoint-rescue-opt-in-or-1-click-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Collision-Safe Chimera Keypoint Rescue (Opt-In or 1-Click C)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-prune-unmatched-ghosts-clean-trajectories-filter-pose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Prune Unmatched Ghosts &amp; Clean Trajectories (filter-pose)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Prune Unmatched Ghosts &amp; Clean Trajectories (filter-pose)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verified-full-session-mot-pose-benchmark-against-calms21-human-ground-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verified Full-Session MOT &amp; Pose Benchmark Against CalMS21 Human Ground Truth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-python-api-equivalent-end-to-end-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Python API Equivalent (End-to-End Script)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides-next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Guides &amp; Next Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/tutorials/calms21_fastpose_cutie_pose_cleaning.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/tutorials/calms21_fastpose_cutie_pose_cleaning.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="real-calms21-walkthrough-fastpose-inference-cutie-mask-pose-id-correction-pose-cleaning-mouse083">Real CalMS21 Walkthrough: FastPose Inference, Cutie Mask Pose ID Correction &amp; Pose Cleaning (<code>mouse083</code>)<a class="headerlink" href="#real-calms21-walkthrough-fastpose-inference-cutie-mask-pose-id-correction-pose-cleaning-mouse083" title="Permanent link">&para;</a></h1>
+<p>This end-to-end real-data tutorial walks through running <strong>Annolid FastPose</strong> on a full multi-animal social-interaction recording (<strong>CalMS21 <code>mouse083_task1_annotator1.mp4</code></strong>: <code>4,881 frames</code>, <code>1024 × 570</code>, <code>30 FPS</code>, <code>162.7 s</code>), anchoring anonymous multi-animal pose predictions to <strong>Cutie tracked whole-animal COCO RLE masks</strong>, safely rescuing close-contact <strong>chimera skeletons</strong>, pruning unmatched ghost detections, and cleaning outlier spikes and jitter with <strong><code>annolid-run filter-pose</code></strong>.</p>
+<p>Every metric, screenshot, and animated overlay below is measured directly on the full <code>4,881</code>-frame recording against CalMS21 human ground truth (<code>65,883</code> valid keypoints).</p>
+<div class="ann-metrics-strip">
+  <div class="ann-stat">
+    <strong>54.5 FPS CPU (INT8)</strong>
+    <span>3.33 MB ONNX · 4,881 frames in 89.6 s (23.1 FPS FP32)</span>
+  </div>
+  <div class="ann-stat">
+    <strong>98.6% MOT IDF1</strong>
+    <span>47.6% motion-only (18 tracks) → 2 semantic IDs · 8 IDSW</span>
+  </div>
+  <div class="ann-stat">
+    <strong>65.1× Compression</strong>
+    <span>86.5% auto-handled · 87.5% residual ID errors in top 15 spans</span>
+  </div>
+  <div class="ann-stat">
+    <strong>18.5 px RMSE (−88.7%)</strong>
+    <span>0.803 OKS mAP · −98.8% spikes · −94.3% jitter</span>
+  </div>
+</div>
+
+<p><img alt="Animated Before vs. After comparison on real CalMS21 mouse083 showing raw FastPose identity swaps on the left and Cutie-anchored, filter-pose cleaned resident and intruder skeletons on the right" src="../../imgs/calms21_fastpose_cutie/calms21_before_after_demo.gif" />
+<em>Real CalMS21 <code>mouse083</code> close-contact social bout (<code>frames 2655–2775</code>): raw FastPose detections flicker between <code>mouse_1</code> and <code>mouse_2</code> (left), while Cutie tracked COCO RLE masks plus <code>filter-pose</code> lock semantic <code>resident</code> (cyan) and <code>intruder</code> (coral) trajectories continuously across the entire <code>162.7 s</code> recording (right).</em></p>
+<div class="admonition tip">
+<p class="admonition-title">New to Cutie Pose ID Audit or want a 2-second offline sandbox first?</p>
+<p>Start with the <a href="../cutie_pose_id_audit_tutorial/">Step-by-Step Offline Tutorial (60-frame synthetic demo)</a> or read the <a href="../../cutie_pose_id_audit/">Cutie Mask-Guided Pose ID Audit Reference</a>. For the underlying FastPose architecture and benchmarks, see the <a href="../fastpose_studio_tutorial/">FastPose Studio Tutorial</a> and <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>.</p>
+</div>
+<hr />
+<h2 id="why-order-of-operations-matters-in-multi-animal-pose-pipelines">Why Order of Operations Matters in Multi-Animal Pose Pipelines<a class="headerlink" href="#why-order-of-operations-matters-in-multi-animal-pose-pipelines" title="Permanent link">&para;</a></h2>
+<p>A common pitfall in multi-animal behavioral pipelines is running temporal smoothing <strong>before</strong> fixing identity switches. Smoothing across an identity swap smears keypoints across open space between two animals and corrupts downstream social kinematics.</p>
+<p>The right four-stage order is:</p>
+<pre class="mermaid"><code>flowchart LR
+    V["1. Raw Video&lt;br/&gt;mouse083 (4,881f @ 30 FPS)"] --&gt; FP["2. FastPose ONNX&lt;br/&gt;23.1 FPS FP32 / 54.5 FPS INT8&lt;br/&gt;(unlinked mouse_1 / mouse_2)"]
+    CM["Cutie Tracked Masks&lt;br/&gt;*_tracking.csv COCO RLE&lt;br/&gt;(1 seed frame → resident &amp; intruder)"] --&gt; CID
+    FP --&gt; CID["3. Cutie Pose ID Audit &amp; Rescue&lt;br/&gt;~10 s RLE scan · 86.5% auto-handled&lt;br/&gt;65.1× audit compression · orphan-guarded rescue"]
+    CID --&gt; CLN["4. Ghost Prune + filter-pose&lt;br/&gt;Confidence, jump &amp; bone bounds&lt;br/&gt;Linear gap fill + SavGol smooth"]
+    CLN --&gt; OUT["Clean Semantic Tracks&lt;br/&gt;2 tracks (resident, intruder)&lt;br/&gt;98.3–98.6% IDF1 · 0.803 OKS mAP"]</code></pre>
+<hr />
+<h2 id="step-1-run-fastpose-onnx-inference-on-real-calms21-footage">Step 1: Run FastPose ONNX Inference on Real CalMS21 Footage<a class="headerlink" href="#step-1-run-fastpose-onnx-inference-on-real-calms21-footage" title="Permanent link">&para;</a></h2>
+<p>Run a trained 7-keypoint Caltech MARS FastPose checkpoint (<code>nose</code>, <code>left_ear</code>, <code>right_ear</code>, <code>neck</code>, <code>left_hip</code>, <code>right_hip</code>, <code>tail_base</code>, trained on <code>400</code> Caltech MARS frames and evaluated zero-shot cross-corpus on unseen CalMS21 <code>mouse083</code>) directly on the source video in pure CPU ONNX Runtime:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># FP32 ONNX (23.1 FPS CPU) — or pass best_int8.onnx for 54.5 FPS CPU (1.8x real-time)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights<span class="w"> </span>./fastpose_mars_v22_r18/best.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>./mouse083_task1_annotator1.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>./fastpose_raw<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="w"> </span>onnx<span class="w"> </span>--batch<span class="w"> </span><span class="m">16</span><span class="w"> </span>--json
+</code></pre></div>
+<p>On an Apple M2 CPU (pure ONNX Runtime, zero GPU), FastPose v2.2 ResNet-18 (<code>224 × 384</code>) processes all <strong><code>4,881</code> frames</strong> in <strong><code>211.2 s</code> (<code>23.1 FPS</code>, <code>12.69 MB</code> FP32)</strong>—or <strong><code>89.6 s</code> (<code>54.5 FPS</code>, <code>1.8×</code> real-time, <code>3.33 MB</code> per-channel INT8)</strong>—with <strong><code>7.17–7.19 px</code></strong> frame-oracle median localization error (<code>0.796–0.801</code> oracle OKS mAP).</p>
+<h3 id="why-pose-only-tracking-still-fails-on-long-social-assays">Why Pose-Only Tracking Still Fails on Long Social Assays<a class="headerlink" href="#why-pose-only-tracking-still-fails-on-long-social-assays" title="Permanent link">&para;</a></h3>
+<p>Even with sharp per-frame localization, pose-only detectors lack persistent visual identity under standard global 1-to-1 MOT evaluation (<strong>IDF1</strong> and <strong>CLEAR-MOT IDSW</strong>):</p>
+<ul>
+<li><strong>Raw unlinked FastPose (<code>./fastpose_raw</code>):</strong> Outputs anonymous score-ordered instances (<code>mouse_1..mouse_4</code>) that incur <strong><code>1,145</code> CLEAR-MOT ID switches</strong> FP32 (<code>1,197</code> INT8), collapsing global <strong>IDF1 to <code>67.88%</code></strong> (<code>67.68%</code> INT8), global OKS mAP to <strong><code>0.431</code></strong> (<code>0.436</code> INT8), <strong><code>163.40 px</code></strong> global RMSE, and <strong><code>8,864</code></strong> frame-to-frame jumps <code>&gt;45 px</code>.</li>
+<li><strong>Motion-only Hungarian + One-Euro tracking (<code>--temporal-smooth</code>):</strong> Eliminates score-order flicker but shatters 2 mice into <strong><code>18</code> anonymous track fragments (<code>track_1..track_18</code>)</strong> plus <code>29</code> CLEAR-MOT ID switches—the white intruder's initial <code>track_2</code> breaks at <strong>Frame <code>287</code></strong> (<code>&lt;10 s</code>), dragging global <strong>IDF1 down to <code>47.55%</code></strong> (<code>46.7%</code> longest-track coverage; <strong><code>0.405</code> global OKS mAP</strong>).</li>
+<li><strong>Motion-only + <code>filter-pose</code> (isolated non-Cutie control):</strong> Running <code>filter-pose</code> directly on the 18 motion-only fragments suppresses local spikes (<code>607 → 48</code>) and jitter (<code>7.46 → 3.74 px/f²</code>) on short tracklets, yet cannot repair fragmentation: global <strong>IDF1 stays stuck at <code>47.56%</code></strong> (<code>31</code> IDSW, <code>46.9%</code> coverage, <strong><code>0.407</code> global OKS mAP</strong>).</li>
+<li><strong>Mask-free appearance Re-ID (<code>--temporal-smooth --appearance-reid</code>):</strong> When animals have distinct coats and no Cutie masks are available, Annolid's opt-in Voronoi pose-corridor descriptor (<code>0.83 ms/frame</code> CPU) with Fisher between-vs-within SNR gating lifts full-session <code>mouse083</code> global <strong>IDF1 from <code>47.55% → 97.44%</code></strong> (<code>97.30%</code> FP32 / <code>96.47%</code> INT8 after <code>filter-pose</code>, <code>0.798–0.805</code> OKS mAP) with <strong>zero masks and zero seed frames</strong>, while safely gating off (<code>100.0%</code> IDF1, <code>0</code> IDSW) on visually identical C57BL/6 mice and unevenly lit 5-zebrafish tanks. Cutie VOS masks still remain the gold standard for identical-coat occlusions, ghost pruning (<code>2</code> vs. <code>7–8</code> IDs), chimera rescue, and lowest IDSW (<code>8–12</code> vs. <code>37–80</code>).</li>
+</ul>
+<hr />
+<h2 id="step-2-anchor-pose-ids-to-cutie-coco-rle-masks-correct-pose-ids">Step 2: Anchor Pose IDs to Cutie COCO RLE Masks (<code>correct-pose-ids</code>)<a class="headerlink" href="#step-2-anchor-pose-ids-to-cutie-coco-rle-masks-correct-pose-ids" title="Permanent link">&para;</a></h2>
+<p>Cutie VOS maintains long-term appearance memory for whole-animal instance masks seeded from a <strong>single initial frame (<code>Frame 0000</code>)</strong> and propagated across all <code>4,881</code> frames (<code>resident</code>: black tethered mouse, <code>4,881/4,881</code> frames; <code>intruder</code>: white mouse, <code>4,876/4,881</code> frames).</p>
+<p>First run a <strong>non-mutating dry-run audit</strong> pairing your Cutie <code>*_tracking.csv</code> (exact COCO RLE masks, decoded in pure NumPy without <code>pycocotools</code>) with your motion-linked FastPose predictions:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Non-mutating dry-run audit (safe default — never modifies files without --apply)</span>
+annolid-run<span class="w"> </span>correct-pose-ids<span class="w"> </span>./mouse083_cutie_masks_tracking.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pose-source<span class="w"> </span>./fastpose_motion_linked<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pose-schema<span class="w"> </span>./fastpose_raw/pose_schema.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--report-out<span class="w"> </span>./cutie_audit_report.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--review-csv<span class="w"> </span>./cutie_review_queue.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--json
+</code></pre></div>
+<p>Across all <code>4,881</code> real frames, the pure-NumPy RLE alignment finishes in <strong><code>7.5–10.4 seconds</code></strong> and reports:</p>
+<ul>
+<li><strong><code>86.5%</code> auto-handled</strong> (<code>4,223 / 4,881</code> frames) with zero manual edits.</li>
+<li><strong><code>13.5%</code> needs review</strong> (<code>658</code> frames), compressed <strong><code>65.1×</code></strong> into just <strong><code>75</code> ranked <code>AuditSpan</code>s</strong>.</li>
+<li><strong>High-recall priority queue:</strong> Auditing only the <strong>top <code>15</code> ranked spans</strong> (<code>&lt;1 min</code> at <code>~3 s/span</code>) captures <strong><code>7/8</code> (<code>87.5%</code>)</strong> of all residual ID-mismatch frames (reducing pre-filter IDSW <code>20 → 2</code>, <code>99.99%</code> semantic ID accuracy), and all <code>75</code> spans capture <strong><code>52/56</code> (<code>92.9%</code>)</strong> of GT-defined chimera frames.</li>
+<li><strong><code>9,386</code> pose instances</strong> unified from <code>18</code> anonymous fragments into persistent semantic <strong><code>resident</code></strong> and <strong><code>intruder</code></strong> labels (<strong><code>97.66%</code> global IDF1</strong>, <strong><code>0.796</code> global OKS mAP</strong>, <code>99.86%</code> per-frame ID accuracy), isolating <strong><code>331</code></strong> close-contact chimera skeletons and <strong><code>26</code></strong> unmatched false-positive ghost detections (<code>pose_unmatched</code>).</li>
+</ul>
+<p><img alt="Real CalMS21 Frame 0260 zoomed close social investigation showing exact decoded Cutie COCO RLE masks anchoring resident and intruder 7-keypoint skeletons" src="../../imgs/calms21_fastpose_cutie/calms21_rle_alignment_f260.png" />
+<em>Frame <code>0260</code> (close social investigation): exact pure-NumPy COCO RLE masks for <code>resident</code> (cyan) and <code>intruder</code> (coral) cleanly separate nose-to-body contact where bounding boxes overlap heavily.</em></p>
+<div class="admonition note">
+<p class="admonition-title">Automatic Dynamic FastPose Prefix Stripping (<code>PoseSchema.keypoints</code>)</p>
+<p>Multi-animal FastPose writes LabelMe point labels like <code>mouse_1_nose</code> or <code>track_12_tail_base</code> alongside a <code>pose_schema.json</code> whose <code>keypoints</code> are defined while <code>instances</code> is empty (<code>[]</code>). Annolid's <code>parse_shape_identity()</code> automatically matches exact base keypoints first (so <code>left_ear</code> is never split) and otherwise strips the longest known schema keypoint suffix. When rewriting to Cutie identities with <code>--naming-style prefixed</code>, <code>mouse_1_nose</code> becomes clean <strong><code>resident_nose</code></strong> (never double-prefixed <code>resident_mouse_1_nose</code>), keeping canonical keypoint names intact for both chimera collision checks and <code>filter-pose</code> bone-length bounds.</p>
+</div>
+<hr />
+<h2 id="step-3-interactive-minimal-effort-audit-over-the-real-video-backdrop">Step 3: Interactive Minimal-Effort Audit Over the Real Video Backdrop<a class="headerlink" href="#step-3-interactive-minimal-effort-audit-over-the-real-video-backdrop" title="Permanent link">&para;</a></h2>
+<p>Open <strong><code>Analysis → Cutie Mask → Pose ID Audit…</code></strong> (or <strong>Pose Estimation Workbench (<code>Ctrl+Shift+P</code>) → Tab 7</strong>) to visually inspect only the top ranked risk spans:</p>
+<ol>
+<li>Point <strong>Cutie Masks</strong> to <code>mouse083_cutie_masks_tracking.csv</code> and <strong>Pose Source</strong> to your FastPose predictions directory, then click <strong>Preview &amp; Audit (Dry-Run)</strong>.</li>
+<li>Check <strong>Video backdrop</strong> above the preview panels so Annolid renders the real <code>mouse083</code> grayscale frames directly beneath the Cutie mask contours and skeletons.</li>
+<li>Review the ranked table top-to-bottom (Rank #1 is the intense close-contact mounting bout <code>frames 2694–2855</code>, <code>key_frame = 2717</code>) using single-key triage shortcuts: <strong><code>A</code></strong> Approve, <strong><code>S</code></strong> Swap / Swap forward, <strong><code>R</code></strong> Revert, <strong><code>O</code></strong> Override, <strong><code>C</code></strong> Rescue Chimera, <strong><code>K</code></strong> Defer, <strong><code>N</code></strong> Next Pending.</li>
+</ol>
+<p><img alt="Annolid CutiePoseIDAuditDialog loaded on real CalMS21 mouse083 with 86.5% auto-handled KPI banner, ranked mounting chimera spans table, and Before vs After overlays over the real video backdrop" src="../../imgs/calms21_fastpose_cutie/calms21_gui_audit_backdrop.png" />
+<em>Desktop GUI (<code>CutiePoseIDAuditDialog</code>) auditing all <code>4,881</code> frames of <code>mouse083</code>: the KPI banner displays <code>86.5%</code> auto-handled and <code>65.1×</code> compression (<code>75</code> pending spans), while the bottom canvases show <code>Before</code> (<code>track_9</code> / <code>track_11</code>) vs. <code>After</code> (<code>resident</code> / <code>intruder</code>) directly over the real <code>mouse083</code> video backdrop.</em></p>
+<hr />
+<h2 id="step-4-collision-safe-chimera-keypoint-rescue-opt-in-or-1-click-c">Step 4: Collision-Safe Chimera Keypoint Rescue (Opt-In or 1-Click <code>C</code>)<a class="headerlink" href="#step-4-collision-safe-chimera-keypoint-rescue-opt-in-or-1-click-c" title="Permanent link">&para;</a></h2>
+<p>During tight dyadic mounts, single-stage pose decoders occasionally assign a few keypoints (such as <code>nose</code> or <code>right_ear</code>) to the partner mouse's skeleton. You can untangle these either per span in the GUI (<strong>Rescue Chimera (<code>C</code>)</strong>) or automatically in CLI batch mode via <code>--auto-rescue-chimeras</code>:</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>correct-pose-ids<span class="w"> </span>./mouse083_cutie_masks_tracking.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pose-source<span class="w"> </span>./fastpose_motion_linked<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pose-schema<span class="w"> </span>./fastpose_raw/pose_schema.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--naming-style<span class="w"> </span>prefixed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--auto-rescue-chimeras<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--apply<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./fastpose_cutie_rescued<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--report-out<span class="w"> </span>./cutie_rescued_report.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--review-csv<span class="w"> </span>./cutie_rescued_review_queue.csv
+</code></pre></div>
+<p>How the safety engine behaves on real <code>mouse083</code> footage (passing <code>--pose-source ./fastpose_raw</code> works similarly with <code>82</code> rescued keypoints across <code>40</code> frames and <code>78.3%</code> auto-handled; motion-linking first removes <code>rapid_id_flicker</code> noise):</p>
+<ul>
+<li><strong>Clean transfers &amp; mutual swaps (<code>92</code> keypoints rescued across <code>43</code> matched frames, <code>0</code> orphan stubs):</strong> On real <strong>Frame <code>2702</code></strong>, <code>resident</code> and <code>intruder</code> mutually swapped their <code>nose</code> and <code>right_ear</code>. Collision-safe rescue swaps all 4 keypoints back into their owning Cutie masks and re-scores the frame to <strong><code>0</code> remaining issues</strong>.</li>
+<li><strong>Strict collision &amp; orphan-stub guard (<code>316</code> frames held for human audit, <code>0</code> silent overwrites):</strong> Rescue refuses both to overwrite a valid in-mask keypoint already owned by the target animal (e.g., real <strong>Frame <code>2261</code></strong>) <em>and</em> to move foreign keypoints onto an unmatched Cutie mask (which would otherwise spawn partial 2-keypoint orphan skeletons). Blocked frames emit <code>chimera_rescue_collision</code> and stay in the review queue. Because global session RMSE/IDF1 is nearly identical with or without auto-rescue (<code>18.40</code> vs. <code>18.47 px</code> RMSE, <code>0.796</code> vs. <code>0.797</code> OKS mAP), <code>--auto-rescue-chimeras</code> remains strictly opt-in.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Real Mutual Chimera Rescue (Frame <code>2702</code>)</th>
+<th style="text-align: center;">Real Collision Guard Held for Audit (Frame <code>2261</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Animated real CalMS21 Frame 2702 chimera rescue swapping 4 tangled nose and right_ear keypoints cleanly back into owning Cutie masks" src="../../imgs/calms21_fastpose_cutie/calms21_chimera_rescue_f2702.gif" /></td>
+<td style="text-align: center;"><img alt="Real CalMS21 Frame 2261 collision guard holding tangled keypoints in crimson rather than overwriting valid resident keypoints" src="../../imgs/calms21_fastpose_cutie/calms21_collision_guard_f2261.png" /></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-5-prune-unmatched-ghosts-clean-trajectories-filter-pose">Step 5: Prune Unmatched Ghosts &amp; Clean Trajectories (<code>filter-pose</code>)<a class="headerlink" href="#step-5-prune-unmatched-ghosts-clean-trajectories-filter-pose" title="Permanent link">&para;</a></h2>
+<p>Once Cutie masks have locked every frame to semantic <code>resident</code> and <code>intruder</code> identities, prune any unmatched non-Cutie ghost instances (<code>27</code> false positives across <code>4,881</code> frames) and run <strong><code>annolid-run filter-pose</code></strong> to suppress confidence dropouts, velocity spikes, anatomical bone-length violations, and high-frequency jitter:</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>filter-pose<span class="w"> </span>./fastpose_cutie_rescued<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pose-schema<span class="w"> </span>./fastpose_raw/pose_schema.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-confidence<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-jump-px<span class="w"> </span><span class="m">55</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--jump-mad<span class="w"> </span><span class="m">4</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enforce-bone-bounds<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-edge-stretch<span class="w"> </span><span class="m">1</span>.8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-edge-shrink<span class="w"> </span><span class="m">0</span>.35<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--interpolate<span class="w"> </span>linear<span class="w"> </span>--max-gap<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--method<span class="w"> </span>savgol<span class="w"> </span>--window<span class="w"> </span><span class="m">5</span><span class="w"> </span>--polyorder<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fps<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./fastpose_cleaned<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--json
+</code></pre></div>
+<p>Across the <code>4,881</code> identity-locked frames (<code>65,694</code> input keypoints), <code>filter-pose</code> cleans:</p>
+<ul>
+<li><strong><code>107</code></strong> low-confidence keypoints (<code>&lt; 0.25</code>) masked,</li>
+<li><strong><code>787</code></strong> velocity-jump spikes (<code>&gt; 55 px</code> or <code>4.5 × MAD</code>) masked (<code>778</code> without auto-rescue)—catching real failures like the <strong><code>230 px</code></strong> <code>tail_base</code>/hip spike on <strong>Frame <code>2260</code></strong> and the <strong><code>195 px</code></strong> head-tail flip on <strong>Frame <code>3122</code></strong>,</li>
+<li><strong><code>631</code></strong> stretched/collapsed anatomical bone-length outliers masked (<code>628</code> without auto-rescue),</li>
+<li><strong><code>1,698</code></strong> short gaps (<code>≤ 5</code> frames) linearly interpolated (<code>1,680</code> without auto-rescue), and</li>
+<li><strong><code>65,850</code></strong> keypoints Savitzky-Golay smoothed (<code>mean displacement = 2.48 px</code>).</li>
+</ul>
+<h3 id="verified-full-session-mot-pose-benchmark-against-calms21-human-ground-truth">Verified Full-Session MOT &amp; Pose Benchmark Against CalMS21 Human Ground Truth<a class="headerlink" href="#verified-full-session-mot-pose-benchmark-against-calms21-human-ground-truth" title="Permanent link">&para;</a></h3>
+<p><img alt="Verified 4,881-frame CalMS21 mouse083 de-confounded MOT/IDF1, RMSE/spikes, human-audit recall curve, and identical-coat swap stress test" src="../../imgs/calms21_fastpose_cutie/calms21_metrics_benchmark.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pipeline Stage (<code>mouse083</code>, 4,881 Frames, 9,762 GT Instances)</th>
+<th style="text-align: center;">Track IDs</th>
+<th style="text-align: center;">Global IDF1</th>
+<th style="text-align: center;">CLEAR IDSW</th>
+<th style="text-align: center;">Longest Cov.</th>
+<th style="text-align: center;">Global RMSE / p50</th>
+<th style="text-align: center;">Global OKS mAP</th>
+<th style="text-align: center;">Jump Spikes (&gt;45 px)</th>
+<th style="text-align: center;">Mean Jitter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1a. Raw FastPose FP32 (23.1 FPS CPU)</strong></td>
+<td style="text-align: center;">4 (<code>mouse_1..4</code>)</td>
+<td style="text-align: center;">67.88%</td>
+<td style="text-align: center;">1,145</td>
+<td style="text-align: center;">66.7%</td>
+<td style="text-align: center;">163.40 / 11.87 px</td>
+<td style="text-align: center;">0.431</td>
+<td style="text-align: center;">8,864 (<code>13.55%</code>)</td>
+<td style="text-align: center;">80.81 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1b. Raw FastPose INT8 (3.33 MB, 54.5 FPS CPU)</strong></td>
+<td style="text-align: center;">4 (<code>mouse_1..4</code>)</td>
+<td style="text-align: center;">67.68%</td>
+<td style="text-align: center;">1,197</td>
+<td style="text-align: center;">66.9%</td>
+<td style="text-align: center;">164.23 / 11.75 px</td>
+<td style="text-align: center;">0.436</td>
+<td style="text-align: center;">9,169 (<code>13.86%</code>)</td>
+<td style="text-align: center;">83.55 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Motion-Only (<code>--temporal-smooth</code>)</strong></td>
+<td style="text-align: center;"><strong>18</strong> (<code>track_1..18</code>)</td>
+<td style="text-align: center;"><strong>47.55%</strong></td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">46.7%</td>
+<td style="text-align: center;">17.16* / 7.29 px</td>
+<td style="text-align: center;">0.405</td>
+<td style="text-align: center;">607 (<code>0.93%</code>)</td>
+<td style="text-align: center;">7.46 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Motion-Only + <code>filter-pose</code> <em>(no Cutie control)</em></strong></td>
+<td style="text-align: center;"><strong>18</strong> (<code>track_1..18</code>)</td>
+<td style="text-align: center;"><strong>47.56%</strong></td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">46.9%</td>
+<td style="text-align: center;">16.66* / 7.34 px</td>
+<td style="text-align: center;">0.407</td>
+<td style="text-align: center;"><strong>48 (<code>0.07%</code>)</strong></td>
+<td style="text-align: center;"><strong>3.74 px/f²</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Cutie Mask ID Auto-Correction (standard RLE)</strong></td>
+<td style="text-align: center;">2 + ghosts</td>
+<td style="text-align: center;">97.66%</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">95.9%</td>
+<td style="text-align: center;">19.90 / 7.15 px</td>
+<td style="text-align: center;">0.796</td>
+<td style="text-align: center;">1,276 (<code>1.95%</code>)</td>
+<td style="text-align: center;">10.87 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Cutie ID + Ghost Prune + <code>filter-pose</code> (FP32)</strong></td>
+<td style="text-align: center;"><strong>2</strong> (<code>res.</code>, <code>int.</code>)</td>
+<td style="text-align: center;">98.32%</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">96.8%</td>
+<td style="text-align: center;"><strong>18.40</strong> / 7.10 px</td>
+<td style="text-align: center;">0.796</td>
+<td style="text-align: center;">98 (<code>0.15%</code>)</td>
+<td style="text-align: center;">4.58 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Cutie ID + Auto Rescue + Ghost Prune + <code>filter-pose</code></strong></td>
+<td style="text-align: center;"><strong>2</strong> (<code>res.</code>, <code>int.</code>)</td>
+<td style="text-align: center;">98.32%</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">96.8%</td>
+<td style="text-align: center;">18.47 / 7.10 px</td>
+<td style="text-align: center;">0.797</td>
+<td style="text-align: center;">100 (<code>0.15%</code>)</td>
+<td style="text-align: center;">4.58 px/f²</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. INT8 End-to-End (54.5 FPS + Cutie + <code>filter-pose</code>)</strong></td>
+<td style="text-align: center;"><strong>2</strong> (<code>res.</code>, <code>int.</code>)</td>
+<td style="text-align: center;"><strong>98.64%</strong></td>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: center;"><strong>97.3%</strong></td>
+<td style="text-align: center;">18.47 / <strong>7.07 px</strong></td>
+<td style="text-align: center;"><strong>0.803</strong></td>
+<td style="text-align: center;">115 (<code>0.17%</code>)</td>
+<td style="text-align: center;">4.70 px/f²</td>
+</tr>
+</tbody>
+</table>
+<p><em>*Stages 2–3 report RMSE over only the 46.7–46.9% of frames covered by the single best-matched fragment per animal (19.77 / 19.17 px across all 18 fragments under per-fragment oracle assignment), masking the 18-track fragmentation that collapses global IDF1 to 47.6% and global OKS mAP to 0.407. Stage 7 runs all 4,881 frames at <strong>54.5 FPS pure CPU (1.8× real-time)</strong> and reaches <strong>98.64% IDF1</strong>, <strong>97.31% MOTA</strong>, <strong>99.96% semantic ID accuracy</strong>, and <strong>0.803 global OKS mAP</strong>. On a controlled 120-frame identical-coat Cutie mask-swap stress test (swap injected at <code>f=60</code>), <code>cutie_mask_swap_suspect</code> pinpoints exact <code>f=60</code> (<code>120×</code> compression, 1 span) and a single <code>Swap forward</code> click restores global IDF1 <code>50.0% → 100.0%</code>, IDSW <code>2 → 0</code>, and RMSE <code>83.72 → 0.00 px</code>. Ground-truth scoring aligns legacy CalMS21 image-handedness ear/hip order to canonical MARS anatomical left/right.</em></p>
+<hr />
+<h2 id="step-6-python-api-equivalent-end-to-end-script">Step 6: Python API Equivalent (End-to-End Script)<a class="headerlink" href="#step-6-python-api-equivalent-end-to-end-script" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">annolid.annotation.pose_interop.converters</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_pose_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.annotation.pose_interop.labelme</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_pose_to_labelme_dir</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.annotation.pose_schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">PoseSchema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.pose.predictor</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastPosePredictor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.postprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CutiePoseIDConfig</span><span class="p">,</span>
+    <span class="n">PoseFilterConfig</span><span class="p">,</span>
+    <span class="n">correct_pose_ids_with_cutie_masks</span><span class="p">,</span>
+    <span class="n">filter_pose_dataset</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># 1. Run FastPose ONNX inference</span>
+<span class="n">FastPosePredictor</span><span class="p">(</span><span class="s2">"./fastpose_mars_v22_r18/best.onnx"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"onnx"</span><span class="p">)</span><span class="o">.</span><span class="n">predict_video</span><span class="p">(</span>
+    <span class="s2">"./mouse083_task1_annotator1.mp4"</span><span class="p">,</span>
+    <span class="s2">"./fastpose_raw"</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">schema</span> <span class="o">=</span> <span class="n">PoseSchema</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"./fastpose_raw/pose_schema.json"</span><span class="p">)</span>
+
+<span class="c1"># 2. Anchor IDs to Cutie COCO RLE masks + collision-safe chimera rescue</span>
+<span class="n">audit</span> <span class="o">=</span> <span class="n">correct_pose_ids_with_cutie_masks</span><span class="p">(</span>
+    <span class="s2">"./mouse083_cutie_masks_tracking.csv"</span><span class="p">,</span>
+    <span class="n">pose_source</span><span class="o">=</span><span class="s2">"./fastpose_raw"</span><span class="p">,</span>
+    <span class="n">pose_schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="s2">"./fastpose_cutie_rescued"</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="n">CutiePoseIDConfig</span><span class="p">(</span>
+        <span class="n">auto_rescue_chimeras</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">keypoint_naming_style</span><span class="o">=</span><span class="s2">"prefixed"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">apply_changes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">report_path</span><span class="o">=</span><span class="s2">"./cutie_rescued_report.json"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Auto-handled: </span><span class="si">{</span><span class="n">audit</span><span class="o">.</span><span class="n">auto_handled_pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% | "</span>
+    <span class="sa">f</span><span class="s2">"Compression: </span><span class="si">{</span><span class="n">audit</span><span class="o">.</span><span class="n">review_compression_ratio</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">x | "</span>
+    <span class="sa">f</span><span class="s2">"Rescued kps: </span><span class="si">{</span><span class="n">audit</span><span class="o">.</span><span class="n">chimera_keypoints_rescued</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Prune unmatched non-Cutie ghosts &amp; clean trajectories with filter-pose</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">read_pose_dataset</span><span class="p">(</span><span class="s2">"./fastpose_cutie_rescued"</span><span class="p">,</span> <span class="n">pose_schema</span><span class="o">=</span><span class="n">schema</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">fr</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">frames</span><span class="p">:</span>
+    <span class="n">fr</span><span class="o">.</span><span class="n">instances</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">inst</span> <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">fr</span><span class="o">.</span><span class="n">instances</span> <span class="k">if</span> <span class="n">inst</span><span class="o">.</span><span class="n">instance_name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"resident"</span><span class="p">,</span> <span class="s2">"intruder"</span><span class="p">}</span>
+    <span class="p">]</span>
+
+<span class="n">cleaned_ds</span><span class="p">,</span> <span class="n">summary</span> <span class="o">=</span> <span class="n">filter_pose_dataset</span><span class="p">(</span>
+    <span class="n">ds</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="n">PoseFilterConfig</span><span class="p">(</span>
+        <span class="n">min_confidence</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+        <span class="n">max_jump_px</span><span class="o">=</span><span class="mf">55.0</span><span class="p">,</span>
+        <span class="n">jump_mad_multiplier</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span>
+        <span class="n">enforce_bone_bounds</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">interpolate</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">,</span>
+        <span class="n">max_gap_frames</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"savgol"</span><span class="p">,</span>
+        <span class="n">window_length</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">polyorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">pose_schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">write_pose_to_labelme_dir</span><span class="p">(</span>
+    <span class="n">cleaned_ds</span><span class="p">,</span>
+    <span class="s2">"./fastpose_cleaned"</span><span class="p">,</span>
+    <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">prefix_labels_with_instance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">pose_schema_override</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</code></pre></div>
+<hr />
+<h2 id="related-guides-next-steps">Related Guides &amp; Next Steps<a class="headerlink" href="#related-guides-next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../cutie_pose_id_audit/">Cutie Mask-Guided Pose ID Audit Reference</a> — affinity formula, pure-NumPy COCO RLE details, issue codes, and CLI/Python API reference</li>
+<li><a href="../cutie_pose_id_audit_tutorial/">Step-by-Step Offline Cutie Pose ID Audit Tutorial</a> — 2-second 60-frame offline sandbox + dual-source DeepLabCut/SLEAP/COCO exports</li>
+<li><a href="../fastpose_studio_tutorial/">FastPose Studio Tutorial</a> — train, quantize, and benchmark custom FastPose models in the GUI</li>
+<li><a href="../mouse083_resident_intruder_showcase/">Resident-Intruder End-to-End Walkthrough (<code>mouse083_task1_annotator1</code>)</a> — ethograms, spatial zones, and HTML5/SVG reports on the same recording</li>
+<li><a href="../../pose_estimation_workflow/">Pose Estimation Workflow</a> — <code>eval-pose</code>, <code>extract-outliers</code>, <code>pose-kinematics</code>, and <code>render-pose-video</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

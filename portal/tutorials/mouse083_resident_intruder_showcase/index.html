@@ -768,6 +768,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2453,6 +2459,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cutie_pose_id_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cutie_pose_id_audit_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calms21_fastpose_cutie_pose_cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Labelme_to_YOLO_class_map/" class="md-nav__link">
         
   
@@ -3765,6 +3855,10 @@ mouse083_task1_annotator1_tracked.csv          # 9,757 rows: per-animal centroid
 <span class="w">  </span>--out<span class="w"> </span>mouse083_track_qc.json
 </code></pre></div>
 <p>Double-clicking any row in <strong>Analysis → Analysis &amp; Reporting Studio → Track QC &amp; Gaps</strong> jumps the main canvas straight to frame <code>3361</code> so you can repair the single occluded frame and re-propagate cleanly with Cutie or SAM3.</p>
+<div class="admonition tip">
+<p class="admonition-title">Anchoring FastPose 7-Keypoint Predictions to <code>mouse083</code> Cutie Masks</p>
+<p>Want to run neural pose inference (<strong>FastPose v2.2 ONNX</strong> at <code>54.5 FPS</code> pure-CPU INT8 / <code>23.1 FPS</code> FP32) directly on <code>mouse083_task1_annotator1.mp4</code>, anchor all <code>4,881</code> frames to the Cutie tracked <code>resident</code>/<code>intruder</code> COCO RLE masks (<strong><code>98.6%</code> global MOT IDF1</strong> vs. <code>47.6%</code> motion-only, <code>65.1×</code> audit compression), rescue close-contact chimeras, and clean spikes with <code>filter-pose</code>? Follow the companion <a href="../calms21_fastpose_cutie_pose_cleaning/">Real CalMS21 FastPose + Cutie Pose Cleaning Walkthrough</a>.</p>
+</div>
 <h2 id="4-ethogram-timeline-social-proximity-arena-kinematics">4. Ethogram Timeline, Social Proximity &amp; Arena Kinematics<a class="headerlink" href="#4-ethogram-timeline-social-proximity-arena-kinematics" title="Permanent link">&para;</a></h2>
 <p><img alt="Ethogram timeline raster, inter-animal centroid proximity curve, thigmotaxis arena trajectories, and behavior time budget for mouse083_task1_annotator1" src="../../imgs/showcase/mouse083_ethogram_kinematics.png" /></p>
 <p>Running Annolid's kinematics, body-part ethogram, and time-budget analytics on <code>mouse083_task1_annotator1</code> produces:</p>
