@@ -772,6 +772,8 @@
       
         
       
+        
+      
     
     
     
@@ -834,6 +836,34 @@
     
   
     Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project_health_and_annotation_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Health, Diff, Merge & Snapshots
   
 
     
@@ -3690,6 +3720,21 @@ annolid-run<span class="w"> </span>behavior-qc<span class="w"> </span>exported_e
 annolid-run<span class="w"> </span>behavior-irr<span class="w"> </span>rater_1.csv<span class="w"> </span>rater_2.csv<span class="w"> </span>--schema<span class="w"> </span>project.annolid.json<span class="w"> </span>--bin-seconds<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>--csv-out<span class="w"> </span>irr_summary.csv
 annolid-run<span class="w"> </span>behavior-cohort<span class="w"> </span>./scored_csvs/<span class="w"> </span>--metadata-csv<span class="w"> </span>unblind_key.csv<span class="w"> </span>--summary-csv<span class="w"> </span>cohort_summary.csv<span class="w"> </span>--transitions-csv<span class="w"> </span>cohort_transitions.csv
 </code></pre></div>
+<p>Project health diagnostics, NDJSON annotation store compaction, dual-storage sync/merge, run-comparison diff, and checksummed snapshot/restore commands (see <a href="../project_health_and_annotation_ops/">Project Health, Diff, Merge, and Annotation Operations</a>):</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>doctor<span class="w"> </span>./my_project/<span class="w"> </span>--training-ready
+annolid-run<span class="w"> </span>doctor<span class="w"> </span>./my_project/<span class="w"> </span>--fix<span class="w"> </span>--compact<span class="w"> </span>--dry-run
+annolid-run<span class="w"> </span>doctor<span class="w"> </span>./my_project/<span class="w"> </span>--fix<span class="w"> </span>--compact<span class="w"> </span>--output<span class="w"> </span>doctor_report.json
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>compact<span class="w"> </span>./session_results/<span class="w"> </span>--dry-run
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>compact<span class="w"> </span>./session_results/<span class="w"> </span>--salvage-corrupt
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>diff<span class="w"> </span>./baseline_results/<span class="w"> </span>./candidate_results/<span class="w"> </span>--iou-threshold<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--review-csv<span class="w"> </span>divergent_frames.csv<span class="w"> </span>--report-html<span class="w"> </span>diff_report.html<span class="w"> </span>--output<span class="w"> </span>diff_report.json
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>materialize<span class="w"> </span>./session_results/<span class="w"> </span>--to-json<span class="w"> </span>--output<span class="w"> </span>./exported_json/
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>materialize<span class="w"> </span>./exported_json/<span class="w"> </span>--to-ndjson<span class="w"> </span>--output<span class="w"> </span>./session_results/
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>merge<span class="w"> </span>./rater_a/<span class="w"> </span>./rater_b/<span class="w"> </span>--output<span class="w"> </span>./merged_results/<span class="w"> </span>--strategy<span class="w"> </span>union<span class="w"> </span>--dry-run
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>relabel<span class="w"> </span>./session_results/<span class="w"> </span>--from<span class="w"> </span>mouse_old<span class="w"> </span>--to<span class="w"> </span>mouse_1<span class="w"> </span>--dry-run
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>snapshot<span class="w"> </span>./my_project/<span class="w"> </span>--output<span class="w"> </span>./backups/session1_snapshot.zip
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>restore<span class="w"> </span>./backups/session1_snapshot.zip<span class="w"> </span>--output<span class="w"> </span>./my_project/<span class="w"> </span>--dry-run
+annolid-run<span class="w"> </span>annotations<span class="w"> </span>split<span class="w"> </span>./my_yolo/data.yaml<span class="w"> </span>--output<span class="w"> </span>./my_yolo_clean/<span class="w"> </span>--val-ratio<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span>--dry-run
+</code></pre></div>
 <p>Security-focused agent commands:</p>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>agent-security-check
 annolid-run<span class="w"> </span>agent-security-audit
@@ -3737,6 +3782,7 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
 <li><a href="../install_with_uv/">uv Setup</a></li>
 <li><a href="../one_line_install_choices/">One-Line Installer</a></li>
 <li><a href="../workflows/">Workflows</a></li>
+<li><a href="../project_health_and_annotation_ops/">Project Health, Diff, Merge &amp; Snapshots</a></li>
 <li><a href="../tutorials/mouse083_resident_intruder_showcase/">Featured Walkthrough (<code>mouse083_task1_annotator1</code>)</a></li>
 <li><a href="../reporting_and_statistics/">Reporting and Statistics</a></li>
 <li><a href="../two_mice_simulation/">Two-Mouse 3D Simulation</a></li>
