@@ -16,7 +16,7 @@
         <link rel="prev" href="../sam3d/">
       
       
-        <link rel="next" href="../agent_annolid_run/">
+        <link rel="next" href="../agent_skills_and_playbook/">
       
       
         
@@ -2539,6 +2539,8 @@
       
         
       
+        
+      
     
     
     
@@ -2867,6 +2869,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_skills_and_playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AGENTS.md, Skills & Playbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3978,6 +4008,11 @@ or running repeatable workflows through the agent stack.</p>
     <a href="../agent_annolid_run/">Open agent CLI guide</a>
   </article>
   <article class="ann-card">
+    <h3>AGENTS.md, Skills &amp; Playbook</h3>
+    <p>Structure <code>AGENTS.md</code>, on-demand <code>SKILL.md</code> playbooks, context hygiene, and verification loops.</p>
+    <a href="../agent_skills_and_playbook/">Open skills &amp; playbook guide</a>
+  </article>
+  <article class="ann-card">
     <h3>MCP</h3>
     <p>Connect external tools and resources through Model Context Protocol servers.</p>
     <a href="../mcp/">Open MCP guide</a>
@@ -4007,15 +4042,17 @@ or running repeatable workflows through the agent stack.</p>
 <h2 id="recommended-sequence">Recommended Sequence<a class="headerlink" href="#recommended-sequence" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Start with <a href="../agent_annolid_run/">Annolid Agent and annolid-run</a> for safe CLI execution.</li>
-<li>Configure <a href="../mcp/">MCP</a> if you need external tools or browser/file bridges.</li>
+<li>Review <a href="../agent_skills_and_playbook/">AGENTS.md, Skills &amp; Power-User Playbook</a> to structure workspace instructions, <code>.agents/skills</code> playbooks, and context hygiene.</li>
+<li>Configure <a href="../mcp/">MCP</a> with lean tool filters if you need external tools or browser/file bridges.</li>
 <li>Set up <a href="../agent_workspace/">Google Integrations</a> and <a href="../agent_secrets/">Agent Secrets</a> before enabling integrations.</li>
 <li>Review <a href="../agent_security/">Agent Security</a> and <a href="../memory/">Memory Subsystem</a> before turning on broader automation.</li>
 </ol>
 <h2 id="what-lives-here">What Lives Here<a class="headerlink" href="#what-lives-here" title="Permanent link">&para;</a></h2>
 <ul>
 <li>typed agent tool execution,</li>
+<li>workspace <code>AGENTS.md</code>, on-demand <code>SKILL.md</code> playbooks, context compaction, and 2-strike recovery,</li>
 <li>bot-assisted model discovery, training help, and background fine-tuning runs,</li>
-<li>MCP connectivity,</li>
+<li>lean MCP connectivity and annotation-aware safety gating,</li>
 <li>Codex and ACP integration notes,</li>
 <li>calendar and Google integrations,</li>
 <li>secret handling,</li>

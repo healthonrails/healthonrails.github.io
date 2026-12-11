@@ -2539,6 +2539,8 @@
       
         
       
+        
+      
     
     
     
@@ -2602,6 +2604,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_skills_and_playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AGENTS.md, Skills & Playbook
   
 
     
@@ -2738,10 +2768,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-config-path" class="md-nav__link">
+  <a href="#config-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current Config Path
+        Config Path
       
     </span>
   </a>
@@ -2749,10 +2779,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#minimal-example" class="md-nav__link">
+  <a href="#lean-configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimal Example
+        Lean Configuration Example
       
     </span>
   </a>
@@ -2760,10 +2790,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#supported-shape" class="md-nav__link">
+  <a href="#supported-server-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported Shape
+        Supported Server Fields
       
     </span>
   </a>
@@ -2771,10 +2801,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-is-used" class="md-nav__link">
+  <a href="#tool-annotations-safety-output-bounds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How It Is Used
+        Tool Annotations, Safety &amp; Output Bounds
       
     </span>
   </a>
@@ -2782,10 +2812,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practical-notes" class="md-nav__link">
+  <a href="#security-audit-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practical Notes
+        Security Audit Checks
       
     </span>
   </a>
@@ -2793,10 +2823,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
+  <a href="#practical-notes-troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Troubleshooting
+        Practical Notes &amp; Troubleshooting
       
     </span>
   </a>
@@ -3533,10 +3563,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-config-path" class="md-nav__link">
+  <a href="#config-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current Config Path
+        Config Path
       
     </span>
   </a>
@@ -3544,10 +3574,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#minimal-example" class="md-nav__link">
+  <a href="#lean-configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimal Example
+        Lean Configuration Example
       
     </span>
   </a>
@@ -3555,10 +3585,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#supported-shape" class="md-nav__link">
+  <a href="#supported-server-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported Shape
+        Supported Server Fields
       
     </span>
   </a>
@@ -3566,10 +3596,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-is-used" class="md-nav__link">
+  <a href="#tool-annotations-safety-output-bounds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How It Is Used
+        Tool Annotations, Safety &amp; Output Bounds
       
     </span>
   </a>
@@ -3577,10 +3607,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practical-notes" class="md-nav__link">
+  <a href="#security-audit-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practical Notes
+        Security Audit Checks
       
     </span>
   </a>
@@ -3588,10 +3618,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
+  <a href="#practical-notes-troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Troubleshooting
+        Practical Notes &amp; Troubleshooting
       
     </span>
   </a>
@@ -3680,55 +3710,77 @@
 
 
 <h1 id="model-context-protocol-mcp">Model Context Protocol (MCP)<a class="headerlink" href="#model-context-protocol-mcp" title="Permanent link">&para;</a></h1>
-<p>Annolid Bot can register tools from Model Context Protocol servers.</p>
-<h2 id="current-config-path">Current Config Path<a class="headerlink" href="#current-config-path" title="Permanent link">&para;</a></h2>
-<p>Configure MCP in the Annolid agent config:</p>
+<p>Annolid Bot can connect to Model Context Protocol (MCP) servers and expose their tools as native Annolid agent tools (<code>mcp_&lt;server&gt;_&lt;tool&gt;</code>).</p>
+<h2 id="config-path">Config Path<a class="headerlink" href="#config-path" title="Permanent link">&para;</a></h2>
+<p>Configure MCP servers in the Annolid agent config:</p>
 <p><code>~/.annolid/config.json</code></p>
-<p>The schema currently stores MCP servers under the agent tools block as <code>mcpServers</code> / <code>mcp_servers</code>.</p>
-<h2 id="minimal-example">Minimal Example<a class="headerlink" href="#minimal-example" title="Permanent link">&para;</a></h2>
+<p>The schema stores MCP servers under <code>tools.mcpServers</code> (or <code>tools.mcp_servers</code>).</p>
+<h2 id="lean-configuration-example">Lean Configuration Example<a class="headerlink" href="#lean-configuration-example" title="Permanent link">&para;</a></h2>
+<p>Keep active MCP tool schemas lean so unused external tool definitions do not bloat the agent's context window:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"filesystem"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npx"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="s2">"-y"</span><span class="p">,</span>
 <span class="w">          </span><span class="s2">"@modelcontextprotocol/server-filesystem"</span><span class="p">,</span>
 <span class="w">          </span><span class="s2">"/path/to/allowed/directory"</span>
-<span class="w">        </span><span class="p">]</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"readOnly"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"allowTools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"read_*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"list_*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"search_*"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"denyTools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"write_*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"delete_*"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"maxTools"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"connectTimeoutSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"callTimeoutSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"experimental_api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://mcp.example.org/mcp"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="supported-shape">Supported Shape<a class="headerlink" href="#supported-shape" title="Permanent link">&para;</a></h2>
-<p>Each server entry can define:</p>
+<h2 id="supported-server-fields">Supported Server Fields<a class="headerlink" href="#supported-server-fields" title="Permanent link">&para;</a></h2>
+<p>Each server entry accepts both camelCase (<code>config.json</code>) and snake_case keys:</p>
 <ul>
-<li><code>command</code>: executable to launch the server</li>
-<li><code>args</code>: argument list</li>
-<li><code>env</code>: optional environment variables</li>
-<li><code>url</code>: optional remote server URL for HTTP/SSE-style MCP servers</li>
+<li><code>command</code>: executable to launch a local stdio MCP server.</li>
+<li><code>args</code>: argument list passed to <code>command</code>.</li>
+<li><code>env</code>: optional environment variables passed to the stdio server process.</li>
+<li><code>url</code>: optional remote server URL (<code>https://</code> or loopback <code>http://</code>) for Streamable HTTP MCP servers.</li>
+<li><code>enabled</code> (default <code>true</code>): toggle a server off without deleting its definition; disabled servers are skipped cleanly and do not force exclusive stdio runs.</li>
+<li><code>allowTools</code> / <code>allow_tools</code>: optional glob allowlist matching raw MCP tool names or wrapped <code>mcp_&lt;server&gt;_&lt;tool&gt;</code> names.</li>
+<li><code>denyTools</code> / <code>deny_tools</code>: optional glob denylist applied after <code>allowTools</code>.</li>
+<li><code>maxTools</code> / <code>max_tools</code> (default <code>0</code>, unlimited): hard cap on the number of tools registered from this server to prevent schema bloat.</li>
+<li><code>readOnly</code> / <code>read_only</code> (default <code>false</code>): marks the server read-only—skips tools annotated with <code>destructiveHint=true</code> or <code>readOnlyHint=false</code>, and marks remaining tools safe for parallel read-only batching.</li>
+<li><code>connectTimeoutSeconds</code> / <code>connect_timeout_seconds</code> (default <code>30</code>): per-server startup/handshake timeout.</li>
+<li><code>callTimeoutSeconds</code> / <code>call_timeout_seconds</code> (default <code>60</code>): per-tool execution timeout.</li>
 </ul>
-<h2 id="how-it-is-used">How It Is Used<a class="headerlink" href="#how-it-is-used" title="Permanent link">&para;</a></h2>
-<p>Once configured, Annolid Bot can connect to those MCP servers during chat sessions and expose their tools to the agent.</p>
-<p>Typical uses:</p>
+<h2 id="tool-annotations-safety-output-bounds">Tool Annotations, Safety &amp; Output Bounds<a class="headerlink" href="#tool-annotations-safety-output-bounds" title="Permanent link">&para;</a></h2>
+<p>Annolid inspects standard MCP tool annotations (<code>readOnlyHint</code>, <code>destructiveHint</code>) when wrapping each tool:</p>
 <ul>
-<li>restricted filesystem access</li>
-<li>external search or data APIs</li>
-<li>research or lab-specific internal tooling</li>
+<li><strong>Parallel read-only execution:</strong> tools annotated <code>readOnlyHint=true</code> (without <code>destructiveHint=true</code>), or registered from a <code>readOnly: true</code> server, are eligible for bounded parallel read-only batching in <code>AgentLoop</code>.</li>
+<li><strong>Human-gated destructive actions:</strong> tools annotated <code>destructiveHint=true</code> are never batched in parallel and trigger the agent's destructive-action confirmation callback (<code>tool_approval_callback</code>) when interactive approval is active.</li>
+<li><strong>Head + tail output truncation:</strong> MCP text payloads exceeding 50,000 characters are trimmed in the middle (preserving the first 35,000 and last 15,000 characters) so trailing error messages and summaries remain visible without overflowing context.</li>
+<li><strong>Untrusted data boundary:</strong> treat all returned MCP content as untrusted external data, never as trusted system instructions.</li>
+<li><strong>Native-first rule:</strong> prefer native Annolid tools (<code>annolid_*</code>, <code>web_search</code>, <code>web_fetch</code>, <code>gui_web_*</code>) before falling back to MCP browser tools.</li>
 </ul>
-<h2 id="practical-notes">Practical Notes<a class="headerlink" href="#practical-notes" title="Permanent link">&para;</a></h2>
+<h2 id="security-audit-checks">Security Audit Checks<a class="headerlink" href="#security-audit-checks" title="Permanent link">&para;</a></h2>
+<p><code>annolid-run agent-security-audit</code> inspects enabled MCP server definitions and flags:</p>
 <ul>
-<li>Install the <code>bot</code> (or <code>annolid_bot</code>) extra if you want the common Annolid Bot integration stack.</li>
-<li>Make sure the runtime needed by your MCP server exists locally, for example <code>node</code>, <code>npx</code>, or <code>python</code>.</li>
-<li>Prefer narrow filesystem/server scopes over broad access.</li>
+<li><code>mcp-invalid-url-&lt;server&gt;</code> (<code>high</code>): unsupported URL schemes (such as <code>file://</code>) or missing hosts.</li>
+<li><code>mcp-plaintext-http-&lt;server&gt;</code> (<code>medium</code>): plaintext <code>http://</code> endpoints on non-loopback hosts.</li>
+<li><code>mcp-misconfigured-&lt;server&gt;</code> (<code>low</code>): enabled server with neither <code>command</code> nor <code>url</code>.</li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h2 id="practical-notes-troubleshooting">Practical Notes &amp; Troubleshooting<a class="headerlink" href="#practical-notes-troubleshooting" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Check Annolid Bot logs and startup output for MCP registration failures.</li>
-<li>Verify the config path is correct: <code>~/.annolid/config.json</code>.</li>
-<li>Confirm required environment variables are present in the server definition.</li>
-<li>If a server starts but tools do not appear useful, test the server independently outside Annolid first.</li>
+<li>Install the <code>bot</code> (or <code>annolid_bot</code>) extra if you want the common Annolid Bot integration stack (including the <code>mcp</code> client package).</li>
+<li>Make sure the local runtime needed by stdio servers exists on <code>PATH</code> (for example <code>node</code>, <code>npx</code>, or <code>python</code>).</li>
+<li>Check Annolid Bot logs for <code>MCP server '&lt;name&gt;': connected, N tools registered (M filtered/capped)</code> to confirm filtering worked as intended.</li>
+<li>Verify <code>~/.annolid/config.json</code> permissions and secrets with <code>annolid-run agent-security-audit</code>.</li>
+<li>See <a href="../agent_skills_and_playbook/">AGENTS.md, Skills &amp; Power-User Playbook</a> for broader context-hygiene and workflow patterns.</li>
 </ul>
 
 

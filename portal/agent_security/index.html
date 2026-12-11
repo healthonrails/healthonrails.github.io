@@ -2539,6 +2539,8 @@
       
         
       
+        
+      
     
     
     
@@ -2602,6 +2604,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent_skills_and_playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AGENTS.md, Skills & Playbook
   
 
     
@@ -3032,6 +3062,17 @@
     <span class="md-ellipsis">
       
         WhatsApp Webhook Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcp-server-transport-and-destructive-tool-hygiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP Server Transport and Destructive Tool Hygiene
       
     </span>
   </a>
@@ -3849,6 +3890,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mcp-server-transport-and-destructive-tool-hygiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP Server Transport and Destructive Tool Hygiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#unsigned-auto-updates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4172,6 +4224,14 @@ injecting a message into the agent. Configure the app secret before enabling
 the webhook or forwarding it through a public HTTPS tunnel.</p>
 <p>Outbound WhatsApp Cloud API calls also require an HTTPS, publicly resolvable
 <code>graph.facebook.com</code> endpoint before Annolid attaches the access token.</p>
+<h3 id="mcp-server-transport-and-destructive-tool-hygiene">MCP Server Transport and Destructive Tool Hygiene<a class="headerlink" href="#mcp-server-transport-and-destructive-tool-hygiene" title="Permanent link">&para;</a></h3>
+<p>The audit also checks enabled MCP servers under <code>tools.mcp_servers</code> (<code>mcpServers</code>):</p>
+<ul>
+<li><code>mcp-invalid-url-&lt;server&gt;</code> (<code>high</code>): flags unsupported URL schemes (such as <code>file://</code>) or missing hosts.</li>
+<li><code>mcp-plaintext-http-&lt;server&gt;</code> (<code>medium</code>): flags plaintext <code>http://</code> remote MCP endpoints on non-loopback hosts.</li>
+<li><code>mcp-misconfigured-&lt;server&gt;</code> (<code>low</code>): flags enabled servers that define neither <code>command</code> nor <code>url</code>.</li>
+</ul>
+<p>At runtime, Annolid enforces per-server <code>enabled</code>, <code>allow_tools</code>/<code>deny_tools</code>, <code>max_tools</code>, and <code>read_only</code> filters, skips destructive tools on read-only servers, and routes MCP tools annotated with <code>destructiveHint=true</code> through <code>tool_approval_callback</code> when interactive approval is enabled.</p>
 <h3 id="unsigned-auto-updates">Unsigned Auto Updates<a class="headerlink" href="#unsigned-auto-updates" title="Permanent link">&para;</a></h3>
 <p>If automatic updates are enabled without strict signature requirements, the audit flags it.</p>
 <p>Recommended action:</p>
