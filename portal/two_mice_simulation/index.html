@@ -1145,6 +1145,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fur-bedding-and-rendering-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fur, bedding and rendering cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#neuroscience-behavioral-arenas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3610,6 +3621,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fur-bedding-and-rendering-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fur, bedding and rendering cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#neuroscience-behavioral-arenas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3789,6 +3811,27 @@ social investigation, rearing, and grooming. This is a procedural visualization,
 not a validated animal biomechanics model. Heart rate and respiration in the HUD
 are illustrative estimates.</p>
 <p><img alt="Two-Mouse Three.js 3D simulation showing procedural C57BL/6 and BALB/c mice on an aspen-bedded open-field floor" src="../imgs/showcase/sim_two_mice_arena.png" /></p>
+<h3 id="fur-bedding-and-rendering-cost">Fur, bedding and rendering cost<a class="headerlink" href="#fur-bedding-and-rendering-cost" title="Permanent link">&para;</a></h3>
+<p>The default Gaussian coat and bedding use a stable seed per tuft so overlapping
+fibers fill gaps without a repeating screen pattern. Some grain remains in close
+views. For smoother stills, append <code>&amp;stochastic=0</code> to a seeded URL such as
+<code>two_mice.html?dataset=1&amp;seed=20260713&amp;camera_view=oblique-close</code>. This uses
+alpha blending, which can change apparent depth where fibers overlap. Keep
+the renderer, seed, viewport, and frame fixed when comparing captures.</p>
+<p>To inspect the muzzle, eyelids, ears, and whiskers, open
+<code>two_mice.html?dataset=1&amp;seed=20260713&amp;anatomy_qa=head-three-quarter</code>.
+Add <code>&amp;anatomy_subject=white</code> for the BALB/c mouse. Use <code>anatomy_qa=torso-side</code>
+to check the shoulder, flank, haunch, and paw profiles. These inspection views
+hide the tail and the second subject. Use ordinary dataset mode for exports.</p>
+<p>Paw contact shadows follow the projected soles and fade as the feet lift.
+Shadows are excluded from the segmentation masks. The revised ear and muzzle
+geometry can change projected landmark coordinates and mask boundaries.
+Record the simulator revision with each dataset to reproduce those labels.</p>
+<p>The open field uses instanced shavings with shaded edges. Each paw batches its
+fixed pads together while individual toes still flex. The tail solver reuses
+point buffers and a single inverse transform per mouse per update. Inspect
+<code>window.annolidTwoMice.getDiagnostics().renderer</code> in the browser console for
+draw calls, triangles, and active splats.</p>
 <h2 id="neuroscience-behavioral-arenas">Neuroscience behavioral arenas<a class="headerlink" href="#neuroscience-behavioral-arenas" title="Permanent link">&para;</a></h2>
 <p>Switch arenas live from <strong>Simulation Controls → Arena</strong>, launch directly via URL
 query parameter (<code>two_mice.html?arena=&lt;id&gt;</code>), or control them programmatically via

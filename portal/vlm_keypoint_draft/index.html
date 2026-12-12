@@ -1406,6 +1406,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#empirically-validated-annolid-improvements-caltech-mars-antigravity-neon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empirically Validated Annolid Improvements (Caltech MARS + Antigravity Neon)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3714,6 +3725,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#empirically-validated-annolid-improvements-caltech-mars-antigravity-neon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empirically Validated Annolid Improvements (Caltech MARS + Antigravity Neon)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3877,6 +3899,19 @@
 <ul>
 <li><strong>Transparent cost estimation:</strong> Local Ollama runs report <code>pricing_source="local_free"</code>, built-in cloud rates report <code>"table"</code>, and unknown cloud models explicitly flag <code>has_unknown_pricing=true</code> so unpriced models are never mistaken for <code>$0.00</code>. Override rates anytime via <code>--price-input</code> / <code>--price-output</code> (USD per 1M tokens) or <code>~/.annolid/vlm_pricing.json</code> (e.g. <code>{"gemini:my-model": [1.5, 10.0]}</code>).</li>
 <li><strong>Dual storage compatibility:</strong> Batch drafting, reference auditing, and filtered export read both per-frame disk <code>.json</code> files and <code>AnnotationStore</code> (<code>*_annotations.ndjson</code>) records consistently, with per-frame <code>.json</code> taking precedence as manual overrides.</li>
+</ul>
+<h2 id="empirically-validated-annolid-improvements-caltech-mars-antigravity-neon">Empirically Validated Annolid Improvements (Caltech MARS + Antigravity Neon)<a class="headerlink" href="#empirically-validated-annolid-improvements-caltech-mars-antigravity-neon" title="Permanent link">&para;</a></h2>
+<p>Benchmarking Kawakita (2026) directly on Caltech MARS Top-View (<code>output/caltech_mars_top/mars_eval_400</code>, DOI <code>10.22002/D1.2011</code>) with Antigravity Gemini 4 Neon (<code>low</code> / <code>medium</code> / <code>high</code> / <code>xhigh</code>) surfaced four production improvements built directly into <code>annolid.services.vlm_keypoint_draft</code>:</p>
+<ol>
+<li><strong>Full-Bleed 2x CLAHE Cropping (<code>crop_upscale_factor=2</code>, <code>crop_enhance_clahe=True</code>):</strong> Keeps cropped target regions strictly edge-to-edge (zero exterior border margins so native <code>0-1000</code> grounding stays aligned) while 55/45 luminance CLAHE improves low-contrast albino/bright-on-bright subjects.</li>
+<li><strong>Polarity-Guarded, Chirality-Audited Multi-Scale Fusion (<code>multiscale_fusion=True</code>, <code>fuse_multiscale_instance_drafts</code>, <code>check_dorsal_chirality</code>):</strong> Runs global full-frame Pass 1 followed by 100% mask-free local self-cropping Pass 2, fusing coordinates with anatomical chirality and heading-polarity guards.</li>
+<li><strong>Zero-Cost Thinking-Token Uncertainty Side-Channel (<code>VLMCallUsage.thinking_tokens</code>, <code>compute_composite_uncertainty_scores</code>):</strong> Tracks reasoning tokens emitted by Antigravity CLI and Gemini APIs and combines percentile-ranked thinking tokens, verbalized confidence, and multi-scale disagreement into <code>VLMKeypointPrediction.composite_uncertainty</code> to prioritize selective human review.</li>
+<li><strong>Antigravity CLI Reasoning Hardening:</strong> Instructs headless <code>agy</code> runs to inspect images directly via <code>read_file</code> without extraneous tool calls and automatically floors request timeouts (<code>&gt;= 480 s</code> for <code>high</code>, <code>&gt;= 900 s</code> for <code>xhigh</code>/<code>max</code>) so deep spatial reasoning turns complete cleanly.</li>
+</ol>
+<p>Reproducible benchmark scripts:</p>
+<ul>
+<li><code>scripts/benchmark_vlm_keypoint_draft_mars.py</code> — stratified 4-regime Caltech MARS zero-shot effort scaling, multi-scale/visual-prompt ablations, and uncertainty calibration.</li>
+<li><code>scripts/benchmark_vlm_downstream_fastpose_mars.py</code> — leak-free <code>N=20</code> downstream Annolid FastPose-SuperMouse training comparing Human GT vs unedited Neon XHigh vs Annolid mask-free multi-scale vs 20% composite-uncertainty review across all 400 held-out mice.</li>
 </ul>
 
 
