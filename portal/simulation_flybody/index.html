@@ -1348,7 +1348,7 @@
   <span class="md-ellipsis">
     
   
-    Two-Mouse 3D Simulation
+    Mouse Behavior Simulator
   
 
     
@@ -4133,7 +4133,7 @@ write Annolid-compatible NDJSON output:</p>
 Three.js viewer.</p>
 <p><img alt="Annolid Three.js simulation viewer rendering the 3D FlyBody anatomical trajectory example with timeline controls" src="../imgs/showcase/sim_flybody_3d.png" /></p>
 <p>Menu path:</p>
-<div class="highlight"><pre><span></span><code>View -&gt; 3D Examples -&gt; Open Simulation Output…
+<div class="highlight"><pre><span></span><code>View -&gt; 3D &amp; Reconstruction -&gt; Simulation -&gt; Open Simulation Output…
 </code></pre></div>
 <p>What it shows:</p>
 <ul>
@@ -4158,7 +4158,7 @@ example payloads can suppress debug overlays like:</p>
 </ul>
 <p>If you do not already have simulation NDJSON, the GUI can run the workflow for
 you:</p>
-<div class="highlight"><pre><span></span><code>View -&gt; 3D Examples -&gt; Run Simulation to 3D Viewer…
+<div class="highlight"><pre><span></span><code>View -&gt; 3D &amp; Reconstruction -&gt; Simulation -&gt; Run Simulation to 3D Viewer…
 </code></pre></div>
 <p>That dialog accepts:</p>
 <ul>
@@ -4172,7 +4172,7 @@ you:</p>
 immediately in the Three.js viewer.</p>
 <p>To inspect whether the optional FlyBody runtime is actually ready before
 launching the example:</p>
-<div class="highlight"><pre><span></span><code>View -&gt; 3D Examples -&gt; FlyBody Status…
+<div class="highlight"><pre><span></span><code>View -&gt; 3D &amp; Reconstruction -&gt; Simulation -&gt; FlyBody Status…
 </code></pre></div>
 <p>The setup dialog reports:</p>
 <ul>
@@ -4193,10 +4193,10 @@ launching the example:</p>
 </ul>
 <p>Annolid does not install FlyBody by default. Opening the FlyBody example or
 the 3D viewer uses the Three.js workflow directly; install/update FlyBody only
-if you want live behavior rollouts via <code>View -&gt; 3D Examples -&gt; Install FlyBody…</code>
+if you want live behavior rollouts via <code>View -&gt; 3D &amp; Reconstruction -&gt; Simulation -&gt; Install FlyBody…</code>
 or <code>Install / Update</code> from the setup dialog.</p>
 <h2 id="3b-flybody-example-uses-the-local-repo-when-present">3B. FlyBody Example Uses the Local Repo When Present<a class="headerlink" href="#3b-flybody-example-uses-the-local-repo-when-present" title="Permanent link">&para;</a></h2>
-<p>The <code>View -&gt; 3D Examples -&gt; FlyBody 3D Example</code> entry is now the fast path. It
+<p>The <code>View -&gt; 3D &amp; Reconstruction -&gt; 3D Examples -&gt; FlyBody 3D Example</code> entry is now the fast path. It
 opens the FlyBody mesh/example immediately and does not block on a live rollout.
 The same Three.js viewer now owns FlyBody live controls, so Annolid no longer
 needs separate menu items for each behavior.</p>
@@ -4260,7 +4260,7 @@ assets.</p>
 <p>If no local FlyBody checkout is available, the example still opens using the
 built-in skeleton-only fallback.</p>
 <p>To install FlyBody from the GUI instead of doing it manually:</p>
-<div class="highlight"><pre><span></span><code>View -&gt; 3D Examples -&gt; Install FlyBody…
+<div class="highlight"><pre><span></span><code>View -&gt; 3D &amp; Reconstruction -&gt; Simulation -&gt; Install FlyBody…
 </code></pre></div>
 <p>That action:</p>
 <ul>

@@ -27,7 +27,7 @@
     
     
       
-        <title>Two-Mouse 3D Simulation - Annolid Docs</title>
+        <title>Mouse Behavior Simulator - Annolid Docs</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#two-mouse-threejs-simulation" class="md-skip">
+        <a href="#mouse-behavior-simulator" class="md-skip">
           Skip to content
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Two-Mouse 3D Simulation
+              Mouse Behavior Simulator
             
           </span>
         </div>
@@ -1101,7 +1101,7 @@
   <span class="md-ellipsis">
     
   
-    Two-Mouse 3D Simulation
+    Mouse Behavior Simulator
   
 
     
@@ -1119,7 +1119,7 @@
   <span class="md-ellipsis">
     
   
-    Two-Mouse 3D Simulation
+    Mouse Behavior Simulator
   
 
     
@@ -1145,6 +1145,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#anatomy-and-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomy and movement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anatomy and movement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#fur-bedding-and-rendering-cost" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1152,6 +1164,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3621,6 +3638,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#anatomy-and-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomy and movement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anatomy and movement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#fur-bedding-and-rendering-cost" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3628,6 +3657,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3795,22 +3829,42 @@
   
 
 
-<h1 id="two-mouse-threejs-simulation">Two-mouse Three.js simulation<a class="headerlink" href="#two-mouse-threejs-simulation" title="Permanent link">&para;</a></h1>
-<p>Open <strong>Three.js Examples → Two Mice</strong> in the GUI, or ask Annolid Bot:</p>
+<h1 id="mouse-behavior-simulator">Mouse Behavior Simulator<a class="headerlink" href="#mouse-behavior-simulator" title="Permanent link">&para;</a></h1>
+<p>Open <strong>View → 3D &amp; Reconstruction → Simulation → Mouse Behavior Simulator</strong> in the GUI, or ask Annolid Bot:</p>
 <div class="highlight"><pre><span></span><code>open threejs example two mice
 </code></pre></div>
 <p>The scene starts with a black C57BL/6 mouse and a snow-ivory BALB/c mouse on a
-matte anti-glare arena floor with curled aspen wood shavings. Models include
-multi-layer clumped fur with anisotropic guard-hair sheen, a sleek tapered skull
-with split upper-lip cushions, recessed oral cleft, curved ivory incisors, and
-tucked lower lip/chin, strain-calibrated rhinarium and almond palpebral rims,
-unified cupped vascularized ear pinnae, a monotonically tapered cervical bridge, crouched furred limbs with grounded articulated paws,
-mystacial and supraorbital vibrissae, and a countershaded annular-ringed tail.
-Exploration includes wall following, active rhythmic whisking, pauses to sniff,
-social investigation, rearing, and grooming. This is a procedural visualization,
-not a validated animal biomechanics model. Heart rate and respiration in the HUD
-are illustrative estimates.</p>
+matte arena floor with curled aspen shavings. The mice follow walls, pause to
+sniff, investigate each other, rear, and groom. The animation is procedural.
+Its movements have not been validated against measured animal biomechanics.
+Heart rate and respiration in the HUD are illustrative estimates.</p>
 <p><img alt="Two-Mouse Three.js 3D simulation showing procedural C57BL/6 and BALB/c mice on an aspen-bedded open-field floor" src="../imgs/showcase/sim_two_mice_arena.png" /></p>
+<h2 id="anatomy-and-movement">Anatomy and movement<a class="headerlink" href="#anatomy-and-movement" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The eyelids slide over the cornea, close briefly, then reopen more slowly.
+  During a face wash, each eye narrows as the paw on that side approaches.</li>
+<li>The nostril rims widen during a sniff while the central groove stays in place.
+  Short hairs follow the nasal bridge. The front whiskers reach ahead of the
+  nose and the longer whiskers sweep back across the cheeks.</li>
+<li>During grooming, the lower incisors, lip, and chin move together on a jaw
+  hinge. The upper incisors stay fixed as the lips part and the tongue extends.</li>
+<li>The elbows, wrists, and knees fold early in a step. The toes curl as the paw
+  lifts and spread on landing. Each toe carries its own pad and curved claw.
+  During face washing the forepaws turn inward to follow the muzzle and cheeks.</li>
+<li>The tail lifts as the mouse accelerates and settles more slowly as it stops.
+  Its tapered, rounded tip follows the last segment of the tail.</li>
+</ul>
+<p>To step through a face wash, open
+<code>two_mice.html?dataset=1&amp;seed=20260713&amp;fps=30&amp;grooming_qa=face-wash</code>.
+Call <code>window.annolidPoseDataset.setFrame(i)</code> in the browser console with
+increasing frame numbers starting at 0. Sampling at 30 fps makes the brief
+tongue and paw movements easier to see.</p>
+<p>For a close-up of the eyelids or nostrils, open
+<code>two_mice.html?dataset=1&amp;seed=20260713&amp;fps=30&amp;anatomy_qa=eye-side</code>
+or replace <code>eye-side</code> with <code>nose-front</code>. Step through frames as above.
+The nose view keeps the head still so you can see the nostrils move.
+Append <code>&amp;anatomy_subject=white</code> or <code>&amp;anatomy_subject=black</code> to compare
+the eyelid margins and the transition from skin to fur on each coat.</p>
 <h3 id="fur-bedding-and-rendering-cost">Fur, bedding and rendering cost<a class="headerlink" href="#fur-bedding-and-rendering-cost" title="Permanent link">&para;</a></h3>
 <p>The default Gaussian coat and bedding use a stable seed per tuft so overlapping
 fibers fill gaps without a repeating screen pattern. Some grain remains in close
@@ -3824,9 +3878,9 @@ Add <code>&amp;anatomy_subject=white</code> for the BALB/c mouse. Use <code>anat
 to check the shoulder, flank, haunch, and paw profiles. These inspection views
 hide the tail and the second subject. Use ordinary dataset mode for exports.</p>
 <p>Paw contact shadows follow the projected soles and fade as the feet lift.
-Shadows are excluded from the segmentation masks. The revised ear and muzzle
-geometry can change projected landmark coordinates and mask boundaries.
-Record the simulator revision with each dataset to reproduce those labels.</p>
+Segmentation masks follow toe flexion and exclude the shadows. Changes to the
+geometry and motion can shift mask edges and projected keypoints. Record the
+simulator revision with each dataset to reproduce those labels.</p>
 <p>The open field uses instanced shavings with shaded edges. Each paw batches its
 fixed pads together while individual toes still flex. The tail solver reuses
 point buffers and a single inverse transform per mouse per update. Inspect
@@ -3916,8 +3970,12 @@ arena-specific Fly-Brain sensory zone locations, camera framing, and live HUD
 </table>
 <h2 id="viewing-and-playback">Viewing and playback<a class="headerlink" href="#viewing-and-playback" title="Permanent link">&para;</a></h2>
 <p>Drag to orbit, scroll to zoom, and use <strong>Simulation Controls → Camera</strong> for an
-overview, a view from above, or a camera that follows either strain. The follow
-camera preserves your orbit angle while moving with the subject.</p>
+overview, a view from above, a bottom-up view (<code>Bottom up</code>, <code>Below black</code>,
+<code>Below white</code>), or a camera that follows either strain. The follow and ventral
+follow cameras preserve your orbit angle while moving with the subject. Bottom-up
+views hide opaque arena floors, bedding, enclosures, and contact shadows, switch
+to ventral illumination, and restore the active arena when returning to an
+overhead or oblique view.</p>
 <ul>
 <li><strong>Pause Simulation</strong> freezes motion and contact solving. The camera and pose-skeleton
   overlay remain usable while paused.</li>
@@ -4071,7 +4129,7 @@ camera controls, resource cleanup, selected anatomy/rearing/grooming poses
 <code>head-three-quarter</code>, <code>head-top</code>, and <code>mouth-front</code>), and the motor-control API
 (in-place turning, commanded walking, foot slip).
 <code>window.annolidTwoMice.getDiagnostics()</code> exposes a read-only snapshot of simulation
-time, subject positions, and renderer resource counts for diagnostics.</p>
+time, camera state, subject positions, and renderer resource counts for diagnostics.</p>
 
 
 
