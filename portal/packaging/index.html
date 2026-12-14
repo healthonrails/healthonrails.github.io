@@ -3245,6 +3245,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#digital-twin-release-asset-packs-verified-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Digital Twin Release Asset Packs &amp; Verified Cache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#release-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3744,6 +3755,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#digital-twin-release-asset-packs-verified-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Digital Twin Release Asset Packs &amp; Verified Cache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#release-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4009,6 +4031,18 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui]"</span>
 </code></pre></div>
 <p>To remove a one-line installer setup, delete the install directory after saving any user data stored inside it.</p>
+<h2 id="digital-twin-release-asset-packs-verified-cache">Digital Twin Release Asset Packs &amp; Verified Cache<a class="headerlink" href="#digital-twin-release-asset-packs-verified-cache" title="Permanent link">&para;</a></h2>
+<p>To keep wheels and frozen desktop archives fast while still giving researchers 1-click access to high-resolution source scenes, Annolid splits Digital Twin assets into two layers:</p>
+<ol>
+<li><strong>Bundled Runtime Assets (always offline-ready)</strong>: The compact MuJoCo Mouse deformable skin, 3 lab-strain fur textures, 9 macro organ <code>.obj</code> meshes (<code>annolid/simulation/assets/mouse_mujoco/</code>, 3.5 MB), and Three.js WebGL/3DGS assets (<code>annolid/gui/assets/threejs/</code>, 4.3 MB) ship inside PyPI wheels, sdists, and frozen macOS/Linux bundles.</li>
+<li><strong>Optional GitHub Release Packs (SHA-256 verified background cache)</strong>: Standalone release archives (<code>mouse_mujoco_runtime</code> and the 160.2 MB <code>mouse_blender_studio</code> pack containing 4 high-resolution <code>.blend</code> files, <code>.glb</code>, keypoint JSONs, and macro Cycles plates) are downloaded on demand in a cancellable background thread into <code>~/.cache/annolid/digital_twins/&lt;pack_id&gt;/&lt;version&gt;/</code> (or <code>ANNOLID_DIGITAL_TWIN_CACHE_DIR</code> / <code>$XDG_CACHE_HOME/annolid/digital_twins</code>):</li>
+</ol>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>list
+annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>download<span class="w"> </span>mouse_blender_studio
+annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>verify
+annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>path<span class="w"> </span>mouse_blender_studio
+</code></pre></div>
+<p>Downloads use HTTPS-only trusted GitHub Release host allowlists, DNS IP pinning (<code>safe_urlopen</code>), bounded streaming reads, mandatory SHA-256 verification before zip extraction, per-member zip-slip/symlink/extension/zip-bomb checks, embedded <code>MANIFEST.json</code> cross-checking, and atomic staging promotion. Set <code>ANNOLID_OFFLINE=1</code> to prevent network requests in air-gapped workstations.</p>
 <h2 id="release-validation">Release Validation<a class="headerlink" href="#release-validation" title="Permanent link">&para;</a></h2>
 <p>Before publishing a release, run the smallest checks that cover the changed surface:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
