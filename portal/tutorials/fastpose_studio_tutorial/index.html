@@ -3848,24 +3848,24 @@
 
 
 <h1 id="fastpose-studio-tutorial-end-to-end-pose-training-inference-processing-reports">FastPose Studio Tutorial: End-to-End Pose Training, Inference, Processing &amp; Reports<a class="headerlink" href="#fastpose-studio-tutorial-end-to-end-pose-training-inference-processing-reports" title="Permanent link">&para;</a></h1>
-<p>This step-by-step tutorial walks you through the entire <strong>Annolid FastPose v2.4</strong> workflow inside the desktop GUI—from generating a sample mouse pose dataset, to training or continually fine-tuning a lightweight model (including native <code>hrnet_w18_small_v2</code> / <code>hrnet_w32</code> backbones and Top-Down/Cascade APIs) with live loss/RMSE curves, running <code>166+ FPS</code> CPU inference with temporal tracking and skeleton video rendering, benchmarking against SLEAP, and exporting a shareable HTML5/SVG results report.</p>
-<p>No external datasets or manual file preparation are needed: you can complete every step in under 3 minutes using FastPose Studio's built-in <strong>Generate Demo Dataset…</strong> generator.</p>
+<p>This step-by-step tutorial walks you through the entire <strong>Annolid FastPose v4</strong> workflow inside the desktop GUI and CLI—from generating a sample mouse pose dataset, to training, distilling, or continually fine-tuning lightweight models (including native <code>hrnet_w18_small_v2</code>, <code>hrnet_w32</code>, <code>resnet18</code>, <code>shufflenet_v2</code>, and <code>mobilenet_v3_small</code> backbones with <code>TrueRepConv3x3</code> RepVGG heads, compact ReLU single-animal heads, white-coat polarity invariance, and adaptive EMA) with live loss/RMSE curves, running <strong><code>85–306 FPS</code></strong> pure-CPU INT8 inference (<code>8.4×</code>-faster anti-aliased Gaussian-pyramid LUT preprocessing, logit-DARK, lever-arm snapping, and pose-quality rescoring), benchmarking against SLEAP, and exporting a shareable HTML5/SVG results report.</p>
+<p>No external datasets or manual file preparation are needed: you can complete every step in under 3 minutes using FastPose Studio's built-in <strong>Generate Demo Dataset…</strong> generator (the strip below reflects the quick demo run captured in Figures 1–7; see Step 2 for published real-mouse FastPose v4 benchmarks).</p>
 <div class="ann-metrics-strip">
   <div class="ann-stat">
     <strong>64 frames · 8 keypoints</strong>
-    <span>Generated mouse dataset + empty negatives</span>
+    <span>Generated mouse demo + empty negatives</span>
   </div>
   <div class="ann-stat">
-    <strong>1.00 MB INT8</strong>
-    <span>ShuffleNetV2 ONNX (2.55× smaller than FP32)</span>
+    <strong>0.57–4.83 MB INT8</strong>
+    <span>Leaf-head-protected QDQ / CLE+QAT ONNX</span>
   </div>
   <div class="ann-stat">
-    <strong>166.6–182.6 FPS</strong>
-    <span>Pure Apple M2 CPU inference (P-core pinned)</span>
+    <strong>85–306 FPS CPU</strong>
+    <span>Pure Apple M2 CPU (4 P-cores, v4 LUT+DARK)</span>
   </div>
   <div class="ann-stat">
-    <strong>1.48 px p50 · 0.928 AP50</strong>
-    <span>1.000 Keypoint F1 · 0 tracking ID switches</span>
+    <strong>1.37 px p50 · 1.000 AP50</strong>
+    <span>Demo walkthrough · 0.74 MB INT8 · 1.69% swap</span>
   </div>
 </div>
 
@@ -3904,73 +3904,91 @@
 <ul>
 <li>Total samples and negative frame count (<code>64 samples (5 negative)</code>),</li>
 <li>Auto-detected mode (<code>single</code> or <code>multi</code>),</li>
-<li>Keypoint list and native vs. recommended aspect-preserving input size, and</li>
-<li>Orientation check (<code>Free-roaming 360°</code> vs. <code>Tethered / side-view</code>, automatically disabling vertical flips on side-view/tethered recordings).</li>
+<li>Keypoint list, native vs. recommended aspect-preserving input size, and <strong>median animal span (% of frame)</strong>,</li>
+<li>Orientation check (<code>Free-roaming 360°</code> vs. <code>Tethered / side-view</code>, automatically disabling vertical flips on side-view/tethered recordings), and</li>
+<li><strong>Deployment Regime Guide advice</strong>—including an automatic warning when animals span <code>&lt;7%</code> of frame width (wide-field tiny-animal arenas where low-resolution full-frame inference risks Nyquist keypoint aliasing) or when <code>&lt;=50</code> labeled frames qualify for panoptic few-shot memory replay.</li>
 </ul>
 <hr />
 <h2 id="step-2-choose-a-hardware-preset-train-with-live-curves">Step 2: Choose a Hardware Preset &amp; Train with Live Curves<a class="headerlink" href="#step-2-choose-a-hardware-preset-train-with-live-curves" title="Permanent link">&para;</a></h2>
-<p>In the <strong>Model &amp; Training Configuration</strong> panel, pick a <strong>Quick Preset</strong> matching your lab hardware and assay:</p>
+<p>In the <strong>Model &amp; Training Configuration</strong> panel, pick a <strong>Quick Preset</strong> matching your recording geometry and compute budget (aligned with the paper's Practical Deployment Regime Guide):</p>
 <table>
 <thead>
 <tr>
-<th>Quick Preset</th>
-<th>Backbone &amp; Size</th>
-<th>Best Use Case</th>
+<th>Quick Preset (<code>--preset</code>)</th>
+<th>Backbone &amp; INT8 Size</th>
+<th>Verified Pure-CPU M2 Speed (<code>b=1 / b=8</code>)</th>
+<th>Best Use Case &amp; Published Accuracy</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Single Animal — Fastest CPU (ShuffleNetV2 + INT8)</strong></td>
-<td><code>shufflenet_v2</code> (~0.5–0.6M, <code>1.0 MB</code> INT8)</td>
-<td>Solitary open-field assays on laptops/CPUs (<code>114–183 FPS</code> pure CPU)</td>
+<td><strong>Single Animal — Fastest CPU v4</strong> (<code>single_cpu_fast</code>)</td>
+<td><code>shufflenet_v2</code> (<code>0.35M</code>, <code>0.73 MB</code> INT8)</td>
+<td><strong><code>279.1 / 303.3 FPS</code></strong></td>
+<td>Solitary open-field assays (<code>&gt;=10%</code> span); compact ReLU RepVGG (<code>43.4%</code> FP32 / <code>42.7%</code> INT8 OFT-13KP OKS)</td>
 </tr>
 <tr>
-<td><strong>Multi-Animal — Peak Accuracy (ResNet-18, Auto Aspect)</strong></td>
-<td><code>resnet18</code> (~3.3M, <code>3.3 MB</code> INT8)</td>
-<td>2+ interacting animals (<code>O(1)</code> single pass; MPS/CoreML or CPU INT8)</td>
+<td><strong>Single Animal — Peak Accuracy v4</strong> (<code>single_v4_accuracy</code>)</td>
+<td><code>resnet18</code> (<code>2.99M</code>, <code>2.98 MB</code> INT8)</td>
+<td><strong><code>164.6 / 166.7 FPS</code></strong></td>
+<td>Peak single-animal multi-keypoint accuracy (<code>73.5%</code> FP32 / <code>73.4%</code> INT8 OFT-13KP OKS, <code>75.5%</code> PCK, <code>8.0 px</code> p50)</td>
 </tr>
 <tr>
-<td><strong>Panoptic Multi-Lab — 4-Branch HRNet (<code>--backbone hrnet_w18_small_v2</code>)</strong></td>
-<td><code>hrnet_w18_small_v2</code> (~4.3M, <code>4.6 MB</code> INT8)</td>
-<td>Peak single-stage 27-kp accuracy (<code>58.5 FPS</code> pure CPU) or Top-Down refiner (<code>123.8 crops/s</code>)</td>
+<td><strong>Multi-Animal — Peak Accuracy v4</strong> (<code>multi_v4_hrnet</code>)</td>
+<td><code>hrnet_w18_small_v2</code> + <code>s32</code> (<code>4.28M</code>, <code>4.83 MB</code> INT8)</td>
+<td><strong><code>84.7 / 91.2 FPS</code></strong> (frozen v3: <code>85.2 / 92.3</code>)</td>
+<td>Close-up multi-animal social cages &amp; panoptic labs (<code>63.2% ± 0.2%</code> MARS <code>N=200</code> INT8 OKS; <code>69.5%</code> with Flip-TTA at <code>N=400</code>; <code>86.9%</code> OKS / <code>95.5%</code> PCK on maDLC Tri-Mouse LVO)</td>
 </tr>
 <tr>
-<td><strong>Top-Down Teacher / Cascade (<code>annolid.pose.hrnet</code>)</strong></td>
-<td><code>hrnet_w32</code> (<code>29.3M</code>, <code>28.5 MB</code> INT8)</td>
-<td>SuperAnimal-grade Top-Down pose (<code>28.4 crops/s</code> CPU INT8), cross-arch distillation, or detector-free cascades</td>
+<td><strong>Multi-Animal — Fast Balanced v4</strong> (<code>multi_peak_accuracy</code>)</td>
+<td><code>resnet18</code> + RepVGG (<code>3.22M</code>, <code>3.22 MB</code> INT8)</td>
+<td><strong><code>128.5 / 134.8 FPS</code></strong></td>
+<td>High-speed <code>O(1)</code> multi-animal &amp; crowded arenas (<code>N=5–20</code>, <code>4.5–9.7×</code> faster than cascades; <code>60.6%</code> zero-retrain / <code>62.6%</code> adaptive-EMA MARS OKS)</td>
 </tr>
 <tr>
-<td><strong>Insect / Tiny ROI — Ultra-Compact (MobileNetV3-Small)</strong></td>
-<td><code>mobilenet_v3_small</code> (~0.3–0.5M, <code>0.79 MB</code> CLE+QAT <code>A8W8</code>)</td>
-<td>Tethered flies / small ROIs (<code>80–101 FPS</code> FP32, or <code>90.5 FPS</code> pure CPU via <code>quantize-pose --qat-epochs 10</code>)</td>
+<td><strong>Ultra-Compact Edge (CLE+QAT Ready)</strong> (<code>insect_compact</code>)</td>
+<td><code>mobilenet_v3_small</code> (<code>0.34M</code>, <code>0.57 MB</code> CLE+QAT <code>A8W8</code>)</td>
+<td><strong><code>271.1 / 305.7 FPS</code></strong></td>
+<td>Extreme disk/edge screening; run 12-ep leaf-head-protected CLE+QAT in Tab 3 (<code>73.6%</code> MARS PCK vs. <code>14.5%</code> raw PTQ)</td>
 </tr>
 <tr>
-<td><strong>Offline Scratch — No Pretrained Weights (RepRes-nano)</strong></td>
-<td><code>repres</code> (~1.7–1.8M)</td>
-<td>Air-gapped lab computers without internet access</td>
+<td><strong>Offline Scratch</strong> (<code>offline_scratch</code>)</td>
+<td><code>repres</code> (<code>1.7–1.8M</code>)</td>
+<td><code>100+ FPS</code></td>
+<td>Air-gapped lab computers requiring zero pretrained weight downloads</td>
 </tr>
 </tbody>
 </table>
-<p>For this walkthrough:</p>
+<div class="admonition tip">
+<p class="admonition-title">FastPose v4 Controls in Tab 1</p>
+<ul>
+<li><strong>v4 RepVGG + Adaptive EMA</strong> (enabled by default): trains 3-branch <code>TrueRepConv3x3</code> head blocks that collapse algebraically into a single <code>3×3</code> conv at ONNX export (<code>&lt;=2.1e-5</code> drift) and scales EMA decay to small-dataset updates/epoch (<code>+1.8 pp</code> MARS <code>N=200</code> OKS).</li>
+<li><strong>Compact ReLU Single-Animal</strong>: switches single-animal runs to lean ReLU RepVGG heads + conflict-free heatmap/SimCC/chirality loss (<code>+31.7 pp</code> OFT-13KP OKS on ResNet-18 at <code>1.94×</code> faster CPU INT8).</li>
+<li><strong>v3 Scale-OKS + HRNet s32</strong>: enables stride-4 multi-animal scale prediction, <code>kp_offset_max=1.55</code>, anatomical centroids, Scale-OKS loss, and <code>fuse_hrnet_s32</code> (<code>+3.4 pp</code> OKS on HRNet-W18s).</li>
+<li><strong>Polarity-Inv + IR Washout</strong>: zero-inference-cost white-coat invariance (<code>+41.5 pp</code> zero-shot on top-down WhiteMice, <code>+27.7 pp</code> single-stage).</li>
+<li><strong>Transfer Learning, Memory Replay &amp; Distillation (Optional)</strong>: expand this collapsible box to point to a panoptic <strong>Init Weights (<code>.pt</code>)</strong> checkpoint with <strong>Memory Replay</strong> (<code>5–15</code> frame adaptation) or a frozen <strong>Distillation Teacher (<code>.pt</code>)</strong> for Born-Again Self-KD / <code>0.82 MB</code> ShuffleNetV2 cross-resolution KD (<code>50.8%</code> MARS OKS at <code>232–251 FPS</code>).</li>
+</ul>
+</div>
+<p>For this quick walkthrough:</p>
 <ol>
-<li>Select <strong>Single Animal — Fastest CPU (ShuffleNetV2 + INT8)</strong>.</li>
-<li>Keep <strong>Input Size</strong> at <code>192x192</code>, <strong>Epochs</strong> at <code>25</code>, <strong>Batch Size</strong> at <code>8</code>, and verify <strong>Export Fused ONNX FP32</strong>, <strong>Auto Static QDQ INT8 (CPU)</strong>, and <strong>Run Post-Train Holdout Eval</strong> are checked.</li>
+<li>Select <strong>Single Animal — Fastest CPU v4 (ShuffleNetV2 Compact + INT8)</strong>.</li>
+<li>Keep <strong>Input Size</strong> at <code>192x192</code>, <strong>Epochs</strong> at <code>25–30</code>, <strong>Batch Size</strong> at <code>8–16</code>, and verify <strong>Export Fused ONNX FP32</strong>, <strong>Auto Static QDQ INT8 (CPU)</strong>, and <strong>Run Post-Train Holdout Eval</strong> are checked.</li>
 <li>Click <strong>Start FastPose Training</strong>.</li>
 <li>Watch <strong>Live Loss Curves (Train / Val)</strong> and <strong>Validation RMSE (px)</strong> update smoothly at every epoch.</li>
 <li>You can click <strong>Cancel</strong> in the bottom bar at any time—training stops cleanly after the current step and still saves your best checkpoint (<code>best.pt</code>).</li>
 </ol>
-<p><img alt="FastPose Studio Tab 1 showing source inspection, ShuffleNetV2 preset configuration, live converging train/val loss and validation RMSE curves, and completed ONNX FP32/INT8 training log" src="../../imgs/fastpose_studio/02_tab1_train_live_curves.png" />
-<em>Figure 2: Tab 1 (<strong>Train Model</strong>) after 25 epochs on the generated dataset (<code>71.7 s</code>). Training loss drops from <code>34.8</code> to <code>5.99</code>, validation RMSE converges to <code>6.28 px</code>, and FastPose automatically exports <code>best.onnx</code> (<code>2.56 MB</code>), calibrates <code>best_int8.onnx</code> (<code>1.00 MB</code>), and scores the holdout split (<code>p50 = 1.27 px</code>, <code>AP50 = 0.868</code>).</em></p>
+<p><img alt="FastPose v4 Studio Tab 1 showing source inspection with Regime Guide, ShuffleNetV2 Compact v4 preset configuration, live converging train/val loss and validation RMSE curves, and completed ONNX FP32/INT8 training log" src="../../imgs/fastpose_studio/02_tab1_train_live_curves.png" />
+<em>Figure 2: Tab 1 (<strong>Train Model</strong>) after training on the 64-frame generated dataset (<code>62.5 s</code>, <code>0.36M</code> parameters). Validation RMSE converges to <code>2.02 px</code>, and FastPose v4 automatically exports <code>best.onnx</code> (<code>1.47 MB</code>), calibrates leaf-head-protected <code>best_int8.onnx</code> (<code>0.74 MB</code>), and scores the holdout split (<code>RMSE = 2.69 px</code>, <code>p50 = 1.25 px</code>, <code>p95 = 3.68 px</code>, <code>OKS mAP = 0.885</code>, <code>AP50 = 1.000</code>).</em></p>
 <p>When training finishes, FastPose Studio automatically fills your new <code>best_int8.onnx</code> into Tab 2, <code>best.pt</code> into Tab 3, and the run directory into Tab 4. Click <strong>Use Model in Inference →</strong> (or <strong>Open Run Folder</strong> to inspect <code>best.pt</code>, <code>best.onnx</code>, <code>best_int8.onnx</code>, <code>train_summary.json</code>, and <code>val_evaluation.json</code>).</p>
 <hr />
 <h2 id="step-3-run-high-speed-inference-tracking-skeleton-video-rendering">Step 3: Run High-Speed Inference, Tracking &amp; Skeleton Video Rendering<a class="headerlink" href="#step-3-run-high-speed-inference-tracking-skeleton-video-rendering" title="Permanent link">&para;</a></h2>
 <p>Switch to <strong>Tab 2: 2. Inference &amp; Tracking</strong>:</p>
 <ol>
-<li><strong>Model Selection:</strong> Notice the <strong>Discovered Runs</strong> dropdown automatically lists your trained checkpoints (<code>run_shufflenet_v2/best_int8.onnx [shufflenet_v2 · single · 192x192 · ONNX INT8]</code>) and displays backbone, resolution, file size (<code>1.00 MB</code>), and validation RMSE.</li>
+<li><strong>Model Selection:</strong> Notice the <strong>Discovered Runs</strong> dropdown automatically lists your trained checkpoints (<code>run_shufflenet_v2_v4/best_int8.onnx</code>) and displays backbone, resolution (<code>192x192</code>), file size (<code>0.74 MB</code>), architecture tags (<code>[DARK+RepVGG+Compact]</code>), and validation RMSE (<code>2.02 px</code>).</li>
 <li><strong>Input &amp; Output Targets:</strong> Confirm <code>demo_clip.mp4</code> is selected as <strong>Input Video / Folder</strong> and set an <strong>Output Directory</strong> (e.g., <code>/tmp/fastpose_tutorial_demo/preds_video</code>).</li>
 <li><strong>Runtime &amp; Downstream Outputs:</strong></li>
-<li>Leave <strong>Backend</strong> on <code>Auto (recommended)</code> and <strong>ONNX Provider</strong> on <code>CPU (P-core pinned)</code> (or choose <code>Apple CoreML</code> / <code>CUDA</code> for heavier multi-animal <code>ResNet-18</code> runs).</li>
-<li>Enable <strong>Hungarian Linking + One-Euro Smooth</strong> and <strong>Confidence-Weighted OE</strong> for smooth, lag-free tracks.</li>
+<li>Leave <strong>Backend</strong> on <code>Auto (recommended)</code>, <strong>ONNX Provider</strong> on <code>CPU (P-core pinned)</code>, <strong>ORT CPU Threads</strong> on <code>Auto (P-cores)</code> (pinning to P-cores eliminates hybrid-core 8T jitter on Apple Silicon), and <strong>Pose Rescore α (v4)</strong> at <code>0.25</code> (lifts COCO OKS@0.10 by <code>+4.4–7.3 pp</code> across frozen v3 checkpoints with zero retraining).</li>
+<li>Enable <strong>Hungarian Linking + One-Euro Smooth</strong> and <strong>Confidence-Weighted OE</strong> for smooth, lag-free tracks (add <strong>Mask-Free Appearance Re-ID</strong> + <strong>Max Animals</strong> on multi-animal distinct-coat videos).</li>
 <li>Enable <strong>Write Streaming NDJSON</strong> (for instant Annolid canvas video playback), <strong>Write Tracking CSV</strong>, <strong>Render Labeled Video (.mp4)</strong>, and <strong>Compute Kinematics Bundle</strong>.</li>
 <li>Click <strong>Run FastPose Inference</strong>.</li>
 </ol>
@@ -3978,8 +3996,8 @@
 <p class="admonition-title">When to Use Viterbi Heading (Solitary Only)</p>
 <p>Keep <strong>Viterbi Heading (Solitary Only)</strong> <strong>OFF</strong> by default. Velocity-anchored 2-state Viterbi heading helps solitary forward-locomotion assays (like top-down open-field tests), whereas social interactions frequently contain backward retreats where velocity points opposite to nose direction.</p>
 </div>
-<p><img alt="FastPose Studio Tab 2 showing auto-discovered ShuffleNetV2 INT8 checkpoint, video input, P-core CPU runtime, temporal smoothing options, and 166.6 FPS output artifact log" src="../../imgs/fastpose_studio/03_tab2_inference_tracking.png" />
-<em>Figure 3: Tab 2 (<strong>Inference &amp; Tracking</strong>) running the <code>1.00 MB</code> INT8 ONNX model on <code>demo_clip.mp4</code> at <strong><code>166.6 FPS</code> (<code>6.00 ms/frame</code>)</strong> on pure CPU, writing per-frame LabelMe JSONs, <code>demo_clip_annotations.ndjson</code>, <code>demo_clip_tracking.csv</code>, <code>demo_clip_fastpose_labeled.mp4</code>, and a <code>kinematics/</code> folder.</em></p>
+<p><img alt="FastPose v4 Studio Tab 2 showing auto-discovered ShuffleNetV2 INT8 checkpoint with DARK+RepVGG+Compact tag, video input, P-core CPU runtime, v4 Pose Rescore and ORT thread controls, and 320.8 FPS output artifact log" src="../../imgs/fastpose_studio/03_tab2_inference_tracking.png" />
+<em>Figure 3: Tab 2 (<strong>Inference &amp; Tracking</strong>) running the <code>0.74 MB</code> v4 INT8 ONNX model on <code>demo_clip.mp4</code> at <strong><code>320.8 FPS</code> (<code>3.12 ms/frame</code>)</strong> on pure CPU, writing per-frame LabelMe JSONs, <code>demo_clip_annotations.ndjson</code>, <code>demo_clip_tracking.csv</code>, <code>demo_clip_fastpose_labeled.mp4</code>, and a <code>kinematics/</code> folder.</em></p>
 <p>Opening the rendered <code>demo_clip_fastpose_labeled.mp4</code> (or clicking <strong>Load Predictions in Canvas</strong> to inspect frame-by-frame in Annolid's main window) confirms accurate 8-keypoint predictions on moving frames and clean zero-false-positive silence on empty background frames:</p>
 <p><img alt="Rendered output video frames from demo_clip_fastpose_labeled.mp4 showing predicted colored 8-keypoint skeletons on positive frames and zero false positives on empty Frame 015" src="../../imgs/fastpose_studio/04_predicted_skeleton_frames.png" />
 <em>Figure 4: Frames extracted directly from the rendered <code>demo_clip_fastpose_labeled.mp4</code> video. Positive frames display cleanly localized body-part keypoints and skeleton edges, while empty <code>Frame 000015</code> triggers zero false-positive detections.</em></p>
@@ -3988,17 +4006,17 @@
 <p>Switch to <strong>Tab 3: 3. Export, Process &amp; Benchmark</strong> whenever you want to optimize an existing <code>.pt</code> model, re-smooth saved pose outputs, or verify FastPose speed/accuracy against a SLEAP baseline:</p>
 <ul>
 <li><strong>Section A — Export Fused ONNX FP32 &amp; Static QDQ INT8:</strong></li>
-<li>Select <code>best.pt</code> and point <strong>Calibration Video/Dir</strong> to <code>demo_clip.mp4</code>.</li>
-<li>Check <strong>Quantize Static QDQ INT8</strong> and <strong>Run CPU Speed Probe</strong>, then click <strong>Export &amp; Quantize</strong>.</li>
-<li>On our demo run, static QDQ INT8 shrinks the fused model from <strong><code>2.56 MB</code> → <code>1.00 MB</code></strong> (<code>2.55×</code> smaller) and lifts pure CPU speed from <strong><code>110.7 FPS</code> → <code>182.6 FPS</code></strong> (<code>1.65×</code> faster).</li>
+<li>Select <code>best.pt</code> and point <strong>Calibration / QAT Data</strong> to <code>demo_clip.mp4</code> (for static PTQ) or a labeled pose dataset directory (for <code>CLE + STE QAT A8W8</code>).</li>
+<li>Check <strong>Quantize Static QDQ INT8</strong> and <strong>Run CPU Speed Probe</strong>, choose <strong>Mode</strong> (<code>A8W8 Static PTQ</code> for ResNet-18 / HRNet-W18s / ShuffleNetV2, or <strong>CLE + STE QAT A8W8 (12 ep, Leaf-Head MV3 Rescue)</strong> for MobileNetV3-Small to reach <code>0.57 MB @ 271–306 FPS</code> CPU), then click <strong>Export &amp; Quantize</strong>.</li>
+<li>On our demo run, static QDQ INT8 shrinks the fused v4 compact model from <strong><code>1.47 MB</code> → <code>0.74 MB</code></strong> (<code>2.0×</code> smaller) and lifts pure CPU probe speed from <strong><code>317.0 FPS</code> → <code>400.3 FPS</code></strong> (<code>1.26×</code> faster; v4 real-mouse <code>192×256</code> ShuffleNetV2 runs at <code>279–303 FPS</code>).</li>
 <li><strong>Section B — Post-Process Pose Predictions:</strong></li>
 <li>Re-run either <strong>Temporal Tracker + Confidence-Weighted One-Euro</strong> or <strong>Offline Filter (Savitzky-Golay / Median + Gap Interp)</strong> on any LabelMe, SLEAP, or DeepLabCut predictions without re-running model inference.</li>
 <li><strong>Section C — Head-to-Head Model Benchmark (FastPose vs. SLEAP):</strong></li>
 <li>Pick <strong>Synthetic Benchmark</strong> (<code>single_mouse</code>, <code>multi_mouse</code>, or <code>all</code>) or <strong>Real Video Temporal Split Benchmark</strong>, set frame/epoch budget, and click <strong>Run Benchmark</strong>.</li>
 <li>The sortable table displays exact parameter count, model size, training seconds, <code>b=1 / b=8</code> FPS, RMSE, OKS mAP, and AP50—and automatically wires <code>benchmark_report.json</code> into Tab 4!</li>
 </ul>
-<p><img alt="FastPose Studio Tab 3 showing ONNX FP32/INT8 export controls, temporal post-processing options, and the populated FastPose vs. SLEAP benchmark comparison table" src="../../imgs/fastpose_studio/05_tab3_export_process_benchmark.png" />
-<em>Figure 5: Tab 3 (<strong>Export, Process &amp; Benchmark</strong>) showing the <code>2.56 MB (110.7 FPS) → 1.00 MB (182.6 FPS)</code> INT8 export probe, temporal post-processing log, and a live FastPose vs. SLEAP benchmark (<code>2.2×</code> faster training, <code>2.5×</code> faster CPU inference, <code>1.000</code> Keypoint F1 vs. <code>0.000</code> at 16 epochs).</em></p>
+<p><img alt="FastPose v4 Studio Tab 3 showing ONNX FP32/INT8 and CLE+STE QAT export controls, temporal post-processing options, and the populated FastPose vs. SLEAP benchmark comparison table" src="../../imgs/fastpose_studio/05_tab3_export_process_benchmark.png" />
+<em>Figure 5: Tab 3 (<strong>Export, Process &amp; Benchmark</strong>) showing the <code>1.47 MB (317.0 FPS) → 0.74 MB (400.3 FPS)</code> INT8 export probe, temporal post-processing log, and a live FastPose vs. SLEAP benchmark (<code>2.0×</code> faster training <code>5.2 s</code> vs. <code>10.6 s</code>, <code>3.25×</code> faster <code>b=1</code> CPU inference <code>150.9</code> vs. <code>46.4 FPS</code>).</em></p>
 <hr />
 <h2 id="step-5-generate-a-unified-html5svg-markdown-csv-results-report">Step 5: Generate a Unified HTML5/SVG + Markdown + CSV Results Report<a class="headerlink" href="#step-5-generate-a-unified-html5svg-markdown-csv-results-report" title="Permanent link">&para;</a></h2>
 <p>Switch to <strong>Tab 4: 4. Results &amp; Reports</strong> to combine everything into a single lab-ready report bundle:</p>
@@ -4010,11 +4028,11 @@
 <li><strong>Benchmark JSON (Optional)</strong> (to embed the FastPose vs. SLEAP comparison chart).</li>
 <li>Keep <strong>Include Kinematics Bundle</strong> checked and click <strong>Generate HTML / MD / JSON / CSV Report</strong>.</li>
 </ol>
-<p><img alt="FastPose Studio Tab 4 showing executive KPI summary strip and live rendered Markdown report preview" src="../../imgs/fastpose_studio/06_tab4_results_reports.png" />
-<em>Figure 6: Tab 4 (<strong>Results &amp; Reports</strong>) displaying the high-contrast KPI banner (<code>149.3 FPS</code>, <code>1.48 px</code> median error, <code>0.928 AP50</code>) and live Markdown preview, with one-click <strong>Open HTML Report</strong> and <strong>Open Folder</strong> buttons.</em></p>
+<p><img alt="FastPose v4 Studio Tab 4 showing executive KPI summary strip and live rendered Markdown report preview" src="../../imgs/fastpose_studio/06_tab4_results_reports.png" />
+<em>Figure 6: Tab 4 (<strong>Results &amp; Reports</strong>) displaying the high-contrast KPI banner (<code>262.7 FPS</code>, <code>2.86 px</code> RMSE, <code>1.37 px</code> median error, <code>0.850 OKS mAP</code>, <code>1.000 AP50</code>, <code>1.69%</code> L/R swap rate) and live Markdown preview, with one-click <strong>Open HTML Report</strong> and <strong>Open Folder</strong> buttons.</em></p>
 <p>Click <strong>Open HTML Report</strong> to open <code>fastpose_report.html</code> in any web browser—it is 100% self-contained (zero external CDNs or matplotlib dependencies) and includes interactive KPI cards and vector SVG charts:</p>
 <p><img alt="Self-contained fastpose_report.html preview showing teal executive KPI cards, inline SVG training and validation loss curve, per-keypoint RMSE horizontal bar chart, and benchmark FPS comparison bar chart" src="../../imgs/fastpose_studio/07_html_report_preview.png" />
-<em>Figure 7: Rendered preview of <code>fastpose_report.html</code>, containing executive KPI cards, inline SVG <strong>Training &amp; Validation Loss History</strong>, <strong>Per-Keypoint Euclidean RMSE</strong> (<code>nose = 0.86 px</code>, <code>neck = 1.64 px</code>, <code>tail_tip = 2.56 px</code>), and <strong>Benchmark Throughput Comparison</strong>.</em></p>
+<em>Figure 7: Rendered preview of <code>fastpose_report.html</code>, containing executive KPI cards (<code>262.7 FPS</code>, <code>2.86 px</code> RMSE, <code>0.850 / 1.000</code> OKS mAP / AP50, <code>1.69%</code> L/R swap rate in <code>0.74 MB</code> INT8), inline SVG <strong>Training &amp; Validation Loss History</strong>, <strong>Per-Keypoint Euclidean RMSE</strong> (<code>nose = 0.85 px</code>, <code>right_ear = 1.04 px</code>, <code>neck = 2.13 px</code>, <code>left_ear = 2.20 px</code>, <code>tail_tip = 2.89 px</code>), and <strong>Benchmark Throughput Comparison</strong>.</em></p>
 <h3 id="output-report-files-created">Output Report Files Created<a class="headerlink" href="#output-report-files-created" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>final_report/
   fastpose_report.html          # Self-contained shareable HTML5 + inline SVG report
@@ -4032,36 +4050,51 @@
 <li><strong>Close the Human-in-the-Loop Cycle:</strong> Click <strong>Open Pose Workbench…</strong> in the top-right header to run <strong>Label QC</strong> (catching L/R swaps or bone outliers) and <strong>Active Learning Outliers</strong> (sending high-uncertainty frames straight to Annolid's Frame Selection Queue for rapid relabeling).</li>
 <li><strong>Headless / Batch CLI Equivalents:</strong> Every FastPose Studio step is reproducible from the command line:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="c1"># 1. Train FastPose v2.3 from scratch/ImageNet (e.g., multi-animal ResNet-18 on MPS or CUDA)</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Train FastPose v4 with a Regime Guide preset (multi-animal HRNet-W18s s32 + RepVGG + PolInv)</span>
 annolid-run<span class="w"> </span>train<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data<span class="w"> </span>./my_pose_dataset<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_r18<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--backbone<span class="w"> </span>resnet18<span class="w"> </span>--pretrained<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--input-size<span class="w"> </span>224x384<span class="w"> </span>--epochs<span class="w"> </span><span class="m">35</span><span class="w"> </span>--batch<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--device<span class="w"> </span>auto
+<span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_v4_h18s<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>multi_v4_hrnet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-size<span class="w"> </span>192x320<span class="w"> </span>--epochs<span class="w"> </span><span class="m">25</span><span class="w"> </span>--device<span class="w"> </span>auto
 
-<span class="c1"># 2. Continual few-shot fine-tuning from a panoptic FastPose checkpoint (v2.3 memory replay)</span>
+<span class="c1"># 1b. Train FastPose v4 single-animal peak-accuracy compact ReLU ResNet-18 (2.98 MB INT8, 165 FPS CPU)</span>
+annolid-run<span class="w"> </span>train<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data<span class="w"> </span>./my_oft_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_v4_oft_r18<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>single_v4_accuracy<span class="w"> </span>--device<span class="w"> </span>auto
+
+<span class="c1"># 2. Sub-MB v4 ShuffleNetV2 cross-resolution distillation from a trained HRNet-W18s teacher (0.82 MB, 232–251 FPS)</span>
+annolid-run<span class="w"> </span>train<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data<span class="w"> </span>./my_pose_dataset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_v4_shuf_kd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>multi_peak_accuracy<span class="w"> </span>--backbone<span class="w"> </span>shufflenet_v2<span class="w"> </span>--variant<span class="w"> </span>nano<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--teacher-weights<span class="w"> </span>./runs/fastpose_v4_h18s/last.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--distill-weight<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--distill-cwd-weight<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--epochs<span class="w"> </span><span class="m">40</span><span class="w"> </span>--lr<span class="w"> </span><span class="m">1</span>.5e-3<span class="w"> </span>--device<span class="w"> </span>auto
+
+<span class="c1"># 3. Continual few-shot fine-tuning (5–15 frames) from a panoptic FastPose checkpoint (zero forgetting)</span>
 annolid-run<span class="w"> </span>train<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data<span class="w"> </span>./my_fewshot_lab_dataset<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_replay<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--init-weights<span class="w"> </span>./supermouse_v23_r18/best.pt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--init-weights<span class="w"> </span>./panoptic_v3_h18s/best.pt<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--init-mode<span class="w"> </span>finetune<span class="w"> </span>--memory-replay<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--replay-threshold<span class="w"> </span><span class="m">0</span>.55<span class="w"> </span>--balanced-groups<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--replay-threshold<span class="w"> </span><span class="m">0</span>.65<span class="w"> </span>--balanced-groups<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--epochs<span class="w"> </span><span class="m">25</span><span class="w"> </span>--device<span class="w"> </span>auto
 
-<span class="c1"># 3. Run batched ONNX video inference with temporal tracking &amp; mask-free appearance Re-ID</span>
+<span class="c1"># 4. Run batched v4 ONNX video inference (P-core CPU, pose-quality rescoring &amp; mask-free Voronoi Re-ID)</span>
 annolid-run<span class="w"> </span>predict<span class="w"> </span>fast_pose<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--weights<span class="w"> </span>./runs/fastpose_r18/best.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights<span class="w"> </span>./runs/fastpose_v4_h18s/best_int8.onnx<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--input<span class="w"> </span>./trial_01.mp4<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--out<span class="w"> </span>./preds/trial_01<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--backend<span class="w"> </span>onnx<span class="w"> </span>--temporal-smooth<span class="w"> </span>--appearance-reid<span class="w"> </span>--max-animals<span class="w"> </span><span class="m">2</span>
+<span class="w">  </span>--backend<span class="w"> </span>onnx<span class="w"> </span>--ort-provider<span class="w"> </span>cpu<span class="w"> </span>--pose-rescore-alpha<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--temporal-smooth<span class="w"> </span>--confidence-weighted<span class="w"> </span>--appearance-reid<span class="w"> </span>--max-animals<span class="w"> </span><span class="m">2</span>
 
-<span class="c1"># 4. Quantize a checkpoint to fast A8W8 INT8 (CLE + STE QAT rescues MobileNetV3-Small to 0.79 MB / 90.5 FPS CPU)</span>
+<span class="c1"># 5. Quantize MobileNetV3-Small with 12-ep leaf-head-protected CLE + STE QAT (0.57 MB @ 271–306 FPS CPU)</span>
 annolid-run<span class="w"> </span>quantize-pose<span class="w"> </span>./runs/fastpose_mv3/best.pt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data<span class="w"> </span>./my_pose_dataset<span class="w"> </span>--qat-epochs<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data<span class="w"> </span>./my_pose_dataset<span class="w"> </span>--qat-epochs<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>./runs/fastpose_mv3_qat<span class="w"> </span>--device<span class="w"> </span>auto<span class="w"> </span>--json
 
-<span class="c1"># 5. Inspect all available flags at any time</span>
+<span class="c1"># 6. Inspect all available flags at any time</span>
 annolid-run<span class="w"> </span><span class="nb">help</span><span class="w"> </span>train<span class="w"> </span>fast_pose
 annolid-run<span class="w"> </span><span class="nb">help</span><span class="w"> </span>predict<span class="w"> </span>fast_pose
 annolid-run<span class="w"> </span>quantize-pose<span class="w"> </span>--help
@@ -4069,13 +4102,12 @@ annolid-run<span class="w"> </span>quantize-pose<span class="w"> </span>--help
 <hr />
 <h2 id="quick-troubleshooting-best-practices">Quick Troubleshooting &amp; Best Practices<a class="headerlink" href="#quick-troubleshooting-best-practices" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Few-shot transfer from panoptic checkpoints (<code>10–50</code> frames, v2.3–v2.4):</strong> Initialize with <code>--init-weights &lt;supermouse_ckpt.pt&gt; --init-mode finetune --memory-replay</code> to keep all unannotated panoptic keypoints alive (<code>0.0/23</code> forgetting) while reaching <code>&gt;10×</code> data efficiency on unseen laboratories; omit <code>--memory-replay</code> when projecting strictly onto a smaller custom keypoint schema (<code>load_fastpose_init_weights</code> automatically slices exact matching head channels). For unlabeled OOD videos, <code>annolid.pose.panoptic.adapt_fastpose_to_video(..., calibrate_scale=True, flip_tta=True, anchor_weight=0.05)</code> performs zero-label test-time self-distillation in <code>&lt;40 s</code> on pure CPU. For top-down <code>HRNet-W32</code> reproduction, cross-architecture distillation (<code>distill_panoptic_samples_from_topdown</code>), or detector-free pure-CPU cascades (<code>CascadePosePredictor</code>), import from <code>annolid.pose.hrnet</code> (or pass <code>--backbone hrnet_w18_small_v2</code> / <code>--backbone hrnet_w32</code> to <code>annolid-run train fast_pose</code>).</li>
-<li><strong>Small multi-session datasets (~100–400 frames):</strong> Keep <strong>ImageNet Pretrained</strong> enabled (<code>shufflenet_v2</code> for single animal, <code>resnet18</code> for multi-animal) and train for <code>25–35</code> epochs; FastPose automatically uses adaptive close-contact target sigmas, Voronoi center-valley carving, <code>3×3</code> local keypoint offsets, gamma exposure jitter, linear-affinity Hungarian peak snapping, and Pose-OKS duplicate suppression (<code>0.932</code> AP50 / <code>100%</code> recall on separated Caltech MARS pairs and <code>0.812</code> Active-QC outlier AUROC at <code>N=400</code>).</li>
-<li><strong>MobileNetV3-Small quantization (<code>quantize-pose</code>):</strong> Static PTQ <code>A8W8</code> collapses <code>mobilenet_v3_small</code> (<code>0.0025</code> mAP) due to wide stem/SE activation outliers (<code>123.98</code> peak). For zero-retraining deployment, use <strong>ONNX FP32</strong> (<code>49–101 FPS</code>) or <strong><code>A16W8</code></strong> (<code>annolid-run quantize-pose best.onnx --calib-data ./frames --activation-bits 16 --exclude-sensitive-ops</code>, <code>1.36 MB</code>, <code>101.6%</code> FP32 mAP retention). To unlock full <strong><code>A8W8</code> speed and size (<code>0.79 MB</code>, <code>90.5 FPS</code> pure CPU, <code>1.83×</code> faster than FP32 / <code>2.05×</code> faster than <code>A16W8</code>)</strong>, run 10-epoch Analytical Cross-Layer Equalization + STE QAT (<code>annolid-run quantize-pose best.pt --data ./dataset --qat-epochs 10</code>), which cuts fused peak activation <code>123.98 → 23.58</code> and rescues strict MARS mAP <code>0.0025 → 0.1021</code> (<code>127.8%</code> of original FP32 / <code>88.2%</code> of matched QAT FP32).</li>
-<li><strong>Opt-in coat-contrast preprocessing &amp; curled-posture augmentation:</strong> <code>annolid-run train fast_pose</code> also exposes opt-in <code>--preprocess-mode {standard,clahe,clahe_blend}</code> (<code>0.35 ms/frame</code> CPU, persisted in checkpoint and <code>.fastpose.json</code> metadata for exact train/inference/INT8 parity), <code>--anisotropic-scale-jitter</code>, and <code>--local-contrast-prob</code>. All default to off (<code>standard</code> / <code>0.0</code>): across 3 independent random draws on Caltech MARS <code>mars_eval_400</code>, <code>clahe_blend</code> modestly improves strict mAP (<code>0.232 → 0.233</code>, 3/3 seeds) and p50 (<code>9.99 → 9.90 px</code>), while combining <code>clahe_blend</code> + curled-posture augmentation cuts <code>curled_compact</code> L/R swaps (<code>11.41% → 9.72%</code>, 3/3 seeds) and narrows the white-to-black RMSE ratio (<code>1.575 → 1.462</code>, matching <code>224×384</code> resolution at <code>1.442</code>).</li>
-<li><strong>High-resolution multi-animal videos (<code>1024×570</code>+):</strong> Leave <strong>Input Size</strong> set to <code>auto</code> so FastPose preserves your arena's native aspect ratio (e.g. <code>224×384</code> or <code>192×320</code>) instead of squashing into a square; per-channel QDQ INT8 runs <code>FastPose-v2.2-r18</code> (<code>3.33 MB</code>) at <code>38–65 FPS</code> on pure Apple Silicon CPU with zero accuracy loss vs. FP32.</li>
-<li><strong>Multi-animal identity locking (<code>--appearance-reid</code> vs. <code>correct-pose-ids</code> → <code>filter-pose</code>):</strong> On long multi-animal social videos, motion-only tracking (<code>--temporal-smooth</code>) shatters tracks during close contact (<code>18</code> anonymous fragments, <code>47.6%</code> global IDF1 even after <code>filter-pose</code> on 4,881-frame CalMS21 <code>mouse083</code>). When animals have distinct coats or visual markers and no Cutie masks are available, passing <code>--temporal-smooth --appearance-reid</code> adds <code>&lt;0.9 ms/frame</code> CPU Voronoi pose-corridor descriptors with automatic <strong>Fisher between-vs-within SNR gating</strong>, lifting full-session <code>mouse083</code> IDF1 from <strong><code>47.55% → 97.44%</code></strong> (<code>96.47%</code> INT8) with zero masks or seed frames while safely gating off (<code>100.0%</code> IDF1, <code>0</code> IDSW) on identical-coat C57BL/6 mice and unevenly lit 5-zebrafish tanks. When Cutie tracked whole-animal masks are available (essential for identical-coat occlusions, ghost pruning, and chimera rescue), pair FastPose predictions (<code>54.5 FPS</code> pure-CPU INT8 / <code>23.1 FPS</code> FP32) with <code>annolid-run correct-pose-ids --naming-style prefixed --apply</code> (add <code>--auto-rescue-chimeras</code> optionally, or use <strong>Analysis → Cutie Mask → Pose ID Audit…</strong>), then run <code>annolid-run filter-pose --enforce-bone-bounds</code> to lock 2 persistent semantic identities (<strong><code>98.3–98.6%</code> MOT IDF1</strong>, <code>8–12</code> IDSW, <code>0.796–0.803</code> global OKS mAP, <code>65.1×</code> audit compression, <code>−88.7%</code> RMSE, <code>−98.8%</code> jump spikes). See the <a href="../calms21_fastpose_cutie_pose_cleaning/">Real CalMS21 FastPose + Cutie Pose Cleaning Walkthrough</a>.</li>
-<li><strong>Further reading:</strong> See the <a href="../../pose_estimation_workflow/">Pose Estimation Workflow</a> and the full technical paper (<a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.md"><code>paper/annolid_fastpose/annolid_fastpose.md</code></a>).</li>
+<li><strong>Wide-field tiny-animal arenas (<code>&lt;7%</code> frame width, e.g., Sturman OFT <code>6.3%</code>):</strong> Compressing full wide-field frames to <code>192×256</code> shrinks a 13-keypoint mouse to ~16 px and aliases fine head/rearing posture. When <strong>Inspect Source</strong> warns of <code>&lt;7%</code> animal span, increase input resolution (<code>&gt;=320</code>) or deploy the <strong><code>7.37 MB</code> (<code>6.9M</code>) detector-free pure-CPU INT8 cascade</strong> (<code>CascadePosePredictor</code> in <code>annolid.pose.hrnet</code>, <strong><code>38.6 FPS</code></strong> pure CPU), which achieves statistical parity with 25M GPU DeepLabCut ResNet-50 across 7 strictly disjoint Sturman OFT videos (<code>60.6%</code> vs. <code>60.7%</code> LOVO HGB; <code>57.2%</code> vs. <code>52.9%</code> LogReg, <code>p=0.016</code>; <code>61.1%</code> vs. <code>59.5%</code> RF).</li>
+<li><strong>White-coat / multi-lab generalization &amp; few-shot transfer (<code>5–15</code> frames):</strong> Enable <strong>Polarity-Inv + IR Washout</strong> (<code>--polarity-invert-prob 0.15 --bg-washout-prob 0.08</code>) for zero-inference-cost white-coat rescue (<code>+41.5 pp</code> zero-shot on top-down WhiteMice, <code>+27.7 pp</code> single-stage). When onboarding a novel lab or white-on-white bedding rig, initialize with <code>--init-weights &lt;panoptic_ckpt.pt&gt; --init-mode finetune --memory-replay</code> to reach <code>78.7%</code> PCK / <code>98.6%</code> recall in just <code>10</code> labeled frames on guard-banded WhiteMice and <code>87.3–89.1%</code> PCK in <code>5–15</code> frames on strict 8-video maDLC Tri-Mouse LVO while retaining <code>0.0/23</code> forgetting.</li>
+<li><strong>Zero-retraining FastPose v4 lift on existing v3 checkpoints:</strong> Simply loading any existing v3 <code>.onnx</code> or <code>.pt</code> checkpoint in FastPose v4 automatically activates the <code>8.4×</code>-faster anti-aliased Gaussian-pyramid LUT preprocessor, logit-DARK decoding, lever-arm snapping, and pose-quality rescoring (<code>--pose-rescore-alpha 0.25</code>), lifting frozen checkpoints by <strong><code>+4.4 to +7.3 pp</code> OKS@0.10</strong> and <strong><code>1.37–2.20×</code> CPU FPS</strong> (<code>128.5–134.8 FPS</code> R18 INT8, <code>85.2–92.3 FPS</code> H18s INT8, <code>222.9–250.4 FPS</code> ShuffleNetV2 INT8, <code>271.1–305.7 FPS</code> MV3 CLE+QAT) with zero retraining.</li>
+<li><strong>MobileNetV3-Small quantization (<code>quantize-pose</code>):</strong> Static PTQ <code>A8W8</code> collapses <code>mobilenet_v3_small</code> (<code>72.8% → 14.5%</code> MARS PCK) due to wide stem/SE activation outliers (<code>98.7</code> peak). Run 12-epoch leaf-head-protected Analytical CLE + STE QAT (<code>annolid-run quantize-pose best.pt --data ./dataset --qat-epochs 12</code>, which enables <code>--exclude-heads-only</code> automatically), cutting peak activation <code>98.7 → 27.0</code> and rescuing <code>A8W8</code> to <strong><code>73.6%</code> PCK (<code>+59.2 pp</code> over PTQ, exceeding FP32 <code>72.8%</code>) in <code>0.57 MB</code> at <code>271.1–305.7 FPS</code> pure CPU</strong>.</li>
+<li><strong>Multi-animal identity locking (<code>--appearance-reid</code> vs. <code>correct-pose-ids</code> → <code>filter-pose</code>):</strong> On long distinct-coat social recordings (4,881-frame CalMS21 <code>mouse083</code> and 5-video 52,184-frame native 30 Hz CalMS21 cohort), mask-free Voronoi pose-corridor Re-ID (<code>--temporal-smooth --appearance-reid --max-animals 2</code>, <code>&lt;0.9 ms/frame</code> CPU with automatic Fisher SNR gating) lifts <code>mouse083</code> IDF1 from <code>74.0%</code> (motion-only) to <strong><code>97.1%</code></strong> (<code>97.7%</code> after uniform 2-instance ghost pruning, <code>15.6 px</code> global RMSE) and raises 5-video CalMS21 LOVO 4-class human ethology by <strong><code>+23.0 pp</code></strong> (<code>37.0% → 60.0%</code> HGB, <code>61.2%</code> LogReg, <code>99.8%</code> identity consistency, <code>r = 0.975</code> social time-budget correlation). When animals share identical coats (e.g., 3 C57BL/6 mice in maDLC Tri-Mouse) or require exact 2-track locking and audit spans, pair FastPose with <code>annolid-run correct-pose-ids --naming-style prefixed --apply</code> (<strong>Analysis → Cutie Mask → Pose ID Audit…</strong>), reaching <strong><code>98.3%</code> IDF1 / <code>4</code> IDSW</strong> (<code>288×</code> IDSW reduction, <code>26.8×</code> manual audit compression) on <code>mouse083</code> and <code>100%</code> swap detection (<code>3/3</code> clips) on identical-coat Tri-Mouse. See the <a href="../calms21_fastpose_cutie_pose_cleaning/">Real CalMS21 FastPose + Cutie Pose Cleaning Walkthrough</a>.</li>
+<li><strong>Further reading:</strong> See the <a href="../../pose_estimation_workflow/">Pose Estimation Workflow</a> and the full FastPose v3+v4 technical paper (<a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.pdf"><code>paper/annolid_fastpose/annolid_fastpose.pdf</code></a>, LaTeX source <a href="https://github.com/healthonrails/annolid/blob/main/paper/annolid_fastpose/annolid_fastpose.tex"><code>annolid_fastpose.tex</code></a>).</li>
 </ul>
 
 

@@ -1534,10 +1534,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#option-a-official-google-colab-cli-fastest-on-macos-linux" class="md-nav__link">
+  <a href="#option-a-personal-gmail-account-default-no-google-cloud-required" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option A: Official Google Colab CLI (Fastest on macOS / Linux)
+        Option A: Personal Gmail Account — Default (No Google Cloud Required)
       
     </span>
   </a>
@@ -1545,10 +1545,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-b-shared-annolid-google-oauth2-colab-api-google-drive-sync" class="md-nav__link">
+  <a href="#option-b-shared-annolid-google-oauth2-optional-local-drive-api-sync-colab-rest-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option B: Shared Annolid Google OAuth2 (Colab API + Google Drive Sync)
+        Option B: Shared Annolid Google OAuth2 (Optional: Local Drive API Sync &amp; Colab REST API)
       
     </span>
   </a>
@@ -1556,10 +1556,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-c-google-cloud-application-default-credentials-adc" class="md-nav__link">
+  <a href="#option-c-google-cloud-application-default-credentials-optional-advanced" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option C: Google Cloud Application Default Credentials (ADC)
+        Option C: Google Cloud Application Default Credentials (Optional / Advanced)
       
     </span>
   </a>
@@ -3790,10 +3790,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#option-a-official-google-colab-cli-fastest-on-macos-linux" class="md-nav__link">
+  <a href="#option-a-personal-gmail-account-default-no-google-cloud-required" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option A: Official Google Colab CLI (Fastest on macOS / Linux)
+        Option A: Personal Gmail Account — Default (No Google Cloud Required)
       
     </span>
   </a>
@@ -3801,10 +3801,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-b-shared-annolid-google-oauth2-colab-api-google-drive-sync" class="md-nav__link">
+  <a href="#option-b-shared-annolid-google-oauth2-optional-local-drive-api-sync-colab-rest-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option B: Shared Annolid Google OAuth2 (Colab API + Google Drive Sync)
+        Option B: Shared Annolid Google OAuth2 (Optional: Local Drive API Sync &amp; Colab REST API)
       
     </span>
   </a>
@@ -3812,10 +3812,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-c-google-cloud-application-default-credentials-adc" class="md-nav__link">
+  <a href="#option-c-google-cloud-application-default-credentials-optional-advanced" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option C: Google Cloud Application Default Credentials (ADC)
+        Option C: Google Cloud Application Default Credentials (Optional / Advanced)
       
     </span>
   </a>
@@ -4058,11 +4058,11 @@
 
 
 <h1 id="google-colab-training-and-inference">Google Colab Training and Inference<a class="headerlink" href="#google-colab-training-and-inference" title="Permanent link">&para;</a></h1>
-<p>Annolid supports authenticating with <strong>Google Colab</strong> and <strong>Google Drive</strong> to run GPU/TPU model training and video/image inference remotely from the <strong>GUI</strong>, the <strong><code>annolid-run colab</code> CLI</strong>, or <strong>Annolid Bot</strong>.</p>
+<p>Annolid supports authenticating with your <strong>personal Gmail account</strong> (Google Colab + Google Drive — <strong>no Google Cloud project required by default</strong>) to run GPU/TPU model training and video/image inference remotely from the <strong>GUI</strong>, the <strong><code>annolid-run colab</code> CLI</strong>, or <strong>Annolid Bot</strong>.</p>
 <p>Supported models include:</p>
 <ul>
-<li><strong>Training:</strong> <code>yolo</code>, <code>dino_kpseg</code>, <code>maskrcnn_detectron2</code>, <code>keypoint_rcnn</code>, <code>tcn_behavior</code>, <code>polygon_classifier</code>, <code>behavior_classifier</code></li>
-<li><strong>Inference:</strong> <code>yolo_labelme</code> (exports LabelMe JSON + tracking CSVs), <code>yolo</code>, <code>dino_kpseg</code>, <code>maskrcnn_detectron2</code>, <code>keypoint_rcnn</code></li>
+<li><strong>Training:</strong> <code>yolo</code>, <code>fast_pose</code>, <code>dino_kpseg</code>, <code>maskrcnn_detectron2</code>, <code>keypoint_rcnn</code>, <code>tcn_behavior</code>, <code>polygon_classifier</code>, <code>behavior_classifier</code></li>
+<li><strong>Inference:</strong> <code>yolo_labelme</code> (exports LabelMe JSON + tracking CSVs), <code>yolo</code>, <code>fast_pose</code>, <code>dino_kpseg</code>, <code>maskrcnn_detectron2</code>, <code>keypoint_rcnn</code></li>
 </ul>
 <h2 id="choose-your-execution-backend">Choose Your Execution Backend<a class="headerlink" href="#choose-your-execution-backend" title="Permanent link">&para;</a></h2>
 <p>Annolid automatically picks the best available backend (<code>--backend auto</code>), or you can choose one explicitly:</p>
@@ -4109,18 +4109,19 @@ annolid-run<span class="w"> </span>colab<span class="w"> </span>doctor
 <span class="c1"># Optional: verify real live connectivity against Colab API, Drive API, and Colab CLI</span>
 annolid-run<span class="w"> </span>colab<span class="w"> </span>doctor<span class="w"> </span>--live
 </code></pre></div>
-<h3 id="option-a-official-google-colab-cli-fastest-on-macos-linux">Option A: Official Google Colab CLI (Fastest on macOS / Linux)<a class="headerlink" href="#option-a-official-google-colab-cli-fastest-on-macos-linux" title="Permanent link">&para;</a></h3>
-<p>Works with personal Google accounts and Colab Free/Pro/Pro+ tiers without creating a Google Cloud OAuth app:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Install automatically if missing and sign in:</span>
-annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>colab-cli<span class="w"> </span>--install-cli
-
-<span class="c1"># Or install manually first:</span>
-uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>google-colab-cli
-<span class="c1"># or: pip install google-colab-cli</span>
-annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>colab-cli
+<h3 id="option-a-personal-gmail-account-default-no-google-cloud-required">Option A: Personal Gmail Account — Default (No Google Cloud Required)<a class="headerlink" href="#option-a-personal-gmail-account-default-no-google-cloud-required" title="Permanent link">&para;</a></h3>
+<p>Works with personal Gmail accounts (Colab Free, Pro, or Pro+) and grants both Google Colab and personal Google Drive access (<code>colab --auth=oauth2</code> + <code>colab drivemount</code>) without creating a Google Cloud project or installing <code>gcloud</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Default personal Gmail sign-in (installs official `google-colab-cli` automatically if missing):</span>
+annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login
+<span class="c1"># equivalent explicit flag:</span>
+annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>personal
 </code></pre></div>
-<p>Note: <code>colab --auth=oauth2</code> opens a Google sign-in URL and displays an authorization code tied to that exact run (PKCE). Always approve the newest browser tab opened by the current command and paste the code promptly. If <code>gcloud</code> is installed, Option C (<code>--method adc</code>) uses an automatic <code>localhost</code> browser redirect with no code copy/paste and also powers <code>google-colab-cli</code>.</p>
-<h3 id="option-b-shared-annolid-google-oauth2-colab-api-google-drive-sync">Option B: Shared Annolid Google OAuth2 (Colab API + Google Drive Sync)<a class="headerlink" href="#option-b-shared-annolid-google-oauth2-colab-api-google-drive-sync" title="Permanent link">&para;</a></h3>
+<p>Mount your personal Google Drive inside any Colab runtime (or pass <code>--mount-drive</code> on <code>train</code>/<code>predict</code> to sync outputs automatically to <code>/content/drive/MyDrive/Annolid/colab/&lt;job_id&gt;</code>):</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>colab<span class="w"> </span>mount-drive<span class="w"> </span>annolid-gpu
+annolid-run<span class="w"> </span>colab<span class="w"> </span>train<span class="w"> </span>yolo<span class="w"> </span>--data<span class="w"> </span>/path/to/data.yaml<span class="w"> </span>--gpu<span class="w"> </span>T4<span class="w"> </span>--mount-drive
+</code></pre></div>
+<p>Note: <code>colab --auth=oauth2</code> opens a Google sign-in URL and displays an authorization code tied to that exact run (PKCE). Approve the newest browser tab opened by the current command and paste the code promptly.</p>
+<h3 id="option-b-shared-annolid-google-oauth2-optional-local-drive-api-sync-colab-rest-api">Option B: Shared Annolid Google OAuth2 (Optional: Local Drive API Sync &amp; Colab REST API)<a class="headerlink" href="#option-b-shared-annolid-google-oauth2-optional-local-drive-api-sync-colab-rest-api" title="Permanent link">&para;</a></h3>
 <p>Uses Annolid's shared OAuth files (<code>~/.annolid/agent/google_oauth_credentials.json</code> and <code>~/.annolid/agent/google_oauth_token.json</code>, mode <code>0600</code>):</p>
 <ol>
 <li>Install the Google OAuth extra if not already installed:</li>
@@ -4137,11 +4138,16 @@ annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class=
 <span class="c1"># Or Google Drive sync only (for Notebook + Drive mode):</span>
 annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>drive
 </code></pre></div>
-<h3 id="option-c-google-cloud-application-default-credentials-adc">Option C: Google Cloud Application Default Credentials (ADC)<a class="headerlink" href="#option-c-google-cloud-application-default-credentials-adc" title="Permanent link">&para;</a></h3>
-<p>Recommended when <code>gcloud</code> is installed — opens your browser with automatic <code>localhost</code> redirect (no code copy/paste) and automatically configures <code>google-colab-cli</code> (<code>--cli-auth auto</code> -&gt; <code>adc</code>):</p>
+<h3 id="option-c-google-cloud-application-default-credentials-optional-advanced">Option C: Google Cloud Application Default Credentials (Optional / Advanced)<a class="headerlink" href="#option-c-google-cloud-application-default-credentials-optional-advanced" title="Permanent link">&para;</a></h3>
+<p>Only needed if you specifically want to use <code>gcloud</code> ADC instead of personal Gmail sign-in:</p>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>adc
 </code></pre></div>
 <p>On Google's consent screen, make sure <strong>all</strong> requested permission checkboxes (including Google Cloud and Google Colab) are selected before clicking <strong>Continue</strong>.</p>
+<p>If you also use <code>--backend api</code> (<code>colaboratory.googleapis.com/v1beta</code>) with ADC credentials, configure a Google Cloud quota project (automatically sent via <code>X-Goog-User-Project</code>):</p>
+<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>auth<span class="w"> </span>application-default<span class="w"> </span>set-quota-project<span class="w"> </span>&lt;YOUR_GCP_PROJECT_ID&gt;
+<span class="c1"># or per-command:</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GOOGLE_CLOUD_QUOTA_PROJECT</span><span class="o">=</span>&lt;YOUR_GCP_PROJECT_ID&gt;
+</code></pre></div>
 <p>Or run <code>gcloud</code> directly:</p>
 <div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>auth<span class="w"> </span>application-default<span class="w"> </span>login<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--scopes<span class="o">=</span>openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
@@ -4211,9 +4217,14 @@ annolid-run<span class="w"> </span>colab<span class="w"> </span>stop<span class=
 <span class="w">  </span>--drive-folder<span class="w"> </span>Annolid/colab<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--open-browser
 </code></pre></div>
-<p>After running the notebook in Colab, pull the trained weights (<code>best.pt</code>, metrics, plots) back locally:</p>
-<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>colab<span class="w"> </span><span class="nb">jobs</span>
+<p>After running the notebook in Colab, inspect or pull the trained weights (<code>best.pt</code>, <code>best.onnx</code>, metrics, plots) back locally:</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>colab<span class="w"> </span>drive<span class="w"> </span>status
+annolid-run<span class="w"> </span>colab<span class="w"> </span>drive<span class="w"> </span>ls<span class="w"> </span>--folder<span class="w"> </span>Annolid/colab
+annolid-run<span class="w"> </span>colab<span class="w"> </span><span class="nb">jobs</span>
 annolid-run<span class="w"> </span>colab<span class="w"> </span>pull<span class="w"> </span>&lt;job_id&gt;<span class="w"> </span>--output<span class="w"> </span>./colab_runs/pulled
+</code></pre></div>
+<p>If Google Drive OAuth needs to be refreshed independently of <code>google-colab-cli</code>, run:</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>colab<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--method<span class="w"> </span>drive
 </code></pre></div>
 <h2 id="4-run-inference-on-google-colab">4. Run Inference on Google Colab<a class="headerlink" href="#4-run-inference-on-google-colab" title="Permanent link">&para;</a></h2>
 <p>Run video or image inference remotely and automatically download LabelMe JSON predictions, <code>*_tracking.csv</code>, <code>*_tracked.csv</code>, and optional annotated preview video:</p>
@@ -4232,7 +4243,7 @@ annolid-run<span class="w"> </span>colab<span class="w"> </span>pull<span class=
 <li>In the top <strong>Personal Account Bar</strong> (or the <strong>Account &amp; Runtimes</strong> tab), click <strong>Sign In with Google</strong> to connect your own personal Google Colab account (Free, Pro, or Pro+) — no Google Cloud project setup required. Your signed-in email, compute-unit balance, and active runtimes appear directly in the header, and <strong>Switch Account</strong> lets another lab member sign out and log into their own personal account cleanly.</li>
 <li>In <strong>Train on Colab</strong> or <strong>Inference on Colab</strong>, launch headless Colab jobs (with optional warm <strong>Session Name</strong> reuse and <strong>Colab Pip Spec</strong> selection) or generate a Drive-synced <code>.ipynb</code> notebook. When training completes, <code>best.pt</code> is automatically prefilled into the Inference tab.</li>
 <li>In <strong>Live Monitor</strong> (opened automatically when a direct run starts), watch real-time <strong>Stage</strong>, <strong>GPU (<code>nvidia-smi</code>)</strong>, <strong>Elapsed Timer</strong>, <strong>Epoch/Step Progress</strong>, <strong>KPI Metric Cards</strong> (<code>Train Loss</code>, <code>Box mAP50</code>, <code>Mask mAP50</code>, <code>GPU Mem</code>, <code>Artifacts</code>), <strong>Live Loss &amp; mAP50 Curves</strong>, <strong>Training Plots Preview</strong> (<code>results.png</code>, <code>confusion_matrix.png</code>, validation overlays), <strong>Open Runtime in Colab Browser</strong>, and a <strong>filterable live log console</strong> with Copy/Save/Auto-scroll.</li>
-<li>In <strong>Jobs &amp; Notebooks</strong>, click <strong>Inspect in Monitor</strong> to replay any past run's <code>results.csv</code> curves and plots, pull outputs from Google Drive, open output folders, click <strong>Load Predictions in Annolid</strong> to import LabelMe predictions directly onto the canvas, or launch curated official Annolid Colab notebooks.</li>
+<li>In <strong>Jobs &amp; Notebooks</strong>, click <strong>Inspect in Monitor</strong> to replay any past run's <code>results.csv</code> curves, summary lines, and preview/plot images, pull outputs from Google Drive, open output folders, click <strong>Load Predictions in Annolid</strong> to open either a LabelMe predictions directory or a rendered output video (<code>.mp4</code>) directly in the main Annolid window, or launch curated official Annolid Colab notebooks. Account checks run passively in the background and live logs are batched so the UI stays responsive throughout training.</li>
 </ol>
 <h2 id="6-annolid-bot-integration">6. Annolid Bot Integration<a class="headerlink" href="#6-annolid-bot-integration" title="Permanent link">&para;</a></h2>
 <p>Enable the <code>google_colab</code> tool in <code>~/.annolid/config.json</code>:</p>
