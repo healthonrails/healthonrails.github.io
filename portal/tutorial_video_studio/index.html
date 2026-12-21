@@ -3866,7 +3866,8 @@
 <li><strong>Broadcast MP4</strong> (<code>H.264 yuv420p</code> + <code>AAC stereo 44.1 kHz</code>, <code>+faststart</code>) voiced with your active <a href="../voice_and_narration/">Voice &amp; Narration Studio</a> settings (Pocket Kyutai custom prompt, Kokoro, Chatterbox, or gTTS).</li>
 <li><strong>Thumbnail</strong> (<code>thumbnail.jpg</code>, <code>1280×720</code>) and synchronized <strong>SRT captions</strong> (<code>captions.srt</code>).</li>
 <li><strong>Per-scene Visual QA stills</strong> (<code>qa_stills/qa_01_*.jpg</code>) for rapid layout and spotlight alignment review.</li>
-<li><strong>Automated stream &amp; loudness audit</strong> (<code>ffprobe</code> + <code>ffmpeg volumedetect</code>).</li>
+<li><strong>Automated stream &amp; loudness audit</strong> (<code>ffprobe</code> + <code>ffmpeg volumedetect</code>, plus optional <code>--deep-verify</code> EBU R128 / black / freeze / silence / A/V-drift quality gates).</li>
+<li><strong>Verifiable video receipt</strong> (<code>video_receipt.json</code>) with SHA-256 input/output digests and a <code>human_review.status: "pending"</code> release checkpoint.</li>
 <li><strong>Publishing drafts</strong> (<code>youtube_description.txt</code> with exact <code>MM:SS</code> chapter timestamps, <code>x_post.txt</code>, and <code>README.txt</code>).</li>
 </ul>
 <hr />
@@ -4022,15 +4023,19 @@
 </tr>
 <tr>
 <td><code>annolid-run tutorial-video render</code></td>
-<td>Full workflow: voiceover + MP4 + thumbnail + QA stills + verification + YouTube/X drafts.</td>
+<td>Full workflow: voiceover + MP4 + thumbnail + QA stills + verification + <code>video_receipt.json</code> + YouTube/X drafts (supports <code>--deep-verify</code>, <code>--no-overwrite</code>).</td>
 </tr>
 <tr>
 <td><code>annolid-run tutorial-video verify</code></td>
-<td>Run <code>ffprobe</code> and <code>volumedetect</code> loudness check on any MP4 (<code>--video</code>).</td>
+<td>Run <code>ffprobe</code> and loudness check (plus <code>--deep</code> / <code>--quality-profile</code> quality gates) on any MP4 (<code>--video</code>).</td>
 </tr>
 <tr>
 <td><code>annolid-run tutorial-video publish</code></td>
 <td>Regenerate <code>youtube_description.txt</code>, <code>x_post.txt</code>, and <code>README.txt</code> from timings.</td>
+</tr>
+<tr>
+<td><code>annolid-run video-studio &lt;cmd&gt;</code></td>
+<td>Guardrailed post-production: <code>presets</code>, <code>qc</code>, <code>repurpose</code>, <code>repurpose-chapters</code>, <code>burn-captions</code>, <code>trim-silence</code>, <code>merge</code>, <code>receipt-verify</code>, <code>receipt-approve</code>.</td>
 </tr>
 </tbody>
 </table>

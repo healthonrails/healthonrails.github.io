@@ -2513,6 +2513,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#post-render-quality-gates-video-receipts-multi-format-repurposing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Render Quality Gates, Video Receipts &amp; Multi-Format Repurposing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-with-annolid-bot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3746,6 +3757,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#post-render-quality-gates-video-receipts-multi-format-repurposing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Render Quality Gates, Video Receipts &amp; Multi-Format Repurposing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-with-annolid-bot" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3963,8 +3985,29 @@ annolid-run<span class="w"> </span>explainer-video<span class="w"> </span>valida
 <li><strong>Project hygiene</strong>: Keep all video-specific build scripts, custom topic visualizers/simulations, <code>extra_pronunciations</code> maps, storyboards, and assets inside gitignored <code>output/videos/&lt;slug&gt;/</code> — never add single-video content into agent skills, docs, or shared <code>annolid/</code> modules.</li>
 </ul>
 <hr />
+<h2 id="post-render-quality-gates-video-receipts-multi-format-repurposing">Post-Render Quality Gates, Video Receipts &amp; Multi-Format Repurposing<a class="headerlink" href="#post-render-quality-gates-video-receipts-multi-format-repurposing" title="Permanent link">&para;</a></h2>
+<p>Every completed render writes a verifiable <code>video_receipt.json</code> containing SHA-256 digests of inputs and outputs, pipeline operations, quality results, and a <code>human_review.status: "pending"</code> checkpoint.</p>
+<p>Use <code>annolid-run video-studio</code> (or the sandboxed <code>annolid_video_studio</code> Bot tool) for local-first post-production:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Inspect platform presets (YouTube 1080p, Shorts, TikTok, Reels, X Square) &amp; QC profiles</span>
+annolid-run<span class="w"> </span>video-studio<span class="w"> </span>presets
+
+<span class="c1"># Run deep FFmpeg quality gates (EBU R128 loudness, true peak, black/freeze/silence, A/V drift)</span>
+annolid-run<span class="w"> </span>video-studio<span class="w"> </span>qc<span class="w"> </span>--video<span class="w"> </span>output/videos/softmax_3b1b/softmax_3b1b.mp4<span class="w"> </span>--quality-profile<span class="w"> </span>dark_lecture
+
+<span class="c1"># Repurpose chapters into 9:16 Shorts with safe-area burned captions &amp; safe-area QA preview still</span>
+annolid-run<span class="w"> </span>video-studio<span class="w"> </span>repurpose-chapters<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bundle-dir<span class="w"> </span>output/videos/softmax_3b1b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--platform<span class="w"> </span>youtube_shorts<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--framing<span class="w"> </span>letterbox_blur<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--caption-style<span class="w"> </span>karaoke
+
+<span class="c1"># Verify SHA-256 provenance and record human review approval before publishing</span>
+annolid-run<span class="w"> </span>video-studio<span class="w"> </span>receipt-verify<span class="w"> </span>--receipt<span class="w"> </span>output/videos/softmax_3b1b/video_receipt.json
+annolid-run<span class="w"> </span>video-studio<span class="w"> </span>receipt-approve<span class="w"> </span>--receipt<span class="w"> </span>output/videos/softmax_3b1b/video_receipt.json<span class="w"> </span>--reviewer<span class="w"> </span><span class="s2">"editor"</span>
+</code></pre></div>
+<hr />
 <h2 id="using-with-annolid-bot">Using With Annolid Bot<a class="headerlink" href="#using-with-annolid-bot" title="Permanent link">&para;</a></h2>
-<p>Annolid exposes the sandboxed <code>annolid_explainer_video</code> tool (<code>list_templates</code>, <code>scaffold</code>, <code>validate</code>, <code>preview</code>, <code>render</code>) and the built-in <code>explainer-video</code> skill. For screenshot-based GUI walkthroughs, see <a href="../tutorial_video_studio/">Tutorial Video Studio</a>.</p>
+<p>Annolid exposes the sandboxed <code>annolid_explainer_video</code> tool (<code>list_templates</code>, <code>scaffold</code>, <code>validate</code>, <code>preview</code>, <code>render</code>) alongside <code>annolid_video_studio</code> (<code>list_presets</code>, <code>qc</code>, <code>repurpose</code>, <code>repurpose_chapters</code>, <code>burn_captions</code>, <code>trim_silence</code>, <code>merge</code>, <code>verify_receipt</code>, <code>approve_receipt</code>) and the built-in <code>explainer-video</code> skill. For screenshot-based GUI walkthroughs, see <a href="../tutorial_video_studio/">Tutorial Video Studio</a>.</p>
 
 
 

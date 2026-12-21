@@ -4000,14 +4000,16 @@
 <h2 id="step-5-unified-html5excel-reports-post-hoc-comparisons-whole-brain-perturbations">Step 5: Unified HTML5/Excel Reports, Post-Hoc Comparisons &amp; Whole-Brain Perturbations<a class="headerlink" href="#step-5-unified-html5excel-reports-post-hoc-comparisons-whole-brain-perturbations" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Multi-Group Post-Hoc &amp; Excel Workbooks</strong>: For 3+ experimental cohorts (e.g. <code>Control</code>, <code>SocialDefeat</code>, <code>mPFC_Silenced</code>), open <strong>Analysis &amp; Reporting Studio → Tab 6 (<code>6. Cohort &amp; Transitions</code>)</strong>, set <strong>Post-Hoc</strong> to <strong><code>Auto (Tukey + Dunn)</code></strong>, and export Excel (<code>.xlsx</code>) to write <strong><code>Group Summary</code></strong>, <strong><code>Comparisons</code></strong>, and <strong><code>Post-Hoc Comparisons</code></strong> sheets (SciPy-free Tukey-Kramer + Dunn-Holm pairwise contrasts alongside Hedges' $g$, Cliff's $\delta$, and BH-FDR $q$-values).</li>
-<li><strong>Single-Command Unified HTML5 + Excel Report</strong>: Combine tracking QC, zones, Social Hierarchy SVGs (Elo trajectories, dominance network, Rank Stability Heatmap), Confound Audits, and Cohort Post-Hoc tables in one self-contained <code>analysis_report.html</code> + <code>analysis_workbook.xlsx</code>:
-  <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>report<span class="w"> </span>./project_dir<span class="w"> </span><span class="se">\</span>
+<li><strong>Single-Command Unified HTML5 + Excel Report</strong>: Combine tracking QC, zones, Social Hierarchy SVGs (Elo trajectories, dominance network, Rank Stability Heatmap), Confound Audits, and Cohort Post-Hoc tables in one self-contained <code>analysis_report.html</code> + <code>analysis_workbook.xlsx</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>report<span class="w"> </span>./project_dir<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--interactions-csv<span class="w"> </span>directed_interactions.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--rankings-csv<span class="w"> </span>multi_assay_ranks.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--cohort-manifest<span class="w"> </span>cohort_manifest.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--xlsx<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output-dir<span class="w"> </span>./unified_report
-</code></pre></div></li>
+</code></pre></div>
+<ul>
 <li><strong>Closed-Loop Whole-Brain Circuit Perturbation</strong>: Use <code>run_whole_brain_dominance_triad_experiment</code> (<code>annolid.simulation.mouse_mujoco_dominance</code>) to benchmark intact <code>whole_brain_rate_ei</code> vs. optogenetically silenced <code>whole_brain_lsnr_silenced</code> across counterbalanced FPCT and Tube Test triads and export <code>triad_interactions.csv</code> + <code>triad_session_rankings.csv</code> directly into <code>annolid-run report</code>:</li>
 </ul>
 <p><img alt="Closed-loop 38-region Allen whole-brain dominance perturbation across baseline intact, unilateral L-SNr silencing on Alpha, and recovery intact in MuJoCo FPCT and Tube Test" src="../../imgs/showcase/dominance_whole_brain_perturbation.png" /></p>
