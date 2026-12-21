@@ -782,6 +782,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2394,6 +2398,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../social_dominance_and_hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance & Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/social_dominance_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance Walkthrough (GUI, MuJoCo & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../reporting_and_statistics/" class="md-nav__link">
         
   
@@ -3951,7 +4011,7 @@
 <h2 id="1-define-a-skeleton-poseschema">1. Define a Skeleton (<code>PoseSchema</code>)<a class="headerlink" href="#1-define-a-skeleton-poseschema" title="Permanent link">&para;</a></h2>
 <p>Choose a built-in species preset in <strong>Project Wizard → Pose Schema</strong> or <strong>Settings → Pose &amp; Keypoint Manager</strong>:</p>
 <ul>
-<li><strong>Rodents</strong>: <code>Mouse (5 keypoints)</code>, <code>Mouse CalMS21 / MARS (7 keypoints)</code>, <code>Mouse (9 keypoints)</code>, <code>Mouse (11 keypoints)</code>, <code>Mouse MaBE2022 (12 keypoints)</code>, <code>Rat (8 keypoints)</code></li>
+<li><strong>Rodents</strong>: <code>Mouse (5 keypoints)</code>, <code>Mouse (6 keypoints)</code> (compact 6-KP <code>nose/ears/neck/body_center/tail_base</code> parity), <code>Mouse CalMS21 / MARS (7 keypoints)</code>, <code>Mouse (9 keypoints)</code>, <code>Mouse (11 keypoints)</code>, <code>Mouse Side-View / Corridor (11 keypoints)</code> (lateral spine + near/far paws for FPCT, Tube Test, and corridor assays), <code>Mouse MaBE2022 (12 keypoints)</code>, <code>Rat (8 keypoints)</code></li>
 <li><strong>Insects &amp; Fish</strong>: <code>Fly (5 keypoints)</code>, <code>Fly Full-Body (12 keypoints)</code>, <code>Fish (5 keypoints)</code>, <code>Zebrafish Spine (5 keypoints)</code></li>
 <li><strong>Human</strong>: <code>Human COCO (17 keypoints)</code></li>
 </ul>
@@ -4056,6 +4116,7 @@ annolid-run<span class="w"> </span>swap-pose<span class="w"> </span>./pred_label
 <li>Auto-derived 3-point joint angles and angular velocities (<code>joint_angles.csv</code>, <code>joint_angles_timeseries.csv</code>)</li>
 <li>Body heading and <strong>egocentric body-aligned coordinates</strong> (<code>egocentric_pose.csv</code>)</li>
 <li>Inter-animal keypoint-pair distances, close contact, and directed bearings (<code>dyadic_keypoints.csv</code>)</li>
+<li>Animal–movable-object interaction kinematics (<code>analyze_animal_object_interactions</code>: active pushing bouts, passive recoil, and barrier-hole sniffing against a sliding block or manipulandum)</li>
 </ul>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>pose-kinematics<span class="w"> </span>./pred_filtered<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--pose-schema<span class="w"> </span>./pose_schema.json<span class="w"> </span><span class="se">\</span>

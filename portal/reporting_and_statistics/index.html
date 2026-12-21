@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://annolid.com/reporting_and_statistics/">
       
       
-        <link rel="prev" href="../tutorials/zone_analysis_workflow/">
+        <link rel="prev" href="../tutorials/social_dominance_walkthrough/">
       
       
         <link rel="next" href="../ocr_ocria_nano/">
@@ -655,6 +655,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -2189,6 +2193,62 @@
     
   
     Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social_dominance_and_hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance & Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/social_dominance_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance Walkthrough (GUI, MuJoCo & CLI)
   
 
     
@@ -3816,7 +3876,7 @@
 <hr />
 <h2 id="1-gui-workbench-analysis-reporting-studio">1. GUI Workbench: Analysis &amp; Reporting Studio<a class="headerlink" href="#1-gui-workbench-analysis-reporting-studio" title="Permanent link">&para;</a></h2>
 <p>Open <strong><code>Analysis -&gt; Analysis &amp; Reporting Studio…</code></strong> (<code>Ctrl+Shift+R</code>) in the main Annolid window (or click <strong><code>Studio…</code></strong> from the Behavior Log dock).</p>
-<p>The non-modal studio runs computations on background worker threads so the main video canvas stays responsive, and provides six integrated tabs:</p>
+<p>The non-modal studio runs computations on background worker threads so the main video canvas stays responsive, and provides seven integrated tabs:</p>
 <ol>
 <li><strong>Unified Report</strong>: Generates <code>analysis_report.html</code> (with deterministic inline SVG arena trajectories, freezing/active budgets, zone occupancy bars, and BORIS-style ethogram rasters), <code>analysis_report.md</code>, and <code>analysis_report.json</code> (<code>unified_analysis_report/v1</code>).</li>
 <li><strong>Track QC &amp; Gaps</strong>: Audits tracking CSVs or frame JSON folders for velocity spikes, identity swaps, area jumps, pose bone stretch, and missing-frame gaps.</li>
@@ -3824,6 +3884,7 @@
 <li><strong>Behavior &amp; Ethogram QC</strong>: Summarizes interval-union time budgets, binned trajectories, and unpaired/exclusive ethogram alerts.</li>
 <li><strong>Inter-Rater Reliability (IRR)</strong>: Evaluates 2+ rater event CSVs with Cohen's $\kappa$ (plus bootstrap 95% CI), Fleiss' $\kappa$, Krippendorff's $\alpha$, PABAK, bout onset/offset F1, and contiguous disagreement bouts.</li>
 <li><strong>Cohort &amp; Transitions</strong>: Computes between-group hypothesis tests, standardized effect sizes, Kaplan-Meier censored latency survival, Benjamini-Hochberg FDR $q$-values, and first-order Markov transition matrices.</li>
+<li><strong>Social Hierarchy</strong>: Computes Elo ratings, Normalized David's Score, Landau's $h'$, David's Score steepness, triangle transitivity ($t_{\text{tri}}$), Neumann Elo stability ($S$), and multi-assay/longitudinal rank stability (Kendall's $W$, pairwise Spearman $\rho$ &amp; Kendall $\tau_b$) from directed interactions or multi-animal tracking CSVs, with one-click JSON/CSV/SVG bundle export.</li>
 </ol>
 <p><strong>Interactive Frame Navigation</strong>: Double-clicking any row in the Track QC review queue, Tracking Gaps, Kinematics Bouts, Behavior QC Alerts, or IRR Disagreements tables jumps the main Annolid canvas directly to that frame.</p>
 <h3 id="live-worked-example-mouse083_task1_annotator1">Live Worked Example (<code>mouse083_task1_annotator1</code>)<a class="headerlink" href="#live-worked-example-mouse083_task1_annotator1" title="Permanent link">&para;</a></h3>
@@ -3876,9 +3937,10 @@ annolid-run<span class="w"> </span>verify-bidirectional<span class="w"> </span>.
 <span class="w">    </span>--merged-out<span class="w"> </span>./verified_merged<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--out<span class="w"> </span>./bidirectional_report.json
 
-<span class="c1"># 2e. Social hierarchy &amp; dominance analytics (Elo, Normalized David's Score, Landau h', SVGs)</span>
+<span class="c1"># 2e. Social hierarchy, steepness, triangle transitivity, &amp; multi-assay rank stability SVGs</span>
 annolid-run<span class="w"> </span>social-hierarchy<span class="w"> </span>directed_interactions.csv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--behaviors<span class="w"> </span>chase,attack,displacement<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--behaviors<span class="w"> </span>chase,attack,push,retreat,displacement<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--stability-csv<span class="w"> </span>multi_assay_ranks.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output-dir<span class="w"> </span>./social_hierarchy_out
 
 <span class="c1"># 2f. Multi-arena virtual ROI splitter (split 4-arena camera CSV or annotation folder)</span>
@@ -3987,10 +4049,11 @@ annolid-run<span class="w"> </span>behavior-cohort<span class="w"> </span><span 
 <li><strong>Experimental Unit (<code>--unit recording</code> vs <code>--unit subject</code>)</strong>: In dyadic or group-housed recordings (<code>resident</code> + <code>intruder</code>), co-housed animals share variance. Setting <code>--unit recording</code> aggregates within-recording totals/rates first so recordings act as the independent experimental unit.</li>
 <li><strong>Hypothesis Tests &amp; Effect Sizes (<code>CohortComparisonRow</code>)</strong>:</li>
 <li><em>2 groups</em>: Welch's unequal-variance $t$-test, Mann-Whitney $U$, Hedges' $g$, Cliff's $\delta$, bootstrap 95% CI on mean difference, Fisher exact / $\chi^2$ responder incidence test, and Mantel-Cox log-rank test on right-censored first-bout latencies.</li>
-<li><em>3+ groups</em>: One-way ANOVA $F$-test, Kruskal-Wallis $H$-test, Pearson $\chi^2$ responder contingency test, and $k$-sample Mantel-Cox log-rank test. All parametric, nonparametric, contingency, and survival tail probabilities include exact pure-Python/NumPy incomplete-beta and incomplete-gamma engines (<code>_betainc_reg</code>, <code>_gammaincc_reg</code>) so 2-group and $\ge 3$-group p-values remain exact even when <code>scipy</code> is not installed.</li>
-<li><em>Multiple Comparisons</em>: Benjamini-Hochberg FDR-adjusted $q$-values (<code>q_parametric_bh</code>, <code>q_nonparametric_bh</code>) across all behavior endpoints.</li>
-<li><strong>Spatial Calibration (<code>px_per_cm</code> &amp; Planar Perspective Homography)</strong>:</li>
-<li>Uniform orthographic scale via <code>--px-per-cm &lt;float&gt;</code>, <strong>or</strong> full $3 \times 3$ planar perspective homography via <code>--calibration &lt;file.json&gt;</code> (<code>PlanarCalibration</code> in <code>annolid.postprocessing.spatial_calibration</code>).</li>
+<li><em>3+ groups</em>: One-way ANOVA $F$-test (with <strong>Tukey–Kramer HSD</strong> pairwise post-hoc via <code>tukey_kramer_posthoc</code>), Kruskal-Wallis $H$-test (with tie-corrected <strong>Dunn's post-hoc</strong> via <code>dunn_posthoc</code>), Pearson $\chi^2$ responder contingency test, and $k$-sample Mantel-Cox log-rank test. All parametric, nonparametric, studentized-range, contingency, and survival tail probabilities include exact pure-Python/NumPy engines so results remain accurate even when <code>scipy</code> is not installed.</li>
+<li><em>One-sample, mixed-design, &amp; rank concordance (<code>annolid.behavior.stats</code>)</em>: <code>one_sample_t_test</code>, <code>one_sample_wilcoxon_exact</code>, <code>binomial_test_exact</code> (exact chance/side-bias tests), <code>mixed_anova_gg</code> (split-plot Between × Within ANOVA with Greenhouse–Geisser $\hat{\epsilon}$ sphericity correction), <code>spearman_rho</code>, <code>kendall_tau_b</code>, <code>kendall_w</code>, and <code>holm_bonferroni</code>.</li>
+<li><em>Multiple Comparisons</em>: Benjamini-Hochberg FDR-adjusted $q$-values (<code>q_parametric_bh</code>, <code>q_nonparametric_bh</code>) and Holm–Bonferroni FWER adjustment across behavior endpoints.</li>
+<li><strong>Spatial Calibration (<code>px_per_cm</code>, Planar Perspective Homography, &amp; Circle Calibration)</strong>:</li>
+<li>Uniform orthographic scale via <code>--px-per-cm &lt;float&gt;</code>, full $3 \times 3$ planar perspective homography via <code>--calibration &lt;file.json&gt;</code> (<code>PlanarCalibration</code> in <code>annolid.postprocessing.spatial_calibration</code>), <strong>or circular arena calibration</strong> (<code>PlanarCalibration.from_circle_diameter</code> / <code>from_circle_rim_points</code> for Morris Water Maze and Barnes Maze pools using <code>circle_center_px</code> + <code>circle_radius_px</code> + <code>diameter_cm</code> or <code>circle_rim_points_px</code> + <code>diameter_cm</code>).</li>
 <li>Calibration JSON files may specify <code>{"src_points_px": [[x1,y1], ...], "width_cm": 50.0, "height_cm": 50.0}</code>, arbitrary $\ge 4$-point correspondences <code>{"src_points_px": [...], "dst_points_cm": [...]}</code>, an explicit $3 \times 3$ <code>"homography"</code> matrix, or a LabelMe/Annolid <code>_zones.json</code> shape with <code>flags: {"width_cm": 50.0, "height_cm": 50.0}</code>. Areas in <code>cm^2</code> are scaled by the exact local projective Jacobian determinant $|\det J_H(x, y)|$.</li>
 <li><strong>Inter-Rater Reliability (<code>IRRReport</code>)</strong>:</li>
 <li>Pairwise Cohen's $\kappa$ with block-bootstrap 95% confidence intervals, multi-rater Fleiss' $\kappa$, prevalence-adjusted PABAK, binary Krippendorff's $\alpha$, onset/offset matching F1, optional modifier-aware agreement (<code>--include-modifiers</code>), Needleman-Wunsch behavioral sequence alignment similarity (<code>macro_sequence_similarity</code>), and exported <code>IRRDisagreementBout</code> windows for targeted adjudication.</li>
@@ -4007,6 +4070,7 @@ annolid-run<span class="w"> </span>behavior-cohort<span class="w"> </span><span 
 <li><code>annolid_behavior_qc</code></li>
 <li><code>annolid_behavior_irr</code></li>
 <li><code>annolid_behavior_cohort</code></li>
+<li><code>annolid_social_hierarchy</code></li>
 <li><code>annolid_tracking_stats</code></li>
 </ul>
 <p>Quick chat slash shortcuts:</p>
@@ -4037,7 +4101,7 @@ annolid-run<span class="w"> </span>study<span class="w"> </span>status<span clas
 </code></pre></div></li>
 <li><strong>Repeated-Measures, Two-Way Factorial Cohort Statistics &amp; Automated Social Primitives</strong>:</li>
 <li><code>annolid.behavior.cohort</code> provides <code>compute_repeated_measures_comparisons</code> (paired <em>t</em> / Wilcoxon signed-rank / Friedman with BH-FDR) and <code>compute_two_way_cohort_anova</code> (Type-III <code>Factor A × Factor B</code>, e.g. <code>Genotype × Sex</code>, with pseudoreplication checks).</li>
-<li><code>annolid.behavior.social_hierarchy.extract_directed_social_interactions_from_tracking</code> derives <code>chase</code>, <code>displacement</code>, and <code>approach</code> interactions directly from multi-animal tracking CSVs.</li>
+<li><code>annolid.behavior.social_hierarchy</code> provides <code>extract_directed_social_interactions_from_tracking</code>, pose-heading <code>extract_directed_social_interactions_from_pose</code> (<code>push</code>, <code>retreat</code>, <code>barrier_sniff</code>), <code>analyze_multi_assay_hierarchy_stability</code> (Kendall's $W$, Spearman $\rho$, Kendall $\tau_b$, SVG heatmap), and <code>audit_competition_confounds</code> (see <a href="../social_dominance_and_hierarchy/">Social Dominance &amp; Multi-Paradigm Hierarchy Analytics</a>).</li>
 </ul>
 
 

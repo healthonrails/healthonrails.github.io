@@ -782,6 +782,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2409,6 +2413,62 @@
     
   
     Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social_dominance_and_hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance & Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/social_dominance_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance Walkthrough (GUI, MuJoCo & CLI)
   
 
     
@@ -4063,10 +4123,10 @@ annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>verify
 </tr>
 <tr>
 <td><strong>Behavioral &amp; Neural Control</strong></td>
-<td>6 closed-loop MuJoCo assays + 12 Three.js arenas; spinal CPG + optional <em>Drosophila</em> LIF connectome bridge</td>
+<td>8 closed-loop MuJoCo assays + 12 Three.js arenas; spinal CPG + optional <em>Drosophila</em> LIF connectome bridge</td>
 <td>NCAP spinal cord CPG (4 neuromechanical muscle interfaces, <code>stand → walk → trot → bound</code> transitions, <code>V0</code>/<code>V3</code> ablations, live Hildebrand oscilloscope)</td>
 <td>MuJoCo FlyBody walking/flight/grooming + 1,470-neuron LIF spiking connectome, Chrimson optogenetics &amp; PAM/PPL1 Mushroom Body plasticity</td>
-<td>Pure-NumPy <code>annolid.simulation</code> adapter + 14 built-in multi-species pose schemas (<code>annolid/annotation/pose_schema.py</code>)</td>
+<td>Pure-NumPy <code>annolid.simulation</code> adapter + 16 built-in multi-species pose schemas (<code>annolid/annotation/pose_schema.py</code>)</td>
 </tr>
 <tr>
 <td><strong>Keypoints &amp; Segmentation</strong></td>
@@ -4087,13 +4147,13 @@ annolid-run<span class="w"> </span>digital-twins<span class="w"> </span>verify
 <li><strong>Photographic Studio Lighting &amp; Eye Life</strong>: An offline procedural 3-softbox studio HDR environment (<code>PMREMGenerator</code>) paired with ACES Filmic tone mapping throws crisp white softbox catchlights onto the wet tear-film cornea (<code>ior: 1.42</code>, <code>clearcoat: 1.0</code>) and gleams off the wet cobblestone rhinarium and pearly claws.</li>
 <li><strong>Smooth Alpha-Blended 3DGS Pelage</strong>: Volumetric anisotropic 3D Gaussian Splat fur coats the torso, cervical mantle, head, ear rims, and sacral tail-root plume with olive-umber dorsal ticking, creamy-buff chin/throat/belly countershading, and seamless creamy Agouti forearm "socks".</li>
 <li><strong>Macro External Anatomy &amp; Live Ventral Sexing</strong>: Switch live between <code>Agouti</code>, <code>C57BL/6J</code>, and <code>BALB/c</code>, toggle <code>♀</code> (5 pairs = 10 mammary papillae, vaginal cleft, short AGD) vs. <code>♂</code> (0 nipples, bilateral scrotal bulges, ~1.7× longer AGD), and inspect <code>Hero</code>, <code>Snout</code>, <code>Ear</code>, <code>Paws</code>, <code>Tail</code>, and <code>Ventral</code> glass-rig cameras in real time.</li>
-<li><strong>6 Live MuJoCo Neuroscience Assays</strong>: Run and replay <code>open_field</code>, <code>novel_object</code>, <code>foraging</code> (with disappearing pellets), <code>elevated_plus_maze</code> (with open-arm edge head-dipping), <code>t_maze</code> (with choice-point VTE head-scanning), and <code>social_dyad</code> (two-mouse nose-to-nose, following, and anogenital investigation) from <strong>Simulation Studio</strong>.</li>
+<li><strong>8 Live MuJoCo Neuroscience Assays</strong>: Run and replay <code>open_field</code>, <code>novel_object</code>, <code>foraging</code> (with disappearing pellets), <code>elevated_plus_maze</code> (with open-arm edge head-dipping), <code>t_maze</code> (with choice-point VTE head-scanning), <code>social_dyad</code> (two-mouse nose-to-nose, following, and anogenital investigation), <code>fpct_competition</code> (Food Pellet Competition Test with a 1-DOF sliding transparent barrier block), and <code>tube_test</code> (head-to-head narrow corridor dominance test) from <strong>Simulation Studio</strong>.</li>
 </ul>
 <p><img alt="Six live MuJoCo mouse behavioral assays rendered with articulated Three.js digital twins inside Annolid" src="../imgs/digital_twins/06_mouse_mujoco_six_assays.png" />
 <em>All six MuJoCo mouse assays and live strain switching rendered directly inside Annolid's Three.js simulation viewer with synchronized 3D arenas, disappearing sucrose pellets, and live ethogram telemetry.</em></p>
 <ul>
 <li><strong>Launch in GUI</strong>:</li>
-<li><strong>View → 3D &amp; Reconstruction → Simulation → Simulation Studio…</strong> (run any of the 6 MuJoCo assays and click <strong>Open Live 3D Twin in Viewer</strong> or <strong>Watch 3D Example</strong>).</li>
+<li><strong>View → 3D &amp; Reconstruction → Simulation → Simulation Studio…</strong> (run any of the 8 MuJoCo assays and click <strong>Open Live 3D Twin in Viewer</strong> or <strong>Watch 3D Example</strong>).</li>
 <li><strong>View → 3D &amp; Reconstruction → 3D Examples → MuJoCo Mouse 3D Behavior</strong> (instant live rollout).</li>
 <li><strong>View → 3D &amp; Reconstruction → Simulation → Mouse Behavior Simulator</strong> (<code>two_mice.html</code> with 12 arenas, <code>External Sex</code> toggle, and <code>Macro Snout / Ear / Paws / Tail</code> cameras).</li>
 <li><strong>Deep dive</strong>: <a href="../two_mice_simulation/">Mouse Behavior Simulator</a></li>

@@ -780,6 +780,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2186,6 +2190,62 @@
     
   
     Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social_dominance_and_hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance & Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/social_dominance_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance Walkthrough (GUI, MuJoCo & CLI)
   
 
     
@@ -4049,7 +4109,12 @@ membership, and changed zone columns.</p>
 <li><strong>Novel Object Recognition (NOR)</strong> (<code>novel_object_recognition</code> / <code>nor</code>) — Computes novel vs. familiar exploration time, Discrimination Index <code>(T_novel - T_familiar) / (T_novel + T_familiar)</code>, and Preference %.</li>
 <li><strong>Y-Maze</strong> (<code>y_maze</code> / <code>ymaze</code>) — Computes total arm entries, valid triplets, and Spontaneous Alternation % (<code>ABC</code> triplets / <code>(entries - 2)</code>).</li>
 <li><strong>Morris Water Maze</strong> (<code>morris_water_maze</code> / <code>mwm</code>) — Computes target quadrant %, platform annulus crossings, and escape latency.</li>
+<li><strong>Barnes Maze</strong> (<code>barnes_maze</code> / <code>barnes</code>) — Computes target escape-hole primary latency, primary errors before first target visit, total decoy errors, and target quadrant %.</li>
 <li><strong>Light-Dark Box</strong> (<code>light_dark_box</code> / <code>light_dark</code>) — Computes light vs. dark occupancy %, light entries, and latency to first light entry.</li>
+<li><strong>Conditioned Place Preference (CPP / RTPP)</strong> (<code>conditioned_place_preference</code> / <code>cpp</code> / <code>rtpp</code>) — Computes paired vs. unpaired chamber dwell, neutral transit time, preference score (<code>T_paired - T_unpaired</code>), and Preference Index.</li>
+<li><strong>Warm Spot Test (WST)</strong> (<code>warm_spot_test</code> / <code>wst</code>) — Computes heated corner occupancy, warm-spot %, entries, and first warm-spot latency (plus multi-animal solo vs. contested occupancy and directed displacements via <code>analyze_contested_zones</code>).</li>
+<li><strong>Tube Test</strong> (<code>tube_test</code> / <code>tube</code>) — Computes left/right tube half dwell, centerline crossings, first center contact latency, and exit/retreat entries.</li>
+<li><strong>Food Pellet Competition Test (FPCT)</strong> (<code>food_pellet_competition</code> / <code>fpct</code>) — Computes side-view food-trough latency, movable-block track dwell, and left/right chamber occupancy (supports <code>all_paws_inside</code> multi-keypoint entry triggers via <code>compute_multi_keypoint_entry_events</code>).</li>
 </ul>
 <p>The same saved zone file can produce different summaries by changing the selected profile.</p>
 <h2 id="arena-presets">Arena Presets<a class="headerlink" href="#arena-presets" title="Permanent link">&para;</a></h2>
@@ -4062,7 +4127,12 @@ membership, and changed zone columns.</p>
 <li><strong>Novel Object Recognition (NOR)</strong> (arena floor, novel/familiar objects, concentric interaction rings)</li>
 <li><strong>Y-Maze (3 Arms)</strong> (3 radiating arms + center hub)</li>
 <li><strong>Morris Water Maze</strong> (4 quadrants + target platform circle)</li>
+<li><strong>Barnes Maze (12 Holes)</strong> (4 quadrants + 1 target escape hole + 11 peripheral decoy holes)</li>
 <li><strong>Light-Dark Box</strong> (illuminated chamber, dark chamber, transition doorway)</li>
+<li><strong>Conditioned Place Preference (CPP)</strong> (paired chamber, neutral center, unpaired chamber, 2 doorways)</li>
+<li><strong>Warm Spot Test (WST)</strong> (cold arena floor, heated corner pad, concentric approach zone)</li>
+<li><strong>Tube Test (Dominance)</strong> (narrow corridor with left/right halves, center contact zone, and exits)</li>
+<li><strong>Food Pellet Competition (FPCT)</strong> (side-view narrow chamber with left/right gates, movable-block track, and central food trough)</li>
 </ul>
 <p>You can still:</p>
 <ul>
