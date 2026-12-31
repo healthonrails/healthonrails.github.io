@@ -3881,7 +3881,7 @@
 
 <h1 id="voice-text-to-speech-shareable-narration-studio">Voice, Text-to-Speech &amp; Shareable Narration Studio<a class="headerlink" href="#voice-text-to-speech-shareable-narration-studio" title="Permanent link">&para;</a></h1>
 <p>Annolid includes a unified voice platform shared across <strong>PDF Speech</strong>, <strong>AI Chat</strong>, <strong>Web Reader</strong>, <strong>Caption Reader</strong>, the <strong>Voice &amp; Narration Studio</strong> desktop dialog, Python scripts, and the <code>annolid-run voice</code> CLI.</p>
-<p>Configure your preferred engine once—<strong>Pocket (Kyutai)</strong> (including custom voice prompt WAV cloning), <strong>Kokoro</strong>, <strong>Chatterbox Turbo</strong>, or <strong>gTTS</strong>—and reuse or share it anywhere in your lab.</p>
+<p>Configure your preferred engine once—<strong>Pocket (Kyutai)</strong> (including custom voice prompt WAV cloning), <strong>Kokoro</strong>, <strong>NeuTTS</strong> (<code>neuphonic/neutts</code> on-device multilingual &amp; instant voice cloning), or <strong>gTTS</strong>—and reuse or share it anywhere in your lab.</p>
 <hr />
 <h2 id="opening-voice-narration-studio-gui">Opening Voice &amp; Narration Studio (GUI)<a class="headerlink" href="#opening-voice-narration-studio-gui" title="Permanent link">&para;</a></h2>
 <p>You can open <strong>Voice &amp; Narration Studio</strong> from any of four entry points:</p>
@@ -3894,7 +3894,8 @@
 <h3 id="what-you-can-do-inside-the-studio">What You Can Do Inside the Studio<a class="headerlink" href="#what-you-can-do-inside-the-studio" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Tab 1 — Voice &amp; Profiles:</strong></li>
-<li>Choose an engine (<code>Auto</code>, <code>Kokoro</code>, <code>Pocket (Kyutai)</code>, <code>Chatterbox</code>, <code>gTTS</code>) and attach or microphone-record a reference voice prompt WAV.</li>
+<li>Choose an engine (<code>Auto</code>, <code>Kokoro</code>, <code>Pocket (Kyutai)</code>, <code>NeuTTS</code>, <code>gTTS</code>) and attach or microphone-record a reference voice prompt WAV (or <code>.mtv</code> for NeuTTS).</li>
+<li>For <strong>NeuTTS</strong>, Annolid automatically offers to install the optional <code>neutts</code> runtime package on first use, lets you browse and download built-in/sample voices across 9 languages (<code>en</code>, <code>fr</code>, <code>de</code>, <code>es</code>, <code>it</code>, <code>pt</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>), and enables automatic per-utterance language detection (<code>Auto-detect language from text</code>) so multilingual PDFs and chats switch voices seamlessly.</li>
 <li>Click <strong>Test Voice</strong> to hear a live sample immediately without leaving the dialog.</li>
 <li>Click <strong>Save…</strong> to store reusable named profiles (stored atomically in <code>~/.annolid/voice_profiles.json</code>).</li>
 <li>Click <strong>Share…</strong> to export a portable <code>.zip</code> bundle (which packages <code>voice_profile.json</code> + your custom reference prompt <code>.wav</code> with zero machine-local paths) or a clean <code>.json</code> file.</li>
@@ -3911,6 +3912,10 @@
 <p>Every voice feature works headlessly from the terminal using your active Annolid PDF Speech settings by default:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># 1. Inspect active voice settings, prompt health, installed backends, and profiles</span>
 annolid-run<span class="w"> </span>voice<span class="w"> </span>status
+
+<span class="c1"># 1b. List built-in and downloadable NeuTTS voices (or filter by language)</span>
+annolid-run<span class="w"> </span>voice<span class="w"> </span>neutts-voices<span class="w"> </span>--model<span class="w"> </span>neutts-mini
+annolid-run<span class="w"> </span>voice<span class="w"> </span>download-voice<span class="w"> </span>arthur<span class="w"> </span>--model<span class="w"> </span>neutts-mini<span class="w"> </span>--activate
 
 <span class="c1"># 2. Save your current Pocket (Kyutai) PDF Speech setup as a named profile</span>
 annolid-run<span class="w"> </span>voice<span class="w"> </span>profile<span class="w"> </span>save<span class="w"> </span>lab-narrator<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Pocket custom lab voice"</span><span class="w"> </span>--activate
