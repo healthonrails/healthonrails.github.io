@@ -4118,7 +4118,7 @@
 <li><code>annolid</code>: launch the desktop GUI</li>
 <li><code>annolid-run</code>: run model and workflow plugins from the terminal</li>
 </ul>
-<p>Annolid requires Python 3.10 or newer and supports Python 3.10 through 3.15 for the default GUI/core workflow. In practice, Python 3.11 or 3.12 remains the safest default for new shared lab environments.</p>
+<p>Annolid requires Python 3.10 or newer and supports Python 3.10 through 3.15 for the default GUI/core workflow. Python 3.14 is the recommended default for new environments.</p>
 <h2 id="recommended-paths">Recommended Paths<a class="headerlink" href="#recommended-paths" title="Permanent link">&para;</a></h2>
 <h3 id="one-line-installer">One-line installer<a class="headerlink" href="#one-line-installer" title="Permanent link">&para;</a></h3>
 <p>For most users, start with the project installers:</p>
@@ -4206,7 +4206,7 @@ archives retain their separate <a href="../packaging/#desktop-bundle-contract">b
 <p>For development or reproducible local work, use <code>uv</code> and a repository-local <code>.venv</code>:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
 <span class="nb">cd</span><span class="w"> </span>annolid
-uv<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11
+uv<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui]"</span>
 </code></pre></div>
@@ -4272,7 +4272,7 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
 </code></pre></div>
 <p>Or create an environment manually from <code>conda-forge</code>:</p>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>annolid-env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>pip<span class="w"> </span>ffmpeg<span class="w"> </span>git
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>annolid-env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14<span class="w"> </span>pip<span class="w"> </span>ffmpeg<span class="w"> </span>git
 conda<span class="w"> </span>activate<span class="w"> </span>annolid-env
 git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/healthonrails/annolid.git
 <span class="nb">cd</span><span class="w"> </span>annolid
