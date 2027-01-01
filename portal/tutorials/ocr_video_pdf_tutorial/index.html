@@ -788,6 +788,8 @@
       
         
       
+        
+      
     
     
     
@@ -1523,6 +1525,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4106,8 +4136,8 @@ annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class=
 <p>If you already have a lab video with burned-in timestamps or a scanned/digital PDF, jump straight to <a href="#step-2-cutie-style-video-ocr-from-the-ai-dropdown">Step 2</a>. Otherwise, run this short snippet to create a synthetic 3-second video (<code>trial_demo.mp4</code>) and a 3-page hybrid PDF (<code>protocol_demo.pdf</code> — born-digital page 1, raster-scanned page 2, born-digital page 3) under <code>/tmp/annolid_ocr_demo</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">fitz</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pymupdf</span>
 
 <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/tmp/annolid_ocr_demo"</span><span class="p">)</span>
 <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -4137,7 +4167,7 @@ annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class=
 
 <span class="c1"># 2. Synthetic 3-page hybrid PDF (digital page 1, image-only scanned page 2, digital page 3)</span>
 <span class="n">pdf_path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="s2">"protocol_demo.pdf"</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">fitz</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
 
 <span class="n">p0</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">new_page</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">540</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span>
 <span class="n">p0</span><span class="o">.</span><span class="n">insert_text</span><span class="p">((</span><span class="mi">36</span><span class="p">,</span> <span class="mi">56</span><span class="p">),</span> <span class="s2">"BEHAVIORAL ASSAY PROTOCOL — COHORT B"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
@@ -4149,7 +4179,7 @@ annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class=
 <span class="n">cv2</span><span class="o">.</span><span class="n">putText</span><span class="p">(</span><span class="n">scan</span><span class="p">,</span> <span class="s2">"Dose: 2.5 mg/kg  Temp: 22.4 C"</span><span class="p">,</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">190</span><span class="p">),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">FONT_HERSHEY_SIMPLEX</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">LINE_AA</span><span class="p">)</span>
 <span class="n">ok</span><span class="p">,</span> <span class="n">png_buf</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imencode</span><span class="p">(</span><span class="s2">".png"</span><span class="p">,</span> <span class="n">scan</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">ok</span>
-<span class="n">p1</span><span class="o">.</span><span class="n">insert_image</span><span class="p">(</span><span class="n">fitz</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">340</span><span class="p">),</span> <span class="n">stream</span><span class="o">=</span><span class="n">png_buf</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
+<span class="n">p1</span><span class="o">.</span><span class="n">insert_image</span><span class="p">(</span><span class="n">pymupdf</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">340</span><span class="p">),</span> <span class="n">stream</span><span class="o">=</span><span class="n">png_buf</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
 
 <span class="n">p2</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">new_page</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">540</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span>
 <span class="n">p2</span><span class="o">.</span><span class="n">insert_text</span><span class="p">((</span><span class="mi">36</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="s2">"SUMMARY TABLE — TRIAL DURATIONS"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
@@ -4194,9 +4224,9 @@ annolid-run<span class="w"> </span>ocr<span class="w"> </span>status<span class=
 <ol>
 <li>Choose <strong>File → Open PDF…</strong> and open <code>/tmp/annolid_ocr_demo/protocol_demo.pdf</code>.</li>
 <li>Browse the document normally in Annolid's PDF viewer (for example, flip to Page 2, the scanned page).</li>
-<li>In the right-side <strong>PDF Controls</strong> dock, click <strong><code>OCR Pages (Annotate)</code></strong>.</li>
+<li>Open the floating toolbar settings popover (toolbar menu → <strong>Page &amp; View controls</strong>, or click any toolbar settings icon and switch to the <strong>View</strong> tab) and click <strong><code>OCR Pages (Annotate)</code></strong>.</li>
 <li>Annolid automatically:</li>
-<li>Closes the PDF viewer docks and opens <code>protocol_demo.pdf</code> on the main canvas as a 200 DPI page stack (<code>Step Size = 1</code>),</li>
+<li>Closes the PDF viewer popover/panels and opens <code>protocol_demo.pdf</code> on the main canvas as a 200 DPI page stack (<code>Step Size = 1</code>),</li>
 <li>Selects <strong><code>OCRia-nano-1 (ONNX OCR)</code></strong> in the AI dropdown,</li>
 <li>Runs background OCR across all pages (<code>Page 1</code> and <code>Page 3</code> use PyMuPDF's instant born-digital text layer; <code>Page 2</code> runs OCRia-nano-1 ONNX automatically),</li>
 <li>Saves per-page annotations to <code>protocol_demo/protocol_demo_annotations.ndjson</code> plus <code>protocol_demo_ocr.{md,csv,json}</code>, and</li>

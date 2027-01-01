@@ -1013,6 +1013,8 @@
       
         
       
+        
+      
     
     
     
@@ -1747,6 +1749,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4310,7 +4340,7 @@ xhost<span class="w"> </span>-local:docker
 <li><code>webengine</code>: Qt WebEngine add-ons (<code>PySide6-Addons</code>, <code>PySide6-WebEngine</code>) for embedded PDF.js, Three.js 3D, and web dashboards</li>
 <li><code>onnx</code>: ONNX Runtime for interactive SAM, TapNext, and VideoMT inference</li>
 <li><code>scientific</code>: <code>scipy</code>, <code>scikit-learn</code>, and <code>scikit-image</code> for clustering, PCA, and morphology</li>
-<li><code>pdf</code>: <code>pymupdf</code> for PDF rendering and page import</li>
+<li><code>pdf</code>: <code>pymupdf</code> for PDF text extraction, vector overlay import, and 200 DPI canvas OCR page stacks (install <code>webengine</code> for the integrated QtWebEngine PDF.js viewer)</li>
 <li><code>model_downloads</code>: <code>gdown</code> helper for Google Drive hosted checkpoints</li>
 <li><code>ml</code>: general ML/model runtime dependencies such as PyTorch, Transformers, Hugging Face Hub, ONNX Runtime, Hydra/OmegaConf, and COCO tooling</li>
 <li><code>test</code>: dependencies needed to import and run the default test collection</li>
@@ -4324,7 +4354,7 @@ xhost<span class="w"> </span>-local:docker
 <li><code>onnx_gpu</code>: Windows/Linux ONNX Runtime CUDA provider</li>
 <li><code>large_image</code>: TIFF/OME-TIFF metadata and optional streaming backends (<code>tifffile</code>, <code>pyvips</code>, <code>openslide-python</code>)</li>
 <li><code>sam3</code>: SAM3-related dependencies</li>
-<li><code>image_editing</code>: diffusion/image-editing features</li>
+<li><code>image_editing</code>: ByteDance/DreamLite2 PyTorch runtime (<code>torch</code>, <code>diffusers</code>, <code>transformers&gt;=5.16.1</code>, <code>safetensors</code>, <code>huggingface-hub</code>) for <strong>DreamLite2 Base</strong> (20-step dual-CFG) or local ONNX re-export. For lightweight zero-PyTorch <strong>DreamLite2 Mobile</strong> image creation and canvas frame inpainting, install the <code>image_editing_onnx</code> runtime capability (<code>annolid-run runtime install image_editing_onnx</code>, which installs <code>onnxruntime</code> + <code>tokenizers</code> and auto-caches the SHA-256 verified INT8 ONNX bundle from GitHub Releases on first use)</li>
 <li><code>text_to_speech</code>: read-aloud and narration features</li>
 <li><code>qwen3_embedding</code>: embedding-related utilities</li>
 <li><code>mediapipe</code>: MediaPipe-based workflows</li>

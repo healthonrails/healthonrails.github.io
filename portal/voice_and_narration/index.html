@@ -788,6 +788,8 @@
       
         
       
+        
+      
     
     
     
@@ -1523,6 +1525,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -2459,6 +2489,17 @@
     <span class="md-ellipsis">
       
         What You Can Do Inside the Studio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-pdfs-aloud-in-the-integrated-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading PDFs Aloud in the Integrated PDF Viewer
       
     </span>
   </a>
@@ -3760,6 +3801,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#reading-pdfs-aloud-in-the-integrated-pdf-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading PDFs Aloud in the Integrated PDF Viewer
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3888,14 +3940,14 @@
 <ul>
 <li><strong>AI &amp; Models → Voice &amp; Narration Studio…</strong></li>
 <li><strong>Settings → Voice &amp; Narration Studio…</strong></li>
-<li>Inside the <strong>PDF Speech</strong> dock, click <strong>Voice Studio…</strong></li>
+<li>Inside the PDF viewer toolbar, click the <strong>Voice &amp; TTS Settings</strong> icon (or open the toolbar menu → <strong>Voice &amp; TTS settings</strong>) to open the floating settings popover on the <strong>Voice</strong> tab, then click <strong>Voice Studio…</strong></li>
 <li>Inside <strong>Settings → LLM / Bot Settings → Text-to-Speech</strong>, click <strong>Voice Studio &amp; Profiles…</strong></li>
 </ul>
 <h3 id="what-you-can-do-inside-the-studio">What You Can Do Inside the Studio<a class="headerlink" href="#what-you-can-do-inside-the-studio" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Tab 1 — Voice &amp; Profiles:</strong></li>
 <li>Choose an engine (<code>Auto</code>, <code>Kokoro</code>, <code>Pocket (Kyutai)</code>, <code>NeuTTS</code>, <code>gTTS</code>) and attach or microphone-record a reference voice prompt WAV (or <code>.mtv</code> for NeuTTS).</li>
-<li>For <strong>NeuTTS</strong>, Annolid automatically offers to install the optional <code>neutts</code> runtime package on first use, lets you browse and download built-in/sample voices across 9 languages (<code>en</code>, <code>fr</code>, <code>de</code>, <code>es</code>, <code>it</code>, <code>pt</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>), and enables automatic per-utterance language detection (<code>Auto-detect language from text</code>) so multilingual PDFs and chats switch voices seamlessly.</li>
+<li>For <strong>NeuTTS</strong>, Annolid automatically offers to install the optional <code>neutts</code> runtime package on first use, lets you browse and download built-in/sample voices across 9 languages (<code>en</code>, <code>fr</code>, <code>de</code>, <code>es</code>, <code>it</code>, <code>pt</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>), and enables automatic per-utterance language detection (<code>Auto-detect language from text</code>) so multilingual PDFs and chats switch voices seamlessly. When cloning a custom reference WAV with NeuTTS, click <strong>Auto-Transcribe</strong> (or let Annolid transcribe the reference clip locally on first synthesis); long or paused reference clips are automatically trimmed of excess silence for reliable speech generation.</li>
 <li>Click <strong>Test Voice</strong> to hear a live sample immediately without leaving the dialog.</li>
 <li>Click <strong>Save…</strong> to store reusable named profiles (stored atomically in <code>~/.annolid/voice_profiles.json</code>).</li>
 <li>Click <strong>Share…</strong> to export a portable <code>.zip</code> bundle (which packages <code>voice_profile.json</code> + your custom reference prompt <code>.wav</code> with zero machine-local paths) or a clean <code>.json</code> file.</li>
@@ -3907,6 +3959,13 @@
 <li>Write or load a multi-scene <code>.json</code>, <code>.md</code> (<code>## Scene Title</code> sections), or <code>.txt</code> (blank-line paragraphs) script.</li>
 <li>Generate individual scene <code>.wav</code> files, a combined stereo <code>44.1 kHz</code> <code>master_audio.wav</code> (with optional subtle scene transition chimes), synchronized <code>captions.srt</code>, and <code>voiceover_manifest.json</code>.</li>
 </ol>
+<h3 id="reading-pdfs-aloud-in-the-integrated-pdf-viewer">Reading PDFs Aloud in the Integrated PDF Viewer<a class="headerlink" href="#reading-pdfs-aloud-in-the-integrated-pdf-viewer" title="Permanent link">&para;</a></h3>
+<p>Annolid's embedded QtWebEngine <strong>PDF.js</strong> viewer keeps the document full-width by default rather than pinning permanent right-side docks:</p>
+<ul>
+<li><strong>Toolbar playback &amp; navigation:</strong> Use the toolbar <strong>Play / Stop / Pause</strong> icons, click any text block to start reading from that point, and toggle Find or Document Outline directly from the viewer.</li>
+<li><strong>Floating on-demand settings popover:</strong> Click the toolbar icons (or the toolbar menu) to open the floating popover across five tabs — <strong>Reader</strong> (read-aloud options, dot-leader filler skipping such as <code>....</code>, keyword highlights, and background OCR assist), <strong>Voice</strong> (engine, voice picker, NeuTTS voice cloning, and <strong>Voice Studio…</strong>), <strong>View</strong> (page jump, zoom, Find/Outline, and <strong>OCR Pages (Annotate)</strong>), <strong>Log</strong> (reading history and bookmarks), and <strong>Files</strong> (recent PDFs).</li>
+<li><strong>Multi-column background OCR:</strong> Background <code>OCRia-nano-1</code> layout analysis runs automatically in the PDF viewer to improve reading order and sentence highlighting on multi-column papers and scanned documents. Closing Annolid during active speech playback or background OCR cancels workers cleanly without hanging.</li>
+</ul>
 <hr />
 <h2 id="using-the-annolid-run-voice-cli">Using the <code>annolid-run voice</code> CLI<a class="headerlink" href="#using-the-annolid-run-voice-cli" title="Permanent link">&para;</a></h2>
 <p>Every voice feature works headlessly from the terminal using your active Annolid PDF Speech settings by default:</p>

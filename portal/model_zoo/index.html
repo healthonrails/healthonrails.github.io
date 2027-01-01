@@ -788,6 +788,8 @@
       
         
       
+        
+      
     
     
     
@@ -1730,6 +1732,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4172,6 +4202,13 @@
 <td><code>video_depth_anything_vits</code></td>
 </tr>
 <tr>
+<td><strong>Canvas Image Creation, Frame Editing &amp; Inpainting</strong></td>
+<td>Any species / arena (any)</td>
+<td>DreamLite2 Mobile INT8 ONNX (<code>dreamlite2-mobile-onnx-int8</code>, zero-PyTorch, auto-cached from GitHub Releases)</td>
+<td>No (zero-shot)</td>
+<td><code>dreamlite2_mobile_onnx_int8</code></td>
+</tr>
+<tr>
 <td><strong>Custom Arenas (EPM, Morris Water Maze, Y-Maze, Thermal)</strong></td>
 <td>Mouse, rat, fly (any)</td>
 <td>YOLO11s-seg / YOLO26s-pose + Sim-to-Real 3D bootstrapping</td>
@@ -4271,7 +4308,7 @@ annolid-run<span class="w"> </span>model-zoo<span class="w"> </span>download<spa
 <h3 id="7-dense-multi-animal-counting-microscopy-monocular-3d-depth">7. Dense Multi-Animal Counting, Microscopy &amp; Monocular 3D Depth<a class="headerlink" href="#7-dense-multi-animal-counting-microscopy-monocular-3d-depth" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Dense small-animal / repeated object counting (e.g. <em>Drosophila</em> arenas, food pellets, pups):</strong></li>
-<li><a href="https://github.com/healthonrails/annolid/releases/download/v1.2.0/checkpoint_best_regular.pth">CountGD <code>checkpoint_best_regular.pth</code> (GitHub Release v1.2.0, 1.19 GB)</a></li>
+<li><a href="https://github.com/healthonrails/annolid/releases/download/v1.2.0/checkpoint_best_regular.pth">CountGD <code>checkpoint_best_regular.pth</code> (GitHub Release v1.2.0, 1.19 GB, MD5 verified)</a> — self-contained checkpoint discovered automatically across <code>~/.annolid/models/countgd_dense_counting/</code>, <code>~/.annolid/models/</code>, and the user cache via Annolid's shared detector checkpoint resolver, with an offline wheel-bundled BERT tokenizer (no Hugging Face download required once cached). Supports text-only, single-box, and multi-box visual exemplar counting in the GUI (<code>CountGD</code> toggle), plus optional overlapping dense-scene tiling (<code>tile_grid</code> / <code>auto_tile</code>) and <code>count_summary()</code> in Python.</li>
 <li><code>annolid-run model-zoo download countgd_dense_counting</code></li>
 <li><strong>Microscopy &amp; cell instance segmentation (brightfield / fluorescence / histology):</strong></li>
 <li><a href="https://drive.google.com/uc?id=168MtudjTMLoq9YGTyoD2Rjl_d3Gy6c_L">MEDIAR Phase 1 <code>from_phase1.pth</code> (Google Drive, MD5 verified)</a> and <a href="https://drive.google.com/uc?id=1JJ2-QKTCk-G7sp5ddkqcifMxgnyOrXjx">MEDIAR Phase 2 <code>from_phase2.pth</code> (Google Drive, MD5 verified)</a> (mirrored in the <a href="https://drive.google.com/drive/folders/1t1eXxoSN2irKRBJ8I7i3LHkjdGev7whF?usp=sharing">shared Drive folder</a>)</li>
@@ -4279,6 +4316,9 @@ annolid-run<span class="w"> </span>model-zoo<span class="w"> </span>download<spa
 <li><strong>Monocular video depth &amp; 2D→3D behavioral lifting (rearing height, 3D arenas):</strong></li>
 <li><a href="https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/main/video_depth_anything_vits.pth">Video Depth Anything Small <code>video_depth_anything_vits.pth</code> (Hugging Face)</a></li>
 <li><code>annolid-run model-zoo download video_depth_anything_vits</code> (see <a href="../video_depth_anything/">Video Depth Anything</a>)</li>
+<li><strong>Canvas image creation, video-frame editing &amp; non-destructive mask inpainting (zero-PyTorch INT8 ONNX):</strong></li>
+<li><a href="https://github.com/healthonrails/annolid/releases/tag/dreamlite2-onnx-v1">DreamLite2 Mobile INT8 ONNX (<code>dreamlite2-onnx-v1</code>, GitHub Release, 1.39 GB total, SHA-256 verified)</a> — automatically downloaded and cached into <code>~/.annolid/models/dreamlite2-mobile-onnx-int8</code> on first use in <strong>AI &amp; Models → Image Editing…</strong> (including empty-canvas <strong>Create</strong> mode) or CLI (<code>annolid-run predict image-edit</code>).</li>
+<li><code>annolid-run model-zoo download dreamlite2_mobile_onnx_int8</code> (see <a href="../tutorials/canvas_video_frame_editing_tutorial/">Canvas Image Creation &amp; Video Frame Editing Tutorial</a>)</li>
 </ul>
 <hr />
 <h3 id="8-sim-to-real-pretraining-for-custom-arenas-zero-manual-labels-to-start">8. Sim-to-Real Pretraining for Custom Arenas (Zero Manual Labels to Start)<a class="headerlink" href="#8-sim-to-real-pretraining-for-custom-arenas-zero-manual-labels-to-start" title="Permanent link">&para;</a></h3>

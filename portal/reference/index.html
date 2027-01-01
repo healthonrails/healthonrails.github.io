@@ -786,6 +786,8 @@
       
         
       
+        
+      
     
     
     
@@ -1520,6 +1522,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -3992,6 +4022,8 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
 <li><a href="../install_with_uv/">uv Setup</a></li>
 <li><a href="../one_line_install_choices/">One-Line Installer</a></li>
 <li><a href="../workflows/">Workflows</a></li>
+<li><a href="../model_zoo/">Pretrained Model Zoo</a></li>
+<li><a href="../architecture_layers/">Architecture Layers</a></li>
 <li><a href="../project_health_and_annotation_ops/">Project Health, Diff, Merge &amp; Snapshots</a></li>
 <li><a href="../tutorials/mouse083_resident_intruder_showcase/">Featured Walkthrough (<code>mouse083_task1_annotator1</code>)</a></li>
 <li><a href="../reporting_and_statistics/">Reporting and Statistics</a></li>
@@ -3999,7 +4031,17 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
 <li><a href="../simulation_flybody/">Simulation and FlyBody</a></li>
 <li><a href="../body_part_segmentation/">Instance Body Part Segmentation</a></li>
 <li><a href="../dinov3_keypoint_tracking/">DINOv3 Keypoint Tracking</a></li>
+<li><a href="../bidirectional_cutie/">Bidirectional Cutie Verification</a></li>
+<li><a href="../cutie_pose_id_audit/">Cutie Mask-Guided Pose ID Audit</a></li>
+<li><a href="../yolo_workflow/">YOLO &amp; YOLOE Fine-Tuning and Inference</a></li>
+<li><a href="../pose_estimation_workflow/">Pose Estimation Workflow</a></li>
+<li><a href="../pose_interoperability/">DeepLabCut, SLEAP &amp; Pose Interoperability</a></li>
+<li><a href="../keypoint_moseq/">Keypoint-MoSeq Studio</a></li>
 <li><a href="../coco_data_flow/">COCO Data Flow</a></li>
+<li><a href="../ocr_ocria_nano/">Local OCR (<code>OCRia-nano-1</code>)</a></li>
+<li><a href="../voice_and_narration/">Voice, TTS &amp; Narration Studio</a></li>
+<li><a href="../tutorial_video_studio/">Tutorial Video Studio</a></li>
+<li><a href="../explainer_video_studio/">Explainer Video Studio</a></li>
 <li><a href="../tutorials/">Tutorials</a></li>
 <li><a href="../zone_analysis/">Zone Analysis</a></li>
 <li><a href="../identity_governor/">Identity Repair and Governor</a></li>
@@ -4026,10 +4068,14 @@ annolid-run<span class="w"> </span>agent-box-token-refresh
 <p>The current Zulip UI flow is part of the Annolid Bot dock and depends on the Zulip channel block in <code>~/.annolid/config.json</code>.</p>
 <h2 id="selected-repository-paths">Selected Repository Paths<a class="headerlink" href="#selected-repository-paths" title="Permanent link">&para;</a></h2>
 <ul>
-<li>GUI code: <code>annolid/gui/</code></li>
+<li>GUI code: <code>annolid/gui/</code> (<code>controllers/_binding.py</code>, <code>qt_threads.py</code>, <code>mixins/</code>, <code>features/</code>, <code>widgets/</code>)</li>
 <li>Bot widget code: <code>annolid/gui/widgets/ai_chat_widget.py</code></li>
+<li>Shared detector &amp; text-prompt stack: <code>annolid/detector/</code> (<code>base.py</code>, <code>checkpoints.py</code>, <code>text_prompt.py</code>, <code>tiling.py</code>, <code>countgd_runtime.py</code>, <code>grounding_dino.py</code>)</li>
+<li>Shared lean utilities: <code>annolid/utils/</code> (<code>coerce.py</code>, <code>video_probe.py</code>, <code>devices.py</code>, <code>annotation_store.py</code>, <code>atomic_io.py</code>)</li>
 <li>Agent/channel config schema: <code>annolid/core/agent/config/</code></li>
 <li>CLI plugin entry point: <code>annolid/engine/cli.py</code></li>
+<li>Quality &amp; architecture ratchet: <code>scripts/check_quality_ratchet.py</code></li>
+<li>Lean-install &amp; export contract tests: <code>tests/test_lean_install_imports.py</code>, <code>tests/test_module_exports_contracts.py</code></li>
 <li>Tutorial notebooks: <code>docs/tutorials/</code></li>
 <li>MkDocs config: <code>mkdocs.yml</code></li>
 </ul>

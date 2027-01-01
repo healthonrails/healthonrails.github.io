@@ -788,6 +788,8 @@
       
         
       
+        
+      
     
     
     
@@ -1523,6 +1525,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4121,7 +4151,11 @@ same anatomical point every time.</p>
   disambiguation, and shared seed/resume frame orchestration across keypoint
   processors.</li>
 <li><code>annolid/tracking/dino_keypoint_tracker.py</code> turns those patch grids into
-  stateful point tracks.</li>
+  stateful point tracks by composing <code>annolid/tracking/dino_keypoint_features.py</code>
+  (descriptor extraction, spatial debiasing, and regional similarity scoring) and
+  <code>annolid/tracking/dino_keypoint_refinement.py</code> (optical-flow priors,
+  connected-peak refinement, and ZNCC template verification), while preserving
+  all public imports and re-exports from <code>annolid.tracking.dino_keypoint_tracker</code>.</li>
 </ul>
 <p>Each manual point initializes a track with its current descriptor, reference
 descriptor, manual-anchor codebook, optional Gaussian-weighted pixel/gradient

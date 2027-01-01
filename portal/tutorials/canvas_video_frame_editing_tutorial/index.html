@@ -1,0 +1,4977 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Annolid documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://annolid.com/tutorials/canvas_video_frame_editing_tutorial/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../merge_canvas_shapes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon_annolid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Canvas Image Creation & Video Frame Editing (DreamLite2) - Annolid Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#canvas-image-creation-video-frame-editing-with-bytedancedreamlite2-step-by-step-tutorial" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Annolid Docs" class="md-header__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Annolid Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Canvas Image Creation & Video Frame Editing (DreamLite2)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../agent_and_automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Agent and Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_plugin_help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Annolid Docs" class="md-nav__button md-logo" aria-label="Annolid Docs" data-md-component="logo">
+      
+  <img src="../../assets/images/icon_annolid.png" alt="logo">
+
+    </a>
+    Annolid Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/healthonrails/annolid" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    healthonrails/annolid
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labeling_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labeling Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_with_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../one_line_install_choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Line Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project_health_and_annotation_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Health, Diff, Merge & Snapshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse083_resident_intruder_showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Featured Walkthrough (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atlas_overlay_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large TIFF and Atlas Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../large_image_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Large Image Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../video_depth_anything/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Depth Anything
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../brain_3d_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 3D Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_flybody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and FlyBody
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../two_mice_simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Behavior Simulator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation_rat_ncap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rat NCAP 3D Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../multi_species_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Species 3D Digital Twins & Anatomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../digital_animal_neurocontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Animal 3D Twins & Neural Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../create_3d_animal_digital_twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create 3D Animal Digital Twins (Tutorial)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coco_data_flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COCO Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_estimation_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vlm_keypoint_draft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLM Keypoint Draft Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keypoint_moseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keypoint_moseq_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keypoint-MoSeq Studio Tutorial (GUI & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fastpose_studio_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastPose Studio Tutorial (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pose_interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepLabCut, SLEAP & Pose Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yolo_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YOLO & YOLOE Fine-Tuning and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../google_colab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Training and Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim2real_colab_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim-to-Real Studio (3D Simulation → Colab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-fast-zero-pytorch-onnx-runtime-recommended-for-dreamlite2-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Fast Zero-PyTorch ONNX Runtime (Recommended for DreamLite2 Mobile)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-optional-pytorch-runtime-for-dreamlite2-base-or-custom-onnx-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Optional PyTorch Runtime (for DreamLite2 Base or Custom ONNX Conversion)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-choose-a-dreamlite2-variant-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Choose a DreamLite2 Variant &amp; Runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-generate-a-new-image-on-an-empty-canvas-no-file-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start: Generate a New Image on an Empty Canvas (No File Required)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-open-a-video-frame-launch-the-studio-dock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Open a Video Frame &amp; Launch the Studio Dock
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Open a Video Frame &amp; Launch the Studio Dock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#studio-dock-layout-progressive-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio Dock Layout (Progressive Disclosure)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-paint-an-edit-mask-on-the-frame-or-import-selected-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Paint an Edit Mask on the Frame (or Import Selected Shapes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-configure-dreamlite2-run-the-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Configure DreamLite2 &amp; Run the Edit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Configure DreamLite2 &amp; Run the Edit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-settings-for-clean-frame-inpainting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Settings for Clean Frame Inpainting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-inspect-with-before-after-split-non-destructive-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Inspect with Before / After Split &amp; Non-Destructive History
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Inspect with Before / After Split &amp; Non-Destructive History">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compare-toggle-undo-redo-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare, Toggle, Undo, Redo &amp; Revert
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-batch-edit-a-frame-range-export-an-edited-video-with-audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Batch-Edit a Frame Range &amp; Export an Edited Video (with Audio)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-cli-python-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: CLI &amp; Python Automation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6: CLI &amp; Python Automation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cli-annolid-run-predict-image-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI (annolid-run predict image-edit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-api-non-destructive-frame-store-audio-preserving-video-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API (Non-Destructive Frame Store + Audio-Preserving Video Export)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-pre-converted-github-onnx-auto-download-local-conversion-int8-safe-fp16-hybrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Pre-Converted GitHub ONNX Auto-Download &amp; Local Conversion (INT8 / Safe FP16 / Hybrid)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7: Pre-Converted GitHub ONNX Auto-Download &amp; Local Conversion (INT8 / Safe FP16 / Hybrid)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-onnx-export-is-architected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the ONNX Export Is Architected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measured-bytedancedreamlite2-mobile-039b-dit-taef2-qwen35-08b-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured ByteDance/DreamLite2-mobile (0.39B DiT + TAEF2 + Qwen3.5-0.8B) Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-locally-from-the-gui-or-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convert Locally from the GUI or CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-shortcuts-storage-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference: Shortcuts, Storage &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference: Shortcuts, Storage &amp; Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-mouse-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard &amp; Mouse Shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-models-edited-frames-are-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Models &amp; Edited Frames Are Stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merge_canvas_shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge Canvas Shapes (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reorder_annotation_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorder Annotation Lists (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_downsample_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Downsample Workflow (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior_timeline_flags_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Labeling (Timeline + Flags + Bot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boris_ethogram_analysis_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BORIS Ethogram, Sequence Analysis & Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polygon_tcn_video_collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polygon TCN Video Collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcn_behavior_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCN Behavior Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime_wireless_camera_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realtime Wireless Camera Detection (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi_camera_realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Camera Realtime Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video_ffmpeg_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Processing with FFmpeg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segment-based-batch-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment-based Batch Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bidirectional_cutie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bidirectional_cutie_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bidirectional Cutie Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking_correction_with_sam3_bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Correction with SAM3 Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dinov3_keypoint_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DINOv3 Keypoint Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../body_part_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instance Body Part Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse_body_part_registration_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Mouse Body-Part Registration Tutorial (ANTs SyN & MorphNet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse_body_part_segmentation_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Body-Part Segmentation, Pose & Ethograms Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tapnext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TAPNext ONNX Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cowtracker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoWTracker Point Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_agent_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior_embedding_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame & Behavior Search (ONNX EmbeddingGemma 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../draw_zones_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Zones Quickstart (GUI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone_analysis_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classic_freezing_and_bgsub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pixel Freezing & Classic BgSub (CPU)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../social_dominance_and_hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance & Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social_dominance_walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social Dominance Walkthrough (GUI, MuJoCo & CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reporting_and_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting and Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ocr_ocria_nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local OCR (OCRia-nano-1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocr_video_pdf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR Tutorial (Video, PDF & Images)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../voice_and_narration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice, TTS & Narration Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Video Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explainer_video_studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explainer Video Studio (3B1B / Lecture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../identity_governor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity Repair and Governor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cutie_pose_id_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cutie_pose_id_audit_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutie Mask-Guided Pose ID Audit Tutorial (Step-by-Step)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calms21_fastpose_cutie_pose_cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real CalMS21 FastPose + Cutie Pose Cleaning (mouse083)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Labelme_to_YOLO_class_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabelMe to YOLO Class Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sandboxed_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sandboxed Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sam3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAM 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent and Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_and_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_skills_and_playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AGENTS.md, Skills & Playbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_annolid_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent CLI with annolid-run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Box Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex_and_acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex and ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_calendar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/behavior_analysis_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Agent Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture_layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redirects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redirect Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zone_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zone Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_plugin_help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Plugin Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites &amp; Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites &amp; Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-fast-zero-pytorch-onnx-runtime-recommended-for-dreamlite2-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Fast Zero-PyTorch ONNX Runtime (Recommended for DreamLite2 Mobile)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-optional-pytorch-runtime-for-dreamlite2-base-or-custom-onnx-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Optional PyTorch Runtime (for DreamLite2 Base or Custom ONNX Conversion)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-choose-a-dreamlite2-variant-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Choose a DreamLite2 Variant &amp; Runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-generate-a-new-image-on-an-empty-canvas-no-file-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start: Generate a New Image on an Empty Canvas (No File Required)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-open-a-video-frame-launch-the-studio-dock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Open a Video Frame &amp; Launch the Studio Dock
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Open a Video Frame &amp; Launch the Studio Dock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#studio-dock-layout-progressive-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio Dock Layout (Progressive Disclosure)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-paint-an-edit-mask-on-the-frame-or-import-selected-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Paint an Edit Mask on the Frame (or Import Selected Shapes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-configure-dreamlite2-run-the-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Configure DreamLite2 &amp; Run the Edit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Configure DreamLite2 &amp; Run the Edit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-settings-for-clean-frame-inpainting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Settings for Clean Frame Inpainting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-inspect-with-before-after-split-non-destructive-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Inspect with Before / After Split &amp; Non-Destructive History
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Inspect with Before / After Split &amp; Non-Destructive History">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compare-toggle-undo-redo-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare, Toggle, Undo, Redo &amp; Revert
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-batch-edit-a-frame-range-export-an-edited-video-with-audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Batch-Edit a Frame Range &amp; Export an Edited Video (with Audio)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-cli-python-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: CLI &amp; Python Automation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6: CLI &amp; Python Automation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cli-annolid-run-predict-image-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI (annolid-run predict image-edit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-api-non-destructive-frame-store-audio-preserving-video-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API (Non-Destructive Frame Store + Audio-Preserving Video Export)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-pre-converted-github-onnx-auto-download-local-conversion-int8-safe-fp16-hybrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Pre-Converted GitHub ONNX Auto-Download &amp; Local Conversion (INT8 / Safe FP16 / Hybrid)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7: Pre-Converted GitHub ONNX Auto-Download &amp; Local Conversion (INT8 / Safe FP16 / Hybrid)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-onnx-export-is-architected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the ONNX Export Is Architected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measured-bytedancedreamlite2-mobile-039b-dit-taef2-qwen35-08b-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured ByteDance/DreamLite2-mobile (0.39B DiT + TAEF2 + Qwen3.5-0.8B) Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-locally-from-the-gui-or-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convert Locally from the GUI or CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-shortcuts-storage-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference: Shortcuts, Storage &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference: Shortcuts, Storage &amp; Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-mouse-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard &amp; Mouse Shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-models-edited-frames-are-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Models &amp; Edited Frames Are Stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../workflows/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Workflows
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/healthonrails/annolid/edit/main/docs/tutorials/canvas_video_frame_editing_tutorial.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/healthonrails/annolid/raw/main/docs/tutorials/canvas_video_frame_rawing_tutorial.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="canvas-image-creation-video-frame-editing-with-bytedancedreamlite2-step-by-step-tutorial">Canvas Image Creation &amp; Video Frame Editing with ByteDance/DreamLite2 (Step-by-Step Tutorial)<a class="headerlink" href="#canvas-image-creation-video-frame-editing-with-bytedancedreamlite2-step-by-step-tutorial" title="Permanent link">&para;</a></h1>
+<p>This step-by-step tutorial walks you through <strong>generating new images onto a blank canvas</strong> and <strong>non-destructive video frame and image editing directly inside Annolid's main canvas</strong> using <strong><a href="https://huggingface.co/ByteDance/DreamLite2">ByteDance/DreamLite2</a></strong> (a unified <code>0.39B</code> Hybrid DiT model with a <code>Qwen3.5-0.8B</code> text encoder and compact <code>TAEF2</code> VAE).</p>
+<p>Opening the redesigned <strong>Image Editing (DreamLite2)</strong> studio dock automatically hides unrelated workspace panels for a distraction-free canvas (restoring them when you close the dock, while keeping the <strong>Timeline</strong> visible during video sessions). On an empty canvas, it lands directly in <strong>Create</strong> mode so you can synthesize a new image immediately without opening a file first. Over an open video or image, everything runs non-destructively without disturbing your annotations or overwriting your original recording: paint freehand masks directly on the frame, import selected polygon/box shapes into the edit mask, run fast 4-step <strong>DreamLite2 Mobile</strong> (via zero-PyTorch auto-cached <strong>INT8 ONNX Runtime</strong>) or 20-step dual-CFG <strong>DreamLite2 Base</strong> edits, drag an interactive <strong>Before / After Split</strong> wipe over your preserved annotations, undo/redo/revert individual frames, batch-edit frame ranges, and export a new <strong>audio-preserving MP4/AVI video</strong>.</p>
+<div class="ann-metrics-strip">
+  <div class="ann-stat">
+    <strong>Zero-PyTorch INT8 ONNX</strong>
+    <span>Auto-downloads &amp; SHA-256 caches `dreamlite2-mobile-onnx-int8` (~1.39 GB)</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Empty-Canvas Create</strong>
+    <span>Generate directly onto a blank canvas with auto-hidden unrelated docks</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Canvas Mask &amp; Wipe</strong>
+    <span>Freehand brush/eraser, shape import &amp; live Before/After split</span>
+  </div>
+  <div class="ann-stat">
+    <strong>Audio-Preserving Export</strong>
+    <span>Non-destructive sidecar edits &amp; FFmpeg audio-remuxed MP4/AVI export</span>
+  </div>
+</div>
+
+<pre class="mermaid"><code>flowchart LR
+    A["Empty Canvas&lt;br/&gt;or Open Video / Image"] --&gt; B["Open Image Editing&lt;br/&gt;(Auto-Hides Unrelated Docks)"]
+    B --&gt; C["Create on Blank Canvas&lt;br/&gt;or Paint Mask / Select Shapes"]
+    C --&gt; D["Run DreamLite2&lt;br/&gt;(Auto-Cached ONNX INT8 / PyTorch)"]
+    D --&gt; E["Auto-Load to Canvas or&lt;br/&gt;Apply to Frame (Keeps Shapes)"]
+    E --&gt; F["Before / After Split,&lt;br/&gt;Batch Range &amp;amp; Export Video"]</code></pre>
+<hr />
+<h2 id="prerequisites-installation">Prerequisites &amp; Installation<a class="headerlink" href="#prerequisites-installation" title="Permanent link">&para;</a></h2>
+<h3 id="1-fast-zero-pytorch-onnx-runtime-recommended-for-dreamlite2-mobile">1. Fast Zero-PyTorch ONNX Runtime (Recommended for DreamLite2 Mobile)<a class="headerlink" href="#1-fast-zero-pytorch-onnx-runtime-recommended-for-dreamlite2-mobile" title="Permanent link">&para;</a></h3>
+<p>For the fastest, lightest setup—no PyTorch, <code>diffusers</code>, <code>transformers</code>, or 2.5 GB Hugging Face download required—Annolid publishes the verified <strong>DreamLite2 Mobile INT8 ONNX</strong> bundle on GitHub Releases (<code>healthonrails/annolid</code>, tag <code>dreamlite2-onnx-v1</code>) and <strong>automatically downloads, SHA-256 verifies, and caches it</strong> into <code>~/.annolid/models/dreamlite2-mobile-onnx-int8</code> (or <code>$ANNOLID_MODELS_DIR</code>) on first use.</p>
+<p>Install the lightweight <code>image_editing_onnx</code> runtime capability (<code>onnxruntime</code> + <code>tokenizers</code>, ~95 MB):</p>
+<div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>runtime<span class="w"> </span>install<span class="w"> </span>image_editing_onnx
+</code></pre></div>
+<p>Or install the packages directly into your environment:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui,onnx]"</span><span class="w"> </span>tokenizers
+</code></pre></div>
+<h3 id="2-optional-pytorch-runtime-for-dreamlite2-base-or-custom-onnx-conversion">2. Optional PyTorch Runtime (for DreamLite2 Base or Custom ONNX Conversion)<a class="headerlink" href="#2-optional-pytorch-runtime-for-dreamlite2-base-or-custom-onnx-conversion" title="Permanent link">&para;</a></h3>
+<p>Install the <code>image_editing</code> extra if you want <strong>DreamLite2 Base</strong> (20-step dual-CFG + negative prompts), CUDA/MPS PyTorch execution, or local ONNX re-export:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[gui,image_editing]"</span>
+</code></pre></div>
+<p>Or with the one-line installer (see <a href="../../installation/">Installation</a> and <a href="../../one_line_install_choices/">One-Line Installer</a>):</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/healthonrails/annolid/main/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--extras<span class="w"> </span>image_editing
+</code></pre></div>
+<h3 id="3-choose-a-dreamlite2-variant-runtime">3. Choose a DreamLite2 Variant &amp; Runtime<a class="headerlink" href="#3-choose-a-dreamlite2-variant-runtime" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Default Runtime &amp; Steps</th>
+<th>Guidance</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DreamLite2 Mobile</strong> (<code>mobile</code>, default)</td>
+<td><strong>INT8 ONNX</strong> (auto-cached from GitHub Releases) or PyTorch · <code>4</code> steps (4–8 supported)</td>
+<td>CFG-free</td>
+<td>Instant empty-canvas creation, interactive canvas inpainting, lighting edits, and multi-frame range passes</td>
+</tr>
+<tr>
+<td><strong>DreamLite2 Base</strong> (<code>base</code>)</td>
+<td>PyTorch (<code>image_editing</code> extra, downloaded from <code>ByteDance/DreamLite2</code>) · <code>20</code> steps</td>
+<td>Dual-CFG (<code>T2I CFG</code>, <code>Edit Text CFG</code>, <code>Edit Image CFG</code>, <code>Negative</code> prompt)</td>
+<td>Maximum prompt adherence, nuanced multi-reference composition, and negative-prompt control</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Weights License</p>
+<p>The <code>ByteDance/DreamLite2</code> pretrained weights (including the pre-converted ONNX bundle) are distributed under <strong>CC BY-NC 4.0 (non-commercial use only)</strong>. Review the model card on Hugging Face before using generated outputs in commercial workflows.</p>
+</div>
+<hr />
+<h2 id="quick-start-generate-a-new-image-on-an-empty-canvas-no-file-required">Quick Start: Generate a New Image on an Empty Canvas (No File Required)<a class="headerlink" href="#quick-start-generate-a-new-image-on-an-empty-canvas-no-file-required" title="Permanent link">&para;</a></h2>
+<p>You do <strong>not</strong> need to open an existing image or video before using Image Editing:</p>
+<ol>
+<li>Launch Annolid (<code>annolid</code>) on a fresh empty workspace (or after <strong>File → Close</strong>).</li>
+<li>Open <strong>AI &amp; Models → Image Editing…</strong>.</li>
+<li>Annolid automatically:</li>
+<li><strong>Hides unrelated workspace docks</strong> (such as Labels, Files, and Annolid Bot) to give the canvas maximum focus—and restores them cleanly when you close the Image Editing dock,</li>
+<li>Switches the dock header to <strong><code>Empty Canvas · Ready to Create</code></strong> with the green <strong><code>ONNX</code></strong> engine pill (or downloads &amp; caches the INT8 ONNX bundle automatically on your first run), and</li>
+<li>Selects <strong>Create</strong> (<code>text_to_image</code>) in the top segmented mode bar.</li>
+<li>Type a description in <strong>Prompt</strong> (or click one of the mode-aware quick-prompt chips such as <strong>Lab mouse arena</strong>, <strong>Empty arena</strong>, or <strong>Studio photo</strong>) and click <strong>Generate Image</strong> (or press <strong><code>⌘/Ctrl + Enter</code></strong>).</li>
+<li>As soon as generation finishes, Annolid <strong>automatically loads, enables, and fits the new image directly onto the empty canvas</strong> so you can immediately:</li>
+<li>Tweak the prompt in <strong>Create</strong> mode and run again (iterating on a clean, unannotated generated canvas image updates the canvas automatically at the requested resolution without aspect-ratio squashing),</li>
+<li>Switch to <strong>Inpaint</strong> or <strong>Edit</strong> to refine details right over the generated canvas image, or</li>
+<li>Start drawing polygons/keypoints and save (<strong>File → Save As…</strong>).</li>
+</ol>
+<p><img alt="Annolid workspace in distraction-free Create mode with unrelated docks auto-hidden, redesigned Image Editing dock showing Create active, green ONNX pill, Result Preview, quick-prompt chips, and generated arena image auto-loaded on canvas" src="../../imgs/image_editing/00_empty_canvas_create_mode.png" />
+<em>Figure 1: Distraction-free <strong>Create</strong> workflow on an initially empty canvas. Unrelated workspace docks auto-hide while the studio dock is open and restore automatically on close. The generated image loads and activates directly on the canvas—ready for further editing, inpainting, or annotation.</em></p>
+<hr />
+<h2 id="step-1-open-a-video-frame-launch-the-studio-dock">Step 1: Open a Video Frame &amp; Launch the Studio Dock<a class="headerlink" href="#step-1-open-a-video-frame-launch-the-studio-dock" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open a video (<strong>File → Open Video…</strong>) or standalone image (<strong>File → Open…</strong>) and navigate to the frame you want to clean up or augment—your existing polygon, rectangle, or keypoint annotations stay live on the canvas.</li>
+<li>Open <strong>Image Editing (DreamLite2)</strong> via either entry point:</li>
+<li><strong>Menu bar:</strong> <strong>AI &amp; Models → Image Editing…</strong></li>
+<li><strong>Canvas right-click menu:</strong> Right-click anywhere on the canvas and choose:<ul>
+<li><strong>Edit Frame in Canvas (DreamLite2)…</strong> (opens in <strong>Edit</strong> mode),</li>
+<li><strong>Inpaint Selected Region (DreamLite2)…</strong> (shown automatically when a shape is selected or a mask is painted), or</li>
+<li><strong>Paint Edit Mask on Frame</strong> (opens in <strong>Inpaint</strong> mode and activates the mask brush immediately).</li>
+</ul>
+</li>
+<li>Unrelated side docks auto-hide to maximize canvas space while <strong>Timeline</strong> stays visible during video sessions so you can scrub between frames freely. Closing the Image Editing dock restores your previous workspace layout automatically.</li>
+</ol>
+<h3 id="studio-dock-layout-progressive-disclosure">Studio Dock Layout (Progressive Disclosure)<a class="headerlink" href="#studio-dock-layout-progressive-disclosure" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Compact Header Bar:</strong> Shows the active canvas status (<code>Empty Canvas · Ready to Create</code>, <code>Canvas Image · Original/Edited</code>, or <code>Video Frame #12 / 119 · Original/Edited</code>), a clickable <strong><code>ONNX</code> / <code>PyTorch</code></strong> engine pill (click to open <strong>Model &amp; Engine</strong>), plus quick <strong><code>Edited</code></strong>, <strong><code>Split</code></strong>, <strong>Undo (<code>↶</code>)</strong>, <strong>Redo (<code>↷</code>)</strong>, and <strong><code>Revert</code></strong> controls.</li>
+<li><strong>Segmented Mode Bar:</strong> Switch cleanly between <strong>Inpaint</strong>, <strong>Edit</strong>, <strong>Compose</strong>, and <strong>Create</strong>. Only controls relevant to the active mode are shown.</li>
+<li><strong>Prompt Card + Quick Chips:</strong> Enter natural-language instructions, click mode-aware quick chips for common lab edits, or press <strong><code>⌘/Ctrl + Enter</code></strong> to run without leaving the keyboard.</li>
+<li><strong>Collapsible Drawers:</strong> <strong>Generation Settings</strong> (variant, resolution presets, steps, CFG, seed, batch count), <strong>Video Batch &amp; Export</strong>, and <strong>Model &amp; Engine</strong> start collapsed with live summary pills (<code>Mobile · 4 steps · Auto</code>, <code>0 edited</code>, <code>ONNX · dreamlite2-mobile-onnx-int8</code>) so core tools and the primary action button stay above the fold.</li>
+</ul>
+<p><img alt="Annolid workspace showing a labeled mouse arena video frame with mouse_black and mouse_white polygons and the redesigned Image Editing studio dock with green ONNX pill, segmented mode bar, Edit Mask slider card, quick-prompt chips, and collapsed drawers" src="../../imgs/image_editing/01_workspace_and_dock.png" />
+<em>Figure 2: Main Annolid workspace on <code>Video Frame #12 / 119 · Original</code>. Existing annotations (<code>mouse_black</code>, <code>mouse_white</code>) stay live on the canvas while the redesigned <strong>Image Editing (DreamLite2)</strong> studio dock keeps the green <code>ONNX</code> pill, segmented mode bar, mask tools, prompt chips, collapsed summary drawers, and primary CTA all visible above the fold.</em></p>
+<p><img alt="Canvas right-click context menu highlighting Inpaint Selected Region (DreamLite2) and Paint Edit Mask on Frame actions" src="../../imgs/image_editing/02_canvas_context_menu.png" />
+<em>Figure 3: Right-clicking the canvas gives one-click access to DreamLite2 inpainting, direct mask brush painting, mask clearing, and (once edited) reverting the active frame back to its original pixels.</em></p>
+<hr />
+<h2 id="step-2-paint-an-edit-mask-on-the-frame-or-import-selected-shapes">Step 2: Paint an Edit Mask on the Frame (or Import Selected Shapes)<a class="headerlink" href="#step-2-paint-an-edit-mask-on-the-frame-or-import-selected-shapes" title="Permanent link">&para;</a></h2>
+<p>To localize an edit—such as removing a floor cable, glare reflection, tether tape, or background clutter while leaving the animals and rest of the arena pixel-identical—define an edit mask directly on the canvas:</p>
+<ol>
+<li>Select <strong>Inpaint</strong> in the segmented mode bar and click <strong>Brush</strong> in the <strong>Edit Mask</strong> card (or right-click canvas → <strong>Paint Edit Mask on Frame</strong>).</li>
+<li>Drag directly over the region you want DreamLite2 to replace:</li>
+<li>Painted pixels display as a <strong>semi-transparent crimson overlay with a crisp amber contour edge</strong> so the mask remains legible on both bright and dark video frames.</li>
+<li>A <strong>live circular cursor ring</strong> tracks your exact brush radius in image pixels (solid red for <strong>Brush</strong>, dashed cyan for <strong>Eraser</strong>).</li>
+<li>Refine your mask with mouse, slider, and keyboard controls:</li>
+<li>Drag the <strong>Size</strong> slider, edit the spinbox, or press <strong><code>[</code></strong> (smaller) and <strong><code>]</code></strong> (larger) while painting.</li>
+<li>Click <strong>Eraser</strong> to trim over-painted edges.</li>
+<li>Click <strong>Undo Stroke</strong> to step back through up to 20 brush/eraser/import/invert operations.</li>
+<li>Click <strong>From Shapes</strong> to rasterize any selected polygon, box, circle, or mask annotation directly into the paintable mask buffer so you can further brush or erase around it.</li>
+<li>Click <strong>Invert</strong> to edit everything <em>outside</em> the masked region (for example, select the animal polygons → <strong>From Shapes</strong> → <strong>Invert</strong> to augment only the arena background).</li>
+<li>Click <strong>Clear</strong> to wipe the painted mask.</li>
+<li>Press <strong><code>Esc</code></strong> (or click <strong>Brush</strong> again, or switch to any annotation tool like <strong>Create Polygons</strong> / <strong>Edit Polygons</strong>) to exit mask-painting mode cleanly.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Automatic Union of Painted Mask &amp; Selected Shapes</p>
+<p>In <strong>Inpaint</strong> mode, DreamLite2 automatically uses:
+- your <strong>painted canvas mask</strong>,
+- your <strong>selected annotation shapes</strong>, or
+- the <strong>pixel-wise union of both</strong> when both are present.</p>
+</div>
+<p><img alt="Live canvas edit-mask painting over a dark floor cable and blue tape showing crimson overlay with amber border, circular red brush cursor preview, and synced Studio Dock Brush and 32 px slider controls" src="../../imgs/image_editing/03_paint_mask_and_brush.png" />
+<em>Figure 4: Painting directly over the floor cable and tape artifact with <strong>Brush</strong> (<code>32 px</code>). The red/amber overlay and circular brush cursor render live in image coordinates, while the <strong>Edit Mask</strong> card updates coverage (<code>Painted (7.0% of frame)</code>) and synchronizes the slider and spinbox.</em></p>
+<hr />
+<h2 id="step-3-configure-dreamlite2-run-the-edit">Step 3: Configure DreamLite2 &amp; Run the Edit<a class="headerlink" href="#step-3-configure-dreamlite2-run-the-edit" title="Permanent link">&para;</a></h2>
+<p>Choose the workflow tab in the segmented mode bar:</p>
+<table>
+<thead>
+<tr>
+<th>Mode Tab</th>
+<th>Internal Mode</th>
+<th>What It Does</th>
+<th>Inputs Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inpaint</strong></td>
+<td><code>inpaint</code></td>
+<td>Replaces only the masked region and seamlessly blends edges</td>
+<td>Active frame + painted mask and/or selected shapes + prompt</td>
+</tr>
+<tr>
+<td><strong>Edit</strong></td>
+<td><code>image_to_image</code></td>
+<td>Instruction-guided full-frame edit (lighting, contrast, style, arena texture)</td>
+<td>Active frame + prompt</td>
+</tr>
+<tr>
+<td><strong>Compose</strong></td>
+<td><code>ref_image_edit</code></td>
+<td>Multi-image composition combining up to 3 reference images (shown in a live thumbnail strip) with the current frame</td>
+<td>Active frame + 1–3 reference images (<code>+ Add…</code>) + prompt</td>
+</tr>
+<tr>
+<td><strong>Create</strong></td>
+<td><code>text_to_image</code></td>
+<td>Generates a new synthetic image from text alone—works directly on an empty canvas</td>
+<td>Prompt + resolution preset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-settings-for-clean-frame-inpainting">Recommended Settings for Clean Frame Inpainting<a class="headerlink" href="#recommended-settings-for-clean-frame-inpainting" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Prompt:</strong> Describe what should appear in the edited area (or click a quick chip to seed it)—for example:
+   <div class="highlight"><pre><span></span><code>remove dark floor cable and blue tape, restore clean light bedding
+</code></pre></div></li>
+<li><strong>Mask controls (Edit Mask card):</strong></li>
+<li><strong>Expand (<code>2–8 px</code>):</strong> Dilates the painted mask slightly so dark edges or shadows around cables/tethers are cleanly covered.</li>
+<li><strong>Feather (<code>2–6 px</code>):</strong> Softly blends the boundary transition.</li>
+<li><strong>Preserve pixels outside mask</strong> (checked by default): Composites the generated pixels strictly inside the feathered mask so unmasked regions—including your tracked animals—stay 100% untouched.</li>
+<li><strong>Optional tuning (expand <em>Generation Settings</em>):</strong></li>
+<li>Keep <strong>DreamLite2 Mobile (4-step, Fast, CFG-free)</strong> and <strong>Auto (Match Frame / 1024×1024)</strong> resolution for interactive edits (click <strong>Match Frame</strong> if you want explicit custom pixel dimensions, or click <strong>Random</strong> to pick a reproducible random seed).</li>
+<li>Switch to <strong>DreamLite2 Base</strong> (PyTorch runtime) when you need negative prompts and dual-CFG tuning.</li>
+<li><strong>Auto-apply vs. Preview first:</strong></li>
+<li>Leave <strong>Auto-apply edit to frame (keeps shapes)</strong> unchecked to inspect <strong>Result Preview</strong> first (especially useful when generating <code># Images &gt; 1</code> variations and stepping through them with <strong><code>◀</code> / <code>▶</code></strong>).</li>
+<li>Check it if you want every completed run to apply straight to the active frame automatically. (In <strong>Create</strong> mode on an empty or clean generated canvas, new images auto-load onto the canvas automatically.)</li>
+<li>Click <strong>Inpaint Masked Area</strong> (or press <strong><code>⌘/Ctrl + Enter</code></strong>). Inference runs in a background thread so the GUI stays responsive, and <strong>Cancel</strong> aborts cleanly at any step—including during a first-time ONNX bundle download.</li>
+</ol>
+<p><img alt="Redesigned Studio Dock showing Result Preview thumbnail, 1/1 pager, Save As and dismiss buttons, Apply to Frame (Keep Shapes), Open as New, and completed status line" src="../../imgs/image_editing/04_dreamlite2_preview_and_apply.png" />
+<em>Figure 5: After DreamLite2 finishes (<code>Done (DreamLite2-mobile, 1 image(s) in 2.4s)</code>), inspect the generated <strong>Result Preview</strong>, export it standalone with <strong>Save As…</strong>, load it via <strong>Open as New</strong>, or click <strong>Apply to Frame (Keep Shapes)</strong> to apply it non-destructively onto the active video frame.</em></p>
+<hr />
+<h2 id="step-4-inspect-with-before-after-split-non-destructive-history">Step 4: Inspect with Before / After Split &amp; Non-Destructive History<a class="headerlink" href="#step-4-inspect-with-before-after-split-non-destructive-history" title="Permanent link">&para;</a></h2>
+<p>Click <strong>Apply to Frame (Keep Shapes)</strong> (or enable <strong>Auto-apply</strong> before running). Annolid immediately:</p>
+<ul>
+<li>Resizes the edited image to the exact source frame dimensions if needed,</li>
+<li>Persists it atomically into the video's sidecar store (<code>&lt;video_results&gt;/edited_frames/frame_000000012.png</code> + <code>manifest.json</code>),</li>
+<li>Replaces the canvas display pixels <strong>while preserving every polygon, rectangle, keypoint, and frame metadata entry</strong>, and</li>
+<li>Automatically exits mask-brush mode so you can inspect the result right away.</li>
+</ul>
+<h3 id="compare-toggle-undo-redo-revert">Compare, Toggle, Undo, Redo &amp; Revert<a class="headerlink" href="#compare-toggle-undo-redo-revert" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Check <strong>Split</strong> in the top dock header:</li>
+<li>The left side renders <strong><code>Original</code></strong> and the right side renders <strong><code>Edited</code></strong>, with all annotations drawn crisply on top of both halves.</li>
+<li>Drag either the <strong>vertical white divider handle directly on the canvas</strong> or the <strong>Before / After slider</strong> that appears in the dock header—both stay synchronized in real time.</li>
+<li>Uncheck <strong>Edited</strong> at any time to temporarily view raw source video frames across the entire video without deleting any saved edits; re-check it to restore your edited view.</li>
+<li>Use <strong>Undo (<code>↶</code>)</strong>, <strong>Redo (<code>↷</code>)</strong>, and <strong>Revert</strong> (per-frame history, up to 16 revisions on disk; <strong>Revert</strong> is also undoable if you change your mind).</li>
+<li>Scrub or play to other frames and jump back to Frame <code>#12</code>—Annolid automatically reloads persisted frame edits whenever you revisit an edited frame, even after closing and reopening the project.</li>
+</ol>
+<p><img alt="Full workspace with interactive Before / After Split divider at 35% showing Original floor cable on the left, clean Edited bedding on the right, preserved mouse_black and mouse_white polygons across both halves, and synced Studio Dock Before/After header slider" src="../../imgs/image_editing/05_before_after_split_wipe.png" />
+<em>Figure 6: Active <strong>Before / After Split</strong> comparison on <code>Video Frame #12 / 119 · Edited</code>. Dragging the vertical handle right across the removed floor cable shows the original frame on the left and the DreamLite2-cleaned frame on the right while <code>mouse_black</code> and <code>mouse_white</code> annotations remain untouched.</em></p>
+<div class="admonition note">
+<p class="admonition-title">Standalone Single-Image Mode</p>
+<p>All canvas frame tools—mask brush/eraser, <strong>Split</strong>, <strong>Edited</strong>, <strong>Undo (<code>↶</code>)</strong>, <strong>Redo (<code>↷</code>)</strong>, and <strong>Revert</strong>—also work on standalone or newly generated images (no video open). Switching images or choosing <strong>File → Close</strong> resets the single-image history cleanly so edits never bleed across files.</p>
+</div>
+<hr />
+<h2 id="step-5-batch-edit-a-frame-range-export-an-edited-video-with-audio">Step 5: Batch-Edit a Frame Range &amp; Export an Edited Video (with Audio)<a class="headerlink" href="#step-5-batch-edit-a-frame-range-export-an-edited-video-with-audio" title="Permanent link">&para;</a></h2>
+<p>When a visual nuisance or augmentation spans multiple frames, expand the <strong>Video Batch &amp; Export</strong> drawer:</p>
+<ol>
+<li>Set <strong>Start</strong>, <strong>End</strong>, and <strong>Step</strong> (inclusive range—for example <code>Start 10</code>, <code>End 18</code>, <code>Step 2</code> edits frames <code>10, 12, 14, 16, 18</code>).</li>
+<li>Keep your current DreamLite2 prompt, variant, mode (<strong>Inpaint</strong>, <strong>Edit</strong>, or <strong>Compose</strong>), and optional painted mask active.</li>
+<li>Click <strong>Edit Frame Range with DreamLite2</strong>:</li>
+<li>Annolid reads frames sequentially from the source video in a background worker, reuses the cached text-prompt embedding across frames, runs DreamLite2 on each frame in range, saves every result atomically to <code>edited_frames/</code>, and updates the progress bar.</li>
+<li>Click <strong>Cancel</strong> at any time to stop cleanly; frames already completed remain safely saved.</li>
+<li>Review your edits in the <strong>Edited frames</strong> list—<strong>click any row</strong> (e.g., <code>Frame 000014 · remove dark floor cable…</code>) to jump the canvas directly to that frame.</li>
+<li>Click <strong>Export Edited Video…</strong> and choose a destination <code>.mp4</code> or <code>.avi</code> filename (must differ from the source video path so the original recording is never overwritten):</li>
+<li>Annolid streams every frame of the original video, substitutes all frames saved in <code>edited_frames/</code>, writes atomically via a temporary file, and <strong>automatically remuxes the original audio track via FFmpeg</strong> (trying lossless stream copy first and falling back to AAC/PCM transcoding or video-only if the source has no audio).</li>
+<li>The status line confirms the result, e.g.: <code>Exported arena_clip_edited.mp4 (5/120 edited frames, with audio, 1.4s).</code></li>
+<li>Click <strong>Clear All</strong> whenever you want to discard all saved DreamLite2 frame edits for the current video (with confirmation; original video and annotations stay intact).</li>
+</ol>
+<p><img alt="Expanded Video Batch &amp; Export drawer showing 5 edited summary badge, Start 10, End 18, Step 2 range controls, clickable Edited frames list with 5 entries, Export Edited Video and Clear All buttons, and audio-preserving export status" src="../../imgs/image_editing/06_video_sequence_and_export.png" />
+<em>Figure 7: The <strong>Video Batch &amp; Export</strong> drawer showing 5 persisted edited frames (<code>Frame 000010</code>–<code>Frame 000018</code>), one-click frame navigation, and atomic audio-preserving export (<code>Exported arena_clip_edited.mp4 (5/120 edited frames, with audio, 1.4s)</code>).</em></p>
+<hr />
+<h2 id="step-6-cli-python-automation">Step 6: CLI &amp; Python Automation<a class="headerlink" href="#step-6-cli-python-automation" title="Permanent link">&para;</a></h2>
+<p>Every DreamLite2 generation, editing mode, and non-destructive video export step is also scriptable from the terminal or Python.</p>
+<h3 id="cli-annolid-run-predict-image-edit">CLI (<code>annolid-run predict image-edit</code>)<a class="headerlink" href="#cli-annolid-run-predict-image-edit" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Inspect available ByteDance/DreamLite2 variants</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span>--list-variants
+
+<span class="c1"># 2. Generate a brand-new image from text (auto-uses cached/auto-downloaded INT8 ONNX!)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>text_to_image<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--variant<span class="w"> </span>mobile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prompt<span class="w"> </span><span class="s2">"top-down laboratory open-field arena with clean light bedding and two mice"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--width<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--height<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>arena_generated.png
+
+<span class="c1"># 3. Fast 4-step mask inpainting (DreamLite2 Mobile)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>inpaint<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--variant<span class="w"> </span>mobile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--init-img<span class="w"> </span>arena_frame_012.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mask<span class="w"> </span>cable_mask.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mask-dilate<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mask-feather<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preserve-unmasked<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prompt<span class="w"> </span><span class="s2">"remove dark floor cable and blue tape, restore clean light bedding"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>arena_frame_012_clean.png
+
+<span class="c1"># 4. Full-frame instruction editing with DreamLite2 Base (dual-CFG + negative prompt, PyTorch)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>image_to_image<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--variant<span class="w"> </span>base<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--runtime<span class="w"> </span>pytorch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--init-img<span class="w"> </span>arena_frame_012.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prompt<span class="w"> </span><span class="s2">"bright balanced overhead laboratory lighting, crisp bedding detail"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--negative-prompt<span class="w"> </span><span class="s2">"blurry, overexposed, artifacts"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--steps<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--text-guidance-scale<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image-guidance-scale<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>arena_frame_012_lit.png
+
+<span class="c1"># 5. Multi-reference composition (up to 3 reference images)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>ref_image_edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--init-img<span class="w"> </span>arena_frame_012.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ref-image<span class="w"> </span>novel_object.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prompt<span class="w"> </span><span class="s2">"place the reference object gently in the top-left corner of the arena"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>arena_frame_012_composed.png
+</code></pre></div>
+<h3 id="python-api-non-destructive-frame-store-audio-preserving-video-export">Python API (Non-Destructive Frame Store + Audio-Preserving Video Export)<a class="headerlink" href="#python-api-non-destructive-frame-store-audio-preserving-video-export" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.image_editing</span><span class="w"> </span><span class="kn">import</span> <span class="n">DreamLite2Backend</span><span class="p">,</span> <span class="n">ImageEditRequest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">annolid.services.video_frame_edits</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">VideoFrameEditStore</span><span class="p">,</span>
+    <span class="n">default_edit_storage_dir</span><span class="p">,</span>
+    <span class="n">export_edited_video</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">video_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"arena_clip.mp4"</span><span class="p">)</span>
+<span class="n">store</span> <span class="o">=</span> <span class="n">VideoFrameEditStore</span><span class="p">(</span>
+    <span class="n">default_edit_storage_dir</span><span class="p">(</span><span class="n">video_path</span><span class="o">=</span><span class="n">video_path</span><span class="p">),</span>
+    <span class="n">video_path</span><span class="o">=</span><span class="n">video_path</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># runtime="auto" automatically uses/downloads the cached INT8 ONNX bundle for mobile</span>
+<span class="n">backend</span> <span class="o">=</span> <span class="n">DreamLite2Backend</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">"mobile"</span><span class="p">,</span> <span class="n">runtime</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="n">ImageEditRequest</span><span class="p">(</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"inpaint"</span><span class="p">,</span>
+        <span class="n">prompt</span><span class="o">=</span><span class="s2">"remove dark floor cable and restore clean light bedding"</span><span class="p">,</span>
+        <span class="n">init_image</span><span class="o">=</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"arena_frame_012.png"</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">),</span>
+        <span class="n">mask_image</span><span class="o">=</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"cable_mask.png"</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"L"</span><span class="p">),</span>
+        <span class="n">mask_dilate</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+        <span class="n">mask_feather</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">preserve_unmasked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># Persist non-destructively to sidecar store (with per-frame undo/redo history)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">apply_edit</span><span class="p">(</span>
+    <span class="mi">12</span><span class="p">,</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="s2">"remove dark floor cable"</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"inpaint"</span><span class="p">,</span>
+    <span class="n">variant</span><span class="o">=</span><span class="s2">"mobile"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Export a new MP4 with edited frames substituted and original audio preserved</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">export_edited_video</span><span class="p">(</span>
+    <span class="n">video_path</span><span class="p">,</span>
+    <span class="n">Path</span><span class="p">(</span><span class="s2">"arena_clip_edited.mp4"</span><span class="p">),</span>
+    <span class="n">store</span><span class="p">,</span>
+    <span class="n">preserve_audio</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+<span class="c1"># {'source_video': ..., 'output_video': ..., 'total_frames': 120,</span>
+<span class="c1">#  'edited_frames_applied': 1, 'audio_preserved': True, ...}</span>
+</code></pre></div>
+<hr />
+<h2 id="step-7-pre-converted-github-onnx-auto-download-local-conversion-int8-safe-fp16-hybrid">Step 7: Pre-Converted GitHub ONNX Auto-Download &amp; Local Conversion (INT8 / Safe FP16 / Hybrid)<a class="headerlink" href="#step-7-pre-converted-github-onnx-auto-download-local-conversion-int8-safe-fp16-hybrid" title="Permanent link">&para;</a></h2>
+<p>For fast CPU/Apple Silicon/CUDA execution, compact disk footprints, and <strong>zero-PyTorch ONNX Runtime deployment</strong>, Annolid publishes the verified <code>DreamLite2-mobile</code> INT8 ONNX bundle on GitHub Releases (<a href="https://github.com/healthonrails/annolid/releases/tag/dreamlite2-onnx-v1"><code>dreamlite2-onnx-v1</code></a>, also registered in the <a href="../../model_zoo/">Pretrained Model Zoo</a> as <code>dreamlite2_mobile_onnx_int8</code>) and <strong>automatically downloads, SHA-256 verifies, and caches it</strong> into <code>~/.annolid/models/dreamlite2-mobile-onnx-int8</code> (or <code>$ANNOLID_MODELS_DIR</code>) the first time you run Image Editing in the GUI or CLI.</p>
+<ul>
+<li>Subsequent launches automatically detect the cached bundle and display the green <strong><code>ONNX</code></strong> engine pill in the dock header—zero PyTorch, Diffusers, Transformers, or Hugging Face downloads required.</li>
+<li>Downloads are <strong>resumable per file</strong> (using isolated <code>.part</code> temporary files with atomic <code>os.replace</code>), cancellable from the dock's <strong>Cancel</strong> button, and verified against pinned SHA-256 digests before entering the cache.</li>
+<li>You can also prefetch the bundle via the Model Zoo CLI (<code>annolid-run model-zoo download dreamlite2_mobile_onnx_int8</code>), override its location via <code>ANNOLID_DREAMLITE2_ONNX_DIR</code>, or disable automatic network downloads via <code>ANNOLID_DREAMLITE2_ONNX_NO_AUTO_DOWNLOAD=1</code> or <strong>Local cache only (offline)</strong>.</li>
+</ul>
+<p><img alt="Expanded Model &amp; Engine drawer showing ONNX Runtime (Optimized), cached dreamlite2-mobile-onnx-int8 path, ONNX EP selector, Local cache only checkbox, Optimize &amp; Export ONNX, and Unload Model buttons" src="../../imgs/image_editing/07_model_and_engine_onnx.png" />
+<em>Figure 8: Click the green <strong><code>ONNX</code></strong> engine pill (or expand <strong>Model &amp; Engine</strong>) to inspect the cached ONNX bundle path, select an ONNX Execution Provider (<code>auto</code>, <code>cpu</code>, <code>cuda</code>, <code>coreml</code>, <code>dml</code>), toggle offline mode, convert custom weights via <strong>Optimize &amp; Export ONNX…</strong>, or free memory with <strong>Unload Model</strong>.</em></p>
+<h3 id="how-the-onnx-export-is-architected">How the ONNX Export Is Architected<a class="headerlink" href="#how-the-onnx-export-is-architected" title="Permanent link">&para;</a></h3>
+<p>To avoid duplicating weights across Create, Edit, Inpaint, and Compose while remaining compatible with dynamic resolutions and aspect-ratio buckets, DreamLite2 exports into 5 clean subgraphs:</p>
+<ul>
+<li><code>vae_encoder.onnx</code> &amp; <code>vae_decoder.onnx</code> — TAEF2 encoder/decoder kept in FP32 (<code>5.1 MB</code> each) to preserve crisp pixel fidelity.</li>
+<li><code>transformer_down.onnx</code> — Shared U-DiT ConvNeXt Down wing (batched across target + reference images when shapes match).</li>
+<li><code>transformer_core.onnx</code> — Caption projection, 3D M-RoPE linear &amp; full attention Middle blocks, Up wing, and Unpatch head.</li>
+<li><code>text_encoder.onnx</code> <em>(optional)</em> — Qwen3.5-0.8B text backbone exported with a numerically stable recursive 2×2 block unit-lower-triangular solver (zero custom ops, <code>&lt; 5e-4</code> error across 24 layers), FP16 embedding-table compression, and weight-only per-channel symmetric INT8 (<code>W8A32</code>) so outlier LLM activations remain unclipped.</li>
+</ul>
+<p>Both PyTorch and ONNX pipelines also enable a <strong>Prompt Embedding LRU Cache</strong> (16 entries), so multi-frame video range edits encode the text prompt only once instead of repeating Qwen3.5 on every frame.</p>
+<h3 id="measured-bytedancedreamlite2-mobile-039b-dit-taef2-qwen35-08b-results">Measured <code>ByteDance/DreamLite2-mobile</code> (0.39B DiT + TAEF2 + Qwen3.5-0.8B) Results<a class="headerlink" href="#measured-bytedancedreamlite2-mobile-039b-dit-taef2-qwen35-08b-results" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Optimization Profile (<code>--precision</code>)</th>
+<th>Bundle Size (All 5 Components / VAE+DiT)</th>
+<th>Compression vs. FP32</th>
+<th>Cosine Similarity vs. PyTorch FP32</th>
+<th>Runtime Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FP32 Reference</strong> (<code>fp32</code>)</td>
+<td><code>4,365.3 MB</code> / <code>1,488.8 MB</code></td>
+<td><code>1.00×</code></td>
+<td><code>1.000000</code> (<code>max_diff &lt; 5e-4</code>)</td>
+<td>Exact baseline</td>
+</tr>
+<tr>
+<td><strong>Safe Mixed-Precision FP16</strong> (<code>fp16</code>)</td>
+<td><code>2,191.3 MB</code> / <strong><code>751.2 MB</code></strong></td>
+<td><strong><code>1.99×</code></strong> (<code>2.00×</code> on DiT)</td>
+<td>DiT <strong><code>0.999999999986</code></strong>, Qwen3.5 <strong><code>0.999996</code></strong></td>
+<td>Protects norms, linear-attn <code>num/den</code>, and VAE in FP32 (zero NaNs)</td>
+</tr>
+<tr>
+<td><strong>INT8 (<code>A8W8</code> DiT + <code>W8A32</code> Qwen3.5, default GitHub Release)</strong> (<code>int8</code>)</td>
+<td><strong><code>1,393.1 MB</code></strong> (total bundle) / <strong><code>411.2 MB</code></strong> <em>(VAE+DiT, zero <code>.data</code> shards)</em></td>
+<td><strong><code>3.16×</code></strong> (<code>3.75×</code> on Core, <code>2.97×</code> on Qwen3.5)</td>
+<td>VAE <strong><code>1.0000</code></strong>, DiT <strong><code>0.9973</code></strong>, Qwen3.5 <strong><code>0.9987</code></strong> (<code>0.9982</code> trimmed edit tokens)</td>
+<td><strong><code>1.33×–1.47×</code> faster</strong> DiT step (<code>150.5 → 112.8 ms</code>), <strong><code>1.46×</code> faster</strong> CPU VAE decode (<code>176.8 → 121.5 ms</code>), and <strong><code>3.35×</code> faster</strong> CoreML VAE decode (<code>204.8 → 61.2 ms</code>) on Apple Silicon</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong> (<code>hybrid</code>)</td>
+<td><strong><code>1,720.9 MB</code></strong> (W8A32 text + FP16 DiT + FP32 VAE)</td>
+<td><strong><code>2.54×</code></strong></td>
+<td>DiT <strong><code>0.999999999986</code></strong>, Qwen3.5 <strong><code>0.9987</code></strong></td>
+<td>Balanced footprint + near-exact DiT fidelity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="convert-locally-from-the-gui-or-cli">Convert Locally from the GUI or CLI<a class="headerlink" href="#convert-locally-from-the-gui-or-cli" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>GUI:</strong> Expand <strong>Model &amp; Engine</strong> (or click the engine pill in the dock header), click <strong>Optimize &amp; Export ONNX…</strong>, choose <strong>INT8</strong>, <strong>Safe FP16</strong>, <strong>Hybrid</strong>, or <strong>FP32</strong>, pick an output folder, and click <strong>OK</strong>. Annolid automatically switches <strong>Model path</strong> and <strong>Runtime</strong> to the exported ONNX bundle when complete.</li>
+<li><strong>CLI:</strong></li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Export &amp; optimize DreamLite2 Mobile to INT8 ONNX (requires image_editing extra)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-onnx<span class="w"> </span>./dreamlite2_mobile_onnx_int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--variant<span class="w"> </span>mobile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--precision<span class="w"> </span>int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--verify-onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark-onnx
+
+<span class="c1"># 2. Run inference directly on any local ONNX bundle (auto-detected via onnx_manifest.json)</span>
+annolid-run<span class="w"> </span>predict<span class="w"> </span>image-edit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-id<span class="w"> </span>./dreamlite2_mobile_onnx_int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--runtime<span class="w"> </span>onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--onnx-provider<span class="w"> </span>auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>inpaint<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--init-img<span class="w"> </span>arena_frame_012.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mask<span class="w"> </span>cable_mask.png<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prompt<span class="w"> </span><span class="s2">"remove dark floor cable and blue tape, restore clean light bedding"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>arena_frame_012_onnx.png
+</code></pre></div>
+<hr />
+<h2 id="quick-reference-shortcuts-storage-troubleshooting">Quick Reference: Shortcuts, Storage &amp; Troubleshooting<a class="headerlink" href="#quick-reference-shortcuts-storage-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="keyboard-mouse-shortcuts">Keyboard &amp; Mouse Shortcuts<a class="headerlink" href="#keyboard-mouse-shortcuts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut / Interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run DreamLite2 from prompt box</td>
+<td><strong><code>⌘ + Enter</code></strong> (macOS) / <strong><code>Ctrl + Enter</code></strong> (Windows/Linux)</td>
+</tr>
+<tr>
+<td>Paint / erase edit mask</td>
+<td>Left-click + drag while <strong>Brush</strong> or <strong>Eraser</strong> is active</td>
+</tr>
+<tr>
+<td>Shrink / grow mask brush radius</td>
+<td><strong><code>[</code></strong> / <strong><code>]</code></strong> while Brush or Eraser is active</td>
+</tr>
+<tr>
+<td>Exit mask brush mode</td>
+<td><strong><code>Esc</code></strong> (or switch to any polygon/box/edit tool)</td>
+</tr>
+<tr>
+<td>Drag Before / After split line</td>
+<td>Left-click + drag the vertical divider handle on the canvas</td>
+</tr>
+<tr>
+<td>Open Model &amp; Engine drawer</td>
+<td>Click the <strong><code>ONNX</code> / <code>PyTorch</code></strong> engine pill in the dock header</td>
+</tr>
+<tr>
+<td>Quick canvas DreamLite2 actions</td>
+<td>Right-click canvas → <strong>Inpaint Selected Region / Paint Edit Mask / Revert Frame</strong></td>
+</tr>
+<tr>
+<td>Restore hidden workspace docks</td>
+<td>Close or hide the <strong>Image Editing (DreamLite2)</strong> dock</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-models-edited-frames-are-stored">Where Models &amp; Edited Frames Are Stored<a class="headerlink" href="#where-models-edited-frames-are-stored" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Auto-cached ONNX weights:</strong> <code>~/.annolid/models/dreamlite2-mobile-onnx-int8/</code> (override via <code>ANNOLID_MODELS_DIR</code> or <code>ANNOLID_DREAMLITE2_ONNX_DIR</code>).</li>
+<li><strong>Non-destructive video frame edits:</strong> Annolid leaves your original video untouched and writes sidecar edits to:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>&lt;video_results_folder&gt;/edited_frames/   (or &lt;video_stem&gt;_edited_frames/ when no results folder is set)
+├── manifest.json                       # Frame indices, prompts, variants, seeds, relative PNG paths
+├── frame_000000012.png                 # Active edited frame PNG (atomic write)
+└── history/                            # Bounded per-frame undo/redo snapshots (up to 16 per frame)
+    └── frame_000000012_rev_000001.png
+</code></pre></div>
+<h3 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Low memory or switching to tracking/training:</strong> Keep <strong>Variant</strong> on <code>mobile</code> with <strong>ONNX Runtime (Optimized)</strong>, or expand <strong>Model &amp; Engine</strong> and click <strong>Unload Model</strong> after finishing edits to release RAM/VRAM immediately.</li>
+<li><strong>Offline / air-gapped workstation:</strong> Copy <code>~/.annolid/models/dreamlite2-mobile-onnx-int8</code> (or a local <code>ByteDance/DreamLite2</code> PyTorch folder) onto the workstation, point <strong>Model path</strong> to it (or set <code>ANNOLID_DREAMLITE2_ONNX_DIR</code>), and enable <strong>Local cache only (offline)</strong> (or set <code>ANNOLID_DREAMLITE2_ONNX_NO_AUTO_DOWNLOAD=1</code>).</li>
+<li><strong>Exported video has no audio (<code>video-only</code>):</strong> Either the source video has no audio track, or <code>ffmpeg</code> was unavailable. Annolid bundles <code>imageio-ffmpeg</code> by default and automatically falls back to system <code>ffmpeg</code> when installed on <code>PATH</code>.</li>
+<li><strong>Brush clicks don't select polygons:</strong> Press <strong><code>Esc</code></strong> or click <strong>Edit Polygons</strong> / <strong>Create Polygons</strong>—Annolid automatically exits edit-mask brush mode whenever you switch drawing/editing tools.</li>
+</ul>
+<p>See also: <a href="../../model_zoo/">Pretrained Model Zoo</a>, <a href="../../installation/">Installation</a>, <a href="../../workflows/">Workflows</a>, and <a href="../">Tutorials Overview</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/healthonrails/annolid" target="_blank" rel="noopener" title="Annolid on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://annolid.com/" target="_blank" rel="noopener" title="Annolid website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

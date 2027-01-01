@@ -786,6 +786,8 @@
       
         
       
+        
+      
     
     
     
@@ -1520,6 +1522,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -3946,6 +3976,29 @@
 <li><code>annolid/gui/features/search.py</code></li>
 <li><code>annolid/gui/features/timeline.py</code></li>
 <li><code>AnnolidWindow</code> now composes these through <code>GuiFeatureDeps</code> and records typed feature state objects in <code>self.feature_states</code>.</li>
+<li>Shared GUI controller and background worker foundations in place:</li>
+<li><code>annolid/gui/controllers/_binding.py</code> (<code>WindowControllerBase</code>) provides the shared window-forwarding base inherited by 20+ GUI controllers.</li>
+<li><code>annolid/gui/qt_threads.py</code> (<code>CallableTaskThread</code>, <code>NamedTaskThread</code>, <code>StudioTaskThread</code>, <code>retire_worker_thread</code>) centralizes background <code>QThread</code> execution and clean thread teardown across Studio dialogs and widgets.</li>
+<li>Shared lean detector foundation in place (<code>annolid.detector</code>, lazy PEP 562 package exports, stdlib + NumPy at import time):</li>
+<li><code>annolid/detector/base.py</code> (<code>BaseBoxDetector</code>, <code>TextPromptDetector</code>, image normalization/loading, optional <code>stop_event</code> dispatch).</li>
+<li><code>annolid/detector/checkpoints.py</code> (<code>resolve_detector_checkpoint</code>, <code>bundled_bert_tokenizer_path</code>, <code>GROUNDING_DINO_SPECIAL_TOKEN_IDS</code>) unifying local, Model Zoo, and cache checkpoint lookup with atomic cancellable downloads.</li>
+<li><code>annolid/detector/text_prompt.py</code> (<code>normalize_prompt_output_mode</code>, <code>normalize_prompt_boxes</code>, <code>extract_boxes_from_shapes</code>, <code>collect_detector_candidates</code>, <code>boxes_to_candidates</code>, <code>scored_boxes_to_candidates</code>).</li>
+<li><code>annolid/detector/tiling.py</code> (<code>compute_tile_windows</code>, <code>offset_tile_candidates</code>, <code>run_tiled_detections</code>, <code>summarize_detections</code>) for overlapping tiled inference, seam NMS deduplication, and count summaries across <code>GroundingDINO</code> and <code>ObjectCounter</code> (CountGD).</li>
+<li><code>annolid/detector/countgd_runtime.py</code> providing lean CountGD config parsing, token/score filtering, offline BERT config/tokenizer resolution, and backward-compatible re-exports.</li>
+<li>Shared lean utility foundations in place:</li>
+<li><code>annolid/utils/coerce.py</code> (<code>safe_float</code>, <code>safe_int</code>, <code>utc_now_iso</code>) for pure-stdlib numeric coercion and UTC ISO-8601 timestamps.</li>
+<li><code>annolid/utils/video_probe.py</code> (<code>VideoMetadata</code>, <code>open_video_capture</code>, <code>probe_capture_metadata</code>, <code>probe_video_metadata</code>, <code>seek_capture_frame</code>) for centralized OpenCV video probing and frame seeking with deterministic <code>VideoCapture</code> cleanup.</li>
+<li><code>annolid/utils/devices.py</code> (<code>resolve_device_str</code>, <code>clear_device_cache</code>) for unified PyTorch/ONNX device selection and cache release.</li>
+<li>Decomposed domain, CLI, segmentation, and Studio dialog modules (preserving public entry-point facades and re-exports):</li>
+<li>Agent CLI tool: <code>annolid/core/agent/tools/annolid_run.py</code> delegates policy/validation to <code>annolid_run_policy.py</code> and execution/sandboxing to <code>annolid_run_sandbox.py</code>.</li>
+<li>CLI commands &amp; parsers: <code>annolid/engine/cli_commands/behavior_ops.py</code> delegates to <code>behavior_ethogram_ops.py</code>, <code>tracking_analytics_ops.py</code>, and <code>pose_ops.py</code>; <code>parsers_tracking_pose.py</code> delegates to <code>parsers_tracking.py</code>, <code>parsers_body_parts.py</code>, and <code>parsers_pose.py</code>.</li>
+<li>YOLO segmentation runner: <code>annolid/segmentation/yolos.py</code> composes <code>yolo_result_extractors.py</code> and <code>yolo_video_runner.py</code>.</li>
+<li>DINO keypoint tracker: <code>annolid/tracking/dino_keypoint_tracker.py</code> composes <code>dino_keypoint_features.py</code> (<code>DinoKeypointFeatureMixin</code>) and <code>dino_keypoint_refinement.py</code> (<code>DinoKeypointRefinementMixin</code>), preserving lean zero-<code>torch</code> package imports.</li>
+<li>LabelMe → YOLO converter: <code>annolid/annotation/labelme2yolo.py</code> composes <code>labelme2yolo_io.py</code> (<code>Labelme2YoloIOMixin</code>) and <code>labelme2yolo_pose.py</code> (<code>Labelme2YoloPoseMixin</code>).</li>
+<li>Canvas &amp; Studio dialogs: <code>annolid/gui/widgets/canvas_ai_prompts.py</code> composes <code>canvas_ai_async_jobs.py</code> and <code>canvas_sam_and_similarity.py</code>; <code>canvas.py</code> delegates to <code>canvas_interaction.py</code>, <code>canvas_painting.py</code>, <code>canvas_overlays.py</code>, <code>canvas_context_menu.py</code>, and <code>canvas_frame_edit_mixin.py</code>; <code>pose_workbench_dialog.py</code> composes <code>pose_workbench_tabs.py</code>; <code>train_model_dialog.py</code> composes <code>train_model_panels.py</code>, <code>train_model_dino_panel.py</code>, and <code>train_model_extra_panels.py</code>; <code>llm_settings_dialog.py</code> composes <code>llm_settings_provider_tabs.py</code>.</li>
+<li>PDF reader, background OCR &amp; Voice/TTS stack: <code>annolid/gui/widgets/pdf_viewer_impl.py</code> composes <code>pdf_web_bridge.py</code>, <code>pdf_annotation_overlay.py</code>, <code>pdf_speech_controller.py</code>, and <code>pdf_viewer_bridge.py</code>, while <code>pdf_manager.py</code> hosts the toolbar-triggered floating <code>pdf_settings_popover.py</code> (<code>Reader</code>, <code>Voice</code>, <code>View</code>, <code>Log</code>, <code>Files</code> tabs) so the document fills the window by default. Interruptible daemon workers in <code>pdf_speech_controller.py</code>, <code>pdf_viewer_bridge.py</code>, and <code>annolid/agents/audio_playback.py</code> guarantee responsive app teardown, and <code>annolid/agents/neutts_tts.py</code> / <code>neutts_catalog.py</code> provide on-device NeuTTS multilingual synthesis and auto-transcribed voice cloning.</li>
+<li>Preventive architecture &amp; hygiene ratchet (<code>scripts/check_quality_ratchet.py</code>):</li>
+<li>Single-pass stdlib-only AST checker verifying layer boundaries, forbidden GUI eager imports, zero bare or broad silent <code>except: pass</code>, module (<code>&lt;= 2500</code> LOC) and function (<code>&lt; 470</code> LOC) caps, PySide6 <code>== Qt.Checked</code> avoidance, safe <code>torch.load</code> / <code>subprocess</code> / I/O usage, and <code>QThread</code> hygiene; paired with domain-organized test modules including consolidated <code>tests/test_lean_install_imports.py</code> and <code>tests/test_module_exports_contracts.py</code>.</li>
 <li>Stable architecture wrappers in place:</li>
 <li><code>annolid.domain.*</code> re-exports canonical schema/event/track/keypoint/timeline/dataset types.</li>
 <li><code>annolid.services.*</code> exposes inference/training/export/search/tracking/agent APIs.</li>
@@ -3955,6 +4008,7 @@
 <h2 id="next-migration-tranche">Next migration tranche<a class="headerlink" href="#next-migration-tranche" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Keep moving remaining GUI modules toward <code>annolid.domain</code>, <code>annolid.services</code>, and <code>annolid.infrastructure</code> wrappers instead of direct <code>core</code> or <code>utils</code> imports.</li>
+<li>Reuse <code>WindowControllerBase</code>, <code>annolid/gui/qt_threads.py</code>, <code>annolid/detector/</code> helpers, <code>annolid/utils/coerce.py</code>, <code>annolid/utils/video_probe.py</code>, and <code>annolid/utils/devices.py</code> when adding new features instead of introducing ad-hoc copies.</li>
 <li>When new chat/tooling features are added, land them in the service/infrastructure facades first rather than importing <code>annolid.core.agent</code> from widgets or dialogs.</li>
 <li>Keep <code>annolid/interfaces.*</code> as the public entry surfaces; avoid importing <code>annolid.interfaces</code> from the concrete GUI/CLI implementation modules themselves to prevent cycles.</li>
 </ul>

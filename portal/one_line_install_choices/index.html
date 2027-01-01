@@ -1074,6 +1074,8 @@
       
         
       
+        
+      
     
     
     
@@ -1808,6 +1810,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4493,8 +4523,8 @@ curl<span class="w"> </span>-sSL<span class="w"> </span>https://raw.githubuserco
 </tr>
 <tr>
 <td><code>image_editing</code></td>
-<td>diffusion-based image editing/generation dependencies</td>
-<td>You are preparing augmented training images (inpainting/background edits) as part of annotation or data curation.</td>
+<td>ByteDance/DreamLite2 PyTorch runtime (<code>torch</code>, <code>diffusers</code>, <code>transformers&gt;=5.16.1</code>) for DreamLite2 Base or custom ONNX conversion</td>
+<td>You want 20-step dual-CFG DreamLite2 Base or local ONNX export. For lightweight zero-PyTorch DreamLite2 Mobile (empty-canvas Create + frame inpainting), run <code>annolid-run runtime install image_editing_onnx</code> instead—weights auto-download and cache from GitHub Releases on first use.</td>
 </tr>
 <tr>
 <td><code>text_to_speech</code></td>
@@ -4535,7 +4565,7 @@ curl<span class="w"> </span>-sSL<span class="w"> </span>https://raw.githubuserco
 <li>Common training workstation: add <code>yolo,training</code>.</li>
 <li>Hosted AI chat providers: add <code>ai_chat</code>.</li>
 <li>Accessibility or narrated review: add <code>text_to_speech</code>.</li>
-<li>Data augmentation/image synthesis workflows: add <code>image_editing</code>.</li>
+<li>Canvas image creation, video-frame inpainting &amp; augmentation: run <code>annolid-run runtime install image_editing_onnx</code> (fast zero-PyTorch INT8 ONNX, auto-cached from GitHub Releases), or add <code>image_editing</code> for DreamLite2 Base PyTorch / custom ONNX export.</li>
 <li>Remote network video decoding: add <code>remote_video</code>.</li>
 <li>Realtime hardware/streaming workflows: add <code>realtime</code>.</li>
 <li>Only install <code>qwen3_embedding</code> if you explicitly use those embedding features.</li>

@@ -788,6 +788,8 @@
       
         
       
+        
+      
     
     
     
@@ -1747,6 +1749,34 @@
     
   
     Tutorials Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/canvas_video_frame_editing_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas Image Creation & Video Frame Editing (DreamLite2)
   
 
     
@@ -4191,6 +4221,14 @@
 <td><a href="../ocr_ocria_nano/">Local OCR (<code>OCRia-nano-1</code>)</a> and <a href="../tutorials/ocr_video_pdf_tutorial/">OCR Tutorial</a></td>
 </tr>
 <tr>
+<td>Read PDFs aloud with background layout OCR, clone voices (NeuTTS / Pocket / Kokoro), or narrate videos</td>
+<td><a href="../voice_and_narration/">Voice, TTS &amp; Narration Studio</a> and <a href="../tutorial_video_studio/">Tutorial Video Studio</a></td>
+</tr>
+<tr>
+<td>Generate new images on an empty canvas or edit/inpaint video frames non-destructively with ByteDance/DreamLite2 (auto-cached INT8 ONNX, brush masks, Before/After wipe &amp; audio-preserving MP4 export)</td>
+<td><a href="../tutorials/canvas_video_frame_editing_tutorial/">Canvas Image Creation &amp; Video Frame Editing Tutorial (DreamLite2)</a></td>
+</tr>
+<tr>
 <td>Estimate depth or build 3D outputs</td>
 <td><a href="#5-depth-workflow">Depth Workflow</a> and <a href="#6-optional-3d-workflows">Optional 3D Workflows</a></td>
 </tr>
@@ -4237,7 +4275,8 @@
 <ul>
 <li><strong>Multi-class prompts</strong>: separate object phrases with commas, semicolons, periods, or newlines (for example, <code>black mouse, white mouse; water spout</code>). GroundingDINO isolates each phrase into its own attention span, deduplicates overlapping boxes via IoU NMS, and assigns per-class indices (<code>black mouse_0</code>, <code>white mouse_0</code>).</li>
 <li><strong>Canonical label mapping (<code>query=label</code> or <code>query -&gt; label</code>)</strong>: decouple visual descriptions from project class names across GroundingDINO + SAM, CountGD, Florence-2, and open-vocabulary YOLOE video prediction (for example, <code>black mouse -&gt; mouse_black, white mouse = mouse_white</code>).</li>
-<li><strong>Output mode &amp; confidence controls</strong>: choose <strong>Polygon</strong>, <strong>Mask</strong>, or <strong>Box</strong> output directly in the toolbar, adjust the minimum confidence threshold (<code>0.05</code>–<code>0.95</code>), toggle <strong>Use CountGD</strong> for dense repeated objects, or enable <strong>Replace</strong> to swap prior text-prompt shapes on the current frame while preserving manual shapes.</li>
+<li><strong>Output mode &amp; confidence controls</strong>: choose <strong>Polygon</strong>, <strong>Mask</strong>, or <strong>Box</strong> output directly in the toolbar, adjust the minimum confidence threshold (<code>0.05</code>–<code>0.95</code>), toggle <strong>CountGD</strong> for dense repeated objects, or enable <strong>Replace</strong> to swap prior text-prompt shapes on the current frame while preserving manual shapes.</li>
+<li><strong>CountGD visual exemplars, offline tokenizer &amp; tiled counting</strong>: with <strong>CountGD</strong> enabled, draw a rectangle around one instance (or select multiple same-label rectangles on the canvas before drawing another, or label a rectangle containing <code>exemplar</code>) to run background visual-exemplar counting across the frame with real sigmoid confidence scores. CountGD shares Annolid's Model Zoo checkpoint cache (<code>checkpoint_best_regular.pth</code>, MD5-verified, cancellable download) and bundles the BERT tokenizer JSON offline so no extra Hugging Face download is needed once weights are present. From Python, both <code>ObjectCounter</code> and <code>GroundingDINO</code> inherit <code>annolid.detector.BaseBoxDetector</code>, exposing overlapping dense-scene tiling (<code>tile_grid</code>, <code>tile_overlap</code>, <code>auto_tile</code>) and JSON-serializable <code>count_summary()</code> / <code>summarize_detections()</code> helpers.</li>
 <li><strong>Automatic SAM fallback &amp; caching</strong>: SAM-HQ reuses cached image embeddings when iterating on prompts or thresholds on the same frame, falls back automatically to Annolid's built-in ONNX SAM model when <code>segment_anything</code> is not installed, and supports single-step <strong>Undo</strong> (<code>Ctrl+Z</code>) across an entire prompt batch.</li>
 <li><strong>Responsive background execution &amp; safe cancellation</strong>: interactive toolbar runs and <strong>Florence-2</strong> dock frame/video jobs execute on background worker threads so the GUI stays responsive during first-time weight downloads, model loading, and dense segmentation. Click <strong>Stop</strong> to abort an in-flight checkpoint download, video pass, or ONNX/PyTorch forward pass cleanly (without leaving partial <code>.part</code> files on disk), or switch frames safely—stale background frame runs are discarded so shapes and captions never leak onto another frame.</li>
 <li><strong>Segment-everything &amp; frame flags</strong>: enter <code>every 32 cell</code> to run grid-sampled mask generation with label <code>cell</code>, or <code>flags: grooming, rearing</code> to set frame-level behavior flags.</li>
