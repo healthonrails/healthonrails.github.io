@@ -4066,6 +4066,7 @@
 <li><code>local</code>: read the secret from <code>~/.annolid/agent_secrets.json</code>.</li>
 </ul>
 <p>At runtime, Annolid resolves secret refs and passes normal string values to the existing agent/provider/channel code. This means current features keep working without changing how Zulip, WhatsApp, email, or provider clients consume credentials.</p>
+<p>In addition, <code>resolve_llm_config()</code> consults <code>~/.annolid/config.json</code> and <code>~/.annolid/agent_secrets.json</code> as a fallback when a provider's API key, base URL, or custom headers are not set in <code>llm_settings.json</code> or environment variables (without mutating <code>os.environ</code>). Editing the Box OAuth client secret in <strong>AI Model Settings -&gt; Agent Runtime</strong> also stores the secret in <code>~/.annolid/agent_secrets.json</code> (<code>0o600</code>) with a <code>local</code> secret ref rather than plaintext <code>config.json</code>.</p>
 <h2 id="recommended-flow">Recommended Flow<a class="headerlink" href="#recommended-flow" title="Permanent link">&para;</a></h2>
 <p>For existing plaintext config:</p>
 <div class="highlight"><pre><span></span><code>annolid-run<span class="w"> </span>agent-secrets-audit

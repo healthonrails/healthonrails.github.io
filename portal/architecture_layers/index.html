@@ -3957,8 +3957,13 @@
 <li>Used by the GUI chat backend for in-canvas shape selection/listing/edit actions instead of importing <code>core.agent.gui_backend.tool_handlers_shapes</code> directly.</li>
 <li>Shared service in place: <code>annolid.services.chat_shape_files.*</code></li>
 <li>Used by the GUI chat backend for shape-file listing/relabel/delete actions instead of importing <code>core.agent.gui_backend.tool_handlers_shape_files</code> directly.</li>
-<li>Shared service in place: <code>annolid.services.chat_agent_core.*</code>, <code>chat_backend_support.*</code>, <code>chat_devtools.*</code>, and <code>chat_manager_runtime.*</code></li>
-<li>Used by the GUI chat backend, chat widget, and chat manager for provider state, tool registry/policy, GUI backend helper logic, dev-tool execution, and background messaging/channel runtime instead of importing <code>core.agent</code> modules directly from GUI code.</li>
+<li>Shared service in place: <code>annolid.services.chat_agent_core.*</code>, <code>chat_backend_support.*</code>, <code>chat_bot_commands.*</code>, <code>chat_devtools.*</code>, and <code>chat_manager_runtime.*</code></li>
+<li>Used by the GUI chat backend, chat widget, and chat manager for provider state, tool registry/policy, GUI backend helper logic, Vault-safe <code>/remember</code>/<code>/memory</code>/routine/swarm commands, dev-tool execution, and background messaging/channel runtime instead of importing <code>core.agent</code> modules directly from GUI code.</li>
+<li>Core agent foundations in place:</li>
+<li><code>annolid/core/agent/security_redaction.py</code>: unified stdlib-only secret detection and Vault-vs-Memory redaction guard shared across providers, diagnostics, bus, memory, dreaming, routines, and meta-learning.</li>
+<li><code>annolid/core/agent/stream_progress.py</code>: ordered FIFO streaming progress, <code>&lt;think&gt;</code> tag parsing, and structured event dispatch extracted from <code>tool_execution.py</code>.</li>
+<li><code>annolid/core/agent/routines.py</code>: Learn-by-Watching routine trajectory recorder, parameter generalizer, and safe-YAML <code>SKILL.md</code> compiler.</li>
+<li><code>annolid/core/agent/providers/model_capabilities.py</code>: declarative model-capability resolver for xAI Grok, OpenAI, Anthropic, Gemini, and local Ollama/vLLM runtimes.</li>
 <li>Infrastructure wrappers in place: <code>annolid.infrastructure.agent_config.*</code> and <code>agent_workspace.*</code></li>
 <li>Used by the chat backend, chat widget, settings dialog, web viewer, and chat manager for config/workspace access instead of importing <code>core.agent.config</code> and <code>core.agent.utils</code> directly from GUI code.</li>
 <li>GUI chat surfaces migrated:</li>

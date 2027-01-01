@@ -2971,6 +2971,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sota-bot-controls-routines-chief-of-staff-swarms-vault-vs-memory-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SOTA Bot Controls, Routines, Chief-of-Staff Swarms &amp; Vault-vs-Memory Boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inline-subagent-consultations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4022,6 +4033,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sota-bot-controls-routines-chief-of-staff-swarms-vault-vs-memory-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SOTA Bot Controls, Routines, Chief-of-Staff Swarms &amp; Vault-vs-Memory Boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inline-subagent-consultations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4363,13 +4385,40 @@ Annolid and keep the CLI runtime's own input limits.</p>
 <h2 id="dream-memory-runs">Dream Memory Runs<a class="headerlink" href="#dream-memory-runs" title="Permanent link">&para;</a></h2>
 <p>Annolid Bot now supports phase-based Dreaming memory maintenance commands in chat:</p>
 <ul>
-<li><code>/dream</code> runs one full dreaming sweep over new <code>memory/HISTORY.md</code> entries (<code>light -&gt; REM -&gt; deep</code>).</li>
-<li><code>/dreaming status</code> shows cursor + latest run/phase status.</li>
-<li><code>/dreaming help</code> shows direct command help.</li>
-<li><code>/dream-log</code> shows the latest Dream run.</li>
-<li><code>/dream-log &lt;run_id&gt;</code> shows a specific run.</li>
-<li><code>/dream-restore</code> lists recent Dream runs.</li>
-<li><code>/dream-restore &lt;run_id&gt;</code> restores the pre-run memory snapshot.</li>
+<li><code>/dream</code> or <code>/dream run</code> runs one full dreaming sweep over new <code>memory/HISTORY.md</code> entries (<code>light -&gt; REM -&gt; deep</code>).</li>
+<li><code>/dream dry-run</code> previews candidate scores and proposed <code>MEMORY.md</code> promotions without modifying disk or advancing the cursor.</li>
+<li><code>/dream status</code> or <code>/dreaming status</code> shows cursor + latest run/phase status.</li>
+<li><code>/dream help</code> or <code>/dreaming help</code> shows direct command help.</li>
+<li><code>/dream log [run_id]</code> or <code>/dream-log [run_id]</code> shows the latest or a specific Dream run.</li>
+<li><code>/dream restore [run_id]</code> or <code>/dream-restore [run_id]</code> lists recent runs or restores the pre-run memory snapshot.</li>
+</ul>
+<h2 id="sota-bot-controls-routines-chief-of-staff-swarms-vault-vs-memory-boundary">SOTA Bot Controls, Routines, Chief-of-Staff Swarms &amp; Vault-vs-Memory Boundary<a class="headerlink" href="#sota-bot-controls-routines-chief-of-staff-swarms-vault-vs-memory-boundary" title="Permanent link">&para;</a></h2>
+<p>Annolid Bot includes first-class chat slash commands and runtime controls inspired by frontier autonomous agents:</p>
+<ul>
+<li><strong>Vault-vs-Memory Boundary (<code>/remember</code>, <code>/memory</code>)</strong>:</li>
+<li><code>/remember &lt;note&gt;</code> or <code>/remember key=value</code> saves durable facts atomically into <code>memory/MEMORY.md</code> while blocking raw API keys, bearer tokens, private keys, and URL credential parameters (directing credentials to the Secret Vault via <code>annolid-run agent-secrets-set</code>).</li>
+<li><code>/memory</code> (<code>show</code>, <code>search &lt;query&gt;</code>, <code>forget &lt;pattern&gt;</code>, <code>budget</code>, <code>audit</code>) inspects, searches (including <code>DREAMS.md</code>), prunes, and security-audits workspace memory. Live user instructions always override historical memory.</li>
+<li><strong>Model-Adaptive Reasoning (<code>/think</code>), Live Thinking Streaming &amp; xAI Grok Support</strong>:</li>
+<li><code>/think [off|minimal|low|medium|high|xhigh|default]</code> updates reasoning effort live for the active provider.</li>
+<li>Reasoning/thinking tokens stream live into the collapsible thinking drawer inside each assistant bubble across OpenAI-compatible providers (<code>reasoning_content</code>, <code>reasoning</code>, <code>thinking</code>, <code>reasoning_details</code>), Anthropic Messages SSE (<code>thinking_delta</code>), OpenAI Responses/Codex (<code>response.reasoning_*</code>), Codex CLI JSONL streams, native Gemini <code>part.thought</code> streams, and Ollama <code>message.thinking</code> / <code>&lt;think&gt;</code> tags — in both Agent Loop and fast/direct chat paths. Use <strong>⚙ → Keep thinking expanded</strong> to keep reasoning panels open after answers complete.</li>
+<li><code>annolid.core.agent.providers.model_capabilities</code> resolves per-model reasoning, temperature, streaming-with-tools, prompt-cache (<code>x-grok-conv-id</code> / stable Codex prefix keys), and token-usage telemetry across OpenAI, Anthropic, Gemini, Ollama, and xAI Grok (<code>grok-4</code>, <code>grok-4-fast-reasoning</code>, <code>grok-4-1-fast-reasoning</code>, <code>grok-code-fast-1</code>, <code>grok-3-mini</code>).</li>
+<li><strong>Chief-of-Staff Parallel Swarms (<code>/swarm</code>)</strong>:</li>
+<li><code>SwarmManager</code> supports both <code>round_robin</code> and <code>chief_of_staff</code> modes with a shared <code>SwarmBlackboard</code> (plans, findings, artifacts, handoffs, verdicts), parallel specialist fan-out, isolated per-agent tool registries, and cooperative cancellation.</li>
+<li>Use <code>/swarm &lt;task&gt; [mode=chief_of_staff] [turns=N] [agents=Role1,Role2]</code>, <code>/swarm status</code>, <code>/swarm stop</code>, and <code>/swarm view</code>.</li>
+<li><strong>Learn by Watching Routines (<code>/routine</code>)</strong>:</li>
+<li><code>/routine record &lt;name&gt;</code> captures ordered, secret-scrubbed tool trajectories during interactive chat turns; <code>/routine stop</code> compiles them into a parameterized JSON routine (<code>&lt;workspace&gt;/routines/&lt;slug&gt;.json</code>) and a safe-YAML <code>SKILL.md</code> (<code>&lt;workspace&gt;/skills/routine-&lt;slug&gt;/SKILL.md</code>).</li>
+<li>Inspect and replay with <code>/routine list</code>, <code>/routine show &lt;name&gt;</code>, <code>/routine dry-run &lt;name&gt; [key=value ...]</code>, <code>/routine run &lt;name&gt; [key=value ...]</code>, and <code>/routine delete &lt;name&gt;</code>.</li>
+<li><strong>Interactive Tool Approval Policy (<code>/approve</code>) &amp; Inline Approval Card</strong>:</li>
+<li>Destructive tool calls display a non-blocking inline <code>ToolApprovalCard</code> in the chat dock with <strong>Approve Once</strong>, <strong>Approve for Session</strong>, <strong>Deny</strong>, and <strong>Deny with Note</strong> (feeding optional user guidance directly back to the agent turn without freezing the GUI).</li>
+<li><code>/approve</code>, <code>/approve mode &lt;ask|auto-safe|read-only&gt;</code>, and <code>/approve revoke &lt;tool|all&gt;</code> control destructive-tool confirmation behavior live in the chat dock.</li>
+<li><strong>Active Tasks &amp; Swarm Tray + Background Subagent &amp; Agent-to-Agent Delegation (<code>delegate_to_agent</code>, <code>get_task_result</code>, <code>run_swarm</code>)</strong>:</li>
+<li>Running swarms, background subagents, and external coding agent sessions appear in the active-tasks snapshot with cooperative cancellation and completion announcements.</li>
+<li>Agents can fan out independent read-only investigations in parallel via <code>delegate_to_agent(action="run_batch", tasks=[...])</code>, probe external CLI readiness with <code>check_health=true</code>, pass structured handoffs (<code>goal</code>, <code>invariants</code>, <code>acceptance_check</code>, <code>files</code>), and await single or multiple background tasks in one call via <code>get_task_result(task_id=... | task_ids=[...], wait_seconds=...)</code>.</li>
+<li>Tool execution losslessly coerces common LLM argument quirks (such as optional <code>null</code> fields and stringified numbers/booleans/JSON collections), provides typo-aware parameter hints, preserves head+tail error markers on large JSON outputs, and isolates external CLI auth environment variables from unrelated host secrets.</li>
+<li><strong>Empty-Canvas Handling, Deduplicated Prompts &amp; Generated Media Canvas Auto-Load</strong>:</li>
+<li>When the Annolid canvas is empty (no image or video loaded), auto-snapshot ignores the blank canvas instead of attaching an empty screenshot, and <code>gui_context</code> explicitly reports <code>canvas_empty=true</code>.</li>
+<li>System-prompt composition deduplicates workspace instructions (<code>AGENTS.md</code>), <code>MEMORY.md</code>, skills summaries, and identity headers between GUI prompts and <code>AgentContextBuilder</code>.</li>
+<li>Generated images (<code>gui_generate_image</code> via Gemini, OpenAI, or local DreamLite2) and generated videos (<code>annolid_explainer_video</code>, <code>annolid_tutorial_video</code>, <code>annolid_video_studio</code>, <code>video_ffmpeg_process</code>) render as inline preview cards inside chat bubbles with one-click <strong>Load to Canvas</strong> / <strong>Open</strong> controls and automatically load onto the Annolid canvas (<code>gui_open_image</code> / <code>gui_open_video</code>).</li>
 </ul>
 <p>Runtime artifacts:</p>
 <ul>
