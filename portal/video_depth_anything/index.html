@@ -4047,6 +4047,7 @@ units only when the metric-depth model is enabled.</p>
 <li><code>&lt;video_stem&gt;_vis.mp4</code> when <code>save_depth_video=True</code></li>
 <li><code>depth_frames/</code> when <code>save_depth_frames=True</code></li>
 <li><code>point_clouds/*.csv</code> when <code>save_point_clouds=True</code></li>
+<li><code>point_clouds/*.ply</code> when <code>save_point_cloud_ply=True</code></li>
 <li><code>&lt;video_stem&gt;_depths.npz</code> when <code>save_npz=True</code></li>
 <li><code>&lt;video_stem&gt;_depths_exr/</code> when <code>save_exr=True</code></li>
 </ul>
@@ -4087,6 +4088,10 @@ floating-point depth array:</p>
 <td><code>vits</code>, <code>vitb</code>, or <code>vitl</code>; larger encoders can preserve more detail but use more memory.</td>
 </tr>
 <tr>
+<td>Device</td>
+<td><code>auto</code> (CUDA/MPS when available), <code>cpu</code>, <code>cuda</code>, or <code>mps</code>. Choose <code>cpu</code> to avoid GPU OOM.</td>
+</tr>
+<tr>
 <td>Max resolution</td>
 <td>Downscales each frame so the longer side does not exceed this value before inference.</td>
 </tr>
@@ -4099,6 +4104,10 @@ floating-point depth array:</p>
 <td>Samples frames to a target FPS; <code>-1</code> keeps the source rate.</td>
 </tr>
 <tr>
+<td>Output directory</td>
+<td>Optional custom directory for <code>depth.ndjson</code> and rendered outputs (defaults beside the video).</td>
+</tr>
+<tr>
 <td>Metric depth model</td>
 <td>Uses <code>metric_video_depth_anything_*</code> checkpoints and metric-depth scaling.</td>
 </tr>
@@ -4108,7 +4117,11 @@ floating-point depth array:</p>
 </tr>
 <tr>
 <td>Grayscale overlay</td>
-<td>Uses grayscale rendering for GUI preview and saved depth frames.</td>
+<td>Uses grayscale rendering for GUI overlays, live preview, and saved depth frames.</td>
+</tr>
+<tr>
+<td>Show live preview overlay</td>
+<td>Updates the canvas live while streaming inference runs.</td>
 </tr>
 <tr>
 <td>Save depth video</td>
@@ -4119,8 +4132,8 @@ floating-point depth array:</p>
 <td>Writes rendered PNGs under <code>depth_frames/</code>.</td>
 </tr>
 <tr>
-<td>Save point clouds</td>
-<td>Writes XYZ-intensity CSV files under <code>point_clouds/</code>.</td>
+<td>Save point cloud CSVs / PLYs</td>
+<td>Writes XYZ-intensity CSV and/or binary PLY files under <code>point_clouds/</code> using the configured focal lengths (<code>fx</code>, <code>fy</code>).</td>
 </tr>
 <tr>
 <td>Save NPZ / EXR</td>
